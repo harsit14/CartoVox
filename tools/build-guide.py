@@ -38,7 +38,7 @@ import site_chrome  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "tools" / "guide-src"
 
-RELEASED_11 = False
+RELEASED_11 = True
 
 # slug, contents label, short note for the Start page's map of the guide
 PAGES = [

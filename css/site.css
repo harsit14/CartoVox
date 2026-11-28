@@ -13,11 +13,11 @@
      DM Mono     figures, folios, plate numbers and field notes
      Cinzel      map lettering only: plate titles and cartouches */
 
-@font-face { font-family: "Cinzel"; src: url("/fonts/Cinzel-Variable.woff2?v=c9bf6e05e0") format("woff2"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("/fonts/Newsreader-Variable.woff2?v=daad491f09") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("/fonts/Newsreader-Italic-Variable.woff2?v=d22a7c4ac7") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
-@font-face { font-family: "Archivo"; src: url("/fonts/Archivo-Variable.woff2?v=798097478f") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
-@font-face { font-family: "DM Mono"; src: url("/fonts/DMMono-Regular.woff2?v=0b60b533b7") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cinzel"; src: url("/fonts/Cinzel-Variable.woff2?v=ec016d891c") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/Newsreader-Variable.woff2?v=dbefa3fc91") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/Newsreader-Italic-Variable.woff2?v=7dec4d934a") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("/fonts/Archivo-Variable.woff2?v=28c1a3d5da") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("/fonts/DMMono-Regular.woff2?v=a10a9dec87") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
   /* the desk and the sheet */
