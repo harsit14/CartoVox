@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CartoVox 1.1.1 — release notes</title>
+  <meta name="description" content="What changed in CartoVox 1.1.1: highlights, full changes and compatibility notes.">
+  <link rel="canonical" href="https://cartovox.org/releases/v1.1.1/">
+  <meta name="theme-color" content="#0b0c10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CartoVox 1.1.1 — release notes">
+  <meta property="og:description" content="What changed in CartoVox 1.1.1: highlights, full changes and compatibility notes.">
+  <meta property="og:url" content="https://cartovox.org/releases/v1.1.1/">
+  <meta property="og:image" content="https://cartovox.org/img/social-card.jpg?v=bac6faebbe">
+  <link rel="icon" href="/favicon.ico?v=fe52cfaba8" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="/img/icon-64.png?v=e3cc78e9d5">
+  <link rel="apple-touch-icon" href="/img/icon-180.png?v=b0b84997cd">
+  <link rel="stylesheet" href="/css/site.css?v=aad8a4f645">
+  <link rel="stylesheet" href="/css/guide.css?v=d78984a6ac">
+</head>
+<body class="doc-page release-page">
+<a class="skip" href="#main">Skip to content</a>
+<!-- RELEASE-1.1: remove this note when CartoVox 1.1 is published (one <p> per page; grep RELEASE-1.1). -->
+<header class="nav is-scrolled">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/" aria-label="CartoVox home">
+      <img class="nav-mark" src="/img/nav-mark-v3.svg?v=b24d2ae901" width="40" height="40" alt="">
+      <img class="nav-wordmark" src="/img/wordmark-v3.svg?v=c9aff99348" width="652" height="126" alt="CartoVox">
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/features/">Features</a>
+      <a href="/discover/">Discover</a>
+      <a href="/guide/">Guide</a>
+      <a href="/releases/" aria-current="page">Releases</a>
+      <a class="btn btn-gold btn-sm nav-cta-mobile" href="/#download">Download free</a>
+    </nav>
+    <a class="btn btn-gold btn-sm nav-cta" href="/#download">Download free</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/discover/">Discover</a><a href="/guide/">Guide</a><a href="/releases/" aria-current="page">Releases</a><a href="/#download">Download free</a></nav></noscript>
+<main id="main" class="guide">
+  <aside class="guide-toc" aria-label="Release navigation">
+    <p class="eyebrow">Releases</p>
+    <nav class="toc-list">
+      <a href="/releases/">All releases</a>
+      <a href="#full-notes">Full notes</a>
+      <a href="/releases/v1.1/"><span>1.1</span><small>2026-11-28</small></a>
+    </nav>
+  </aside>
+  <div class="guide-body">
+    <header class="guide-head">
+      <p class="eyebrow"><span class="plate-no">Edition</span>Release notes · 2 December 2026</p>
+      <h1>CartoVox 1.1.1</h1>
+      <p class="lede">Build a ringworld, start with your own lore, and choose which rivers and coastlines to export.</p>
+      <p class="muted small">The application was called <i>Atlas Studio</i> until version 0.8.2. CartoVox 1.0 and later are free downloads; Delta builds before it were shared with invited testers on the <a href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener">Discord server</a>. These notes are also readable offline inside the app, under Settings › Release notes. How to use the app is in the <a href="/guide/">guide</a>.</p>
+      <details class="mobile-contents"><summary>On this page</summary><nav class="toc-list mobile-toc" aria-label="Release navigation">
+      <a href="/releases/">All releases</a>
+      <a href="#full-notes">Full notes</a>
+      <a href="/releases/v1.1/"><span>1.1</span><small>2026-11-28</small></a>
+      </nav></details>
+    </header>
+    <p class="section-lede">Compare Ringworld and flat-world candidates before building. Keep the terrain and clear generated settlements, realms, languages and lore so you can write your own. Export rivers or an outline as GeoJSON. Intel Macs have a dedicated installer, and Linux users can choose a single-file AppImage.</p>
+    <article class="release release-detail release-full" id="v1.1.1">
+      <h2 id="full-notes">Full notes</h2>
+      <div class="doc-body">
+<p>CartoVox 1.1.1 follows CartoVox 1.1, released on 28 November 2026.</p>
+<h3 id="notes-highlights">Highlights</h3>
+<ul>
+<li>Compare terrain candidates before building a Ringworld or flat world.</li>
+<li>Keep the terrain and clear generated peoples and lore.</li>
+<li>Export just the rivers or land outline as GeoJSON.</li>
+<li>Run CartoVox on Linux x86-64 from a single AppImage file.</li>
+</ul>
+<h3 id="create">Create</h3>
+<ul>
+<li>Flat worlds now have a candidate workshop with five editable presets, terrain previews, favourites, climate and peoples controls, and Sketch, Quick or Full builds.</li>
+</ul>
+<ul>
+<li>Region builds now reserve disk space according to the estimated size of the build. A 1.1 GB region can fit with 67 GB free on a 2 TB drive.</li>
+<li>Importing a high-precision heightmap now preserves shallow valleys for rivers to follow. Generated terrain that follows a height guide gets drainage outlets, and maps keep visible rivers connected to their downstream channels across scale changes.</li>
+</ul>
+<ul>
+<li>Build a Ringworld from Create or the Library. Choose among five habitat presets, compare and shortlist candidate maps, or build directly from a seed. Tune the terrain pattern, mountains, coastlines, winds, spin gravity, rims and lighting, then explore the unrolled inner belt and see the terrain on the ring.</li>
+</ul>
+<ul>
+<li>Follow a Ringworld continuously east or west in Map appearance. Its map ink stops at the rims, seam-crossing continents stay inside the exported sheet, and new habitats can have seas along both rims.</li>
+</ul>
+<ul>
+<li>Before building from a Deep Time era, review the settings inherited from Create and choose whether this world gets suggested lore.</li>
+</ul>
+<h3 id="writing-lore-and-history">Writing, lore and history</h3>
+<ul>
+<li>Open Remove suggested lore directly from the Compendium. The editor explains what it keeps and shows any rebuild failure beside the action so you can retry.</li>
+<li>Removing lore keeps saved road endpoints when only some settlement names are edited.</li>
+</ul>
+<h3 id="editing-a-built-world">Editing a built world</h3>
+<ul>
+<li>On the world dashboard, one choice clears generated settlements, realms, languages and suggested lore together while keeping the terrain and your own creations.</li>
+<li>Rebuilding the peoples on Windows lets map readers finish before replacing the saved world archive.</li>
+</ul>
+<h3 id="maps-and-exports">Maps and exports</h3>
+<ul>
+<li>Renaming a mountain range updates its lettering on the open World map at every zoom.</li>
+<li>Spinning globe and Large map now respond when you click their settings. Scrolling or dragging inside an export panel leaves the map in place.</li>
+<li>Choose All, Just rivers or Just outline when downloading a world’s GeoJSON.</li>
+</ul>
+<h3 id="saving-updating-and-the-library">Saving, updating and the Library</h3>
+<ul>
+<li>Opening CartoVox replaces the startup screen in the window history. If Windows restores that screen during a session, it reconnects to the running app automatically.</li>
+</ul>
+<ul>
+<li>Windows setup checks for Microsoft Edge WebView2. If it is missing, choose Yes to download and install it before opening CartoVox. If Windows later falls back to its legacy browser, CartoVox offers the official WebView2 download before opening the licence screen.</li>
+</ul>
+<ul>
+<li>Intel Macs running macOS 14 or later have their own installer. Choose the x64 disk image for an Intel processor.</li>
+</ul>
+      </div>
+    </article>
+    <nav class="release-pager" aria-label="Neighbouring releases">
+      <a href="/releases/v1.1/">← CartoVox 1.1</a>
+      <span></span>
+    </nav>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="/img/lockup-v3.svg?v=457fbc1a9d" width="200" height="258" alt="CartoVox" loading="lazy" decoding="async">
+      <p class="footer-tag">Simulate. Map. Write. Play.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <div>
+        <p class="footer-h">CartoVox</p>
+        <a href="/features/">Features</a>
+        <a href="/discover/">Discover</a>
+        <a href="/#download">Download</a>
+        <a href="/releases/">Releases</a>
+      </div>
+      <div>
+        <p class="footer-h">Learn</p>
+        <a href="/guide/">Guide</a>
+        <a href="/guide/videos/">Video guides</a>
+        <a href="/features/#faq">FAQ</a>
+        <a href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener">Discord community</a>
+      </div>
+      <div>
+        <p class="footer-h">Legal</p>
+        <a href="/privacy/">Privacy</a>
+        <a href="/eula/">Licence</a>
+        <a href="/third-party-notices/">Third-party notices</a>
+      </div>
+    </nav>
+    <p class="footer-fine">© 2026 Harsit Upadhya. CartoVox is proprietary software; the worlds and screenshots shown here were made with it. This site sets no cookies and runs no analytics.</p>
+  </div>
+</footer>
+<script src="/js/site.js?v=1f3faa318b" defer></script>
+</body>
+</html>

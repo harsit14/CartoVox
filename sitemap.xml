@@ -10,15 +10,15 @@
   </url>
   <url>
     <loc>https://cartovox.org/features/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://cartovox.org/guide/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://cartovox.org/guide/create/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://cartovox.org/guide/library/</loc>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://cartovox.org/releases/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://cartovox.org/releases/v0.1.1/</loc>
@@ -237,7 +237,11 @@
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
+    <loc>https://cartovox.org/releases/v1.1.1/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
     <loc>https://cartovox.org/releases/v1.1/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>
