@@ -181,8 +181,6 @@ PAGE = """<!doctype html>
 </head>
 <body class="doc-page">
 <a class="skip" href="#main">Skip to content</a>
-<!-- RELEASE-1.1: remove this note when CartoVox 1.1 is published (one <p> per page; grep RELEASE-1.1). -->
-<p class="soon-banner" role="note"><b>CartoVox 1.1 is coming soon.</b> Today’s download is CartoVox 1.0.1, which updates itself when 1.1 is out. <a href="/releases/">Release notes</a></p>
 <header class="nav">
   <div class="nav-inner">
     <a class="nav-brand" href="/" aria-label="CartoVox home">
