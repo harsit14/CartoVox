@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CartoVox 1.1.3 — release notes</title>
+  <meta name="description" content="What changed in CartoVox 1.1.3: highlights, full changes and compatibility notes.">
+  <link rel="canonical" href="https://cartovox.org/releases/v1.1.3/">
+  <meta name="theme-color" content="#0b0c10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CartoVox 1.1.3 — release notes">
+  <meta property="og:description" content="What changed in CartoVox 1.1.3: highlights, full changes and compatibility notes.">
+  <meta property="og:url" content="https://cartovox.org/releases/v1.1.3/">
+  <meta property="og:image" content="https://cartovox.org/img/social-card.jpg?v=bac6faebbe">
+  <link rel="icon" href="/favicon.ico?v=fe52cfaba8" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="/img/icon-64.png?v=e3cc78e9d5">
+  <link rel="apple-touch-icon" href="/img/icon-180.png?v=b0b84997cd">
+  <link rel="stylesheet" href="/css/site.css?v=aad8a4f645">
+  <link rel="stylesheet" href="/css/guide.css?v=d78984a6ac">
+</head>
+<body class="doc-page release-page">
+<a class="skip" href="#main">Skip to content</a>
+<!-- RELEASE-1.1: remove this note when CartoVox 1.1 is published (one <p> per page; grep RELEASE-1.1). -->
+<header class="nav is-scrolled">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/" aria-label="CartoVox home">
+      <img class="nav-mark" src="/img/nav-mark-v3.svg?v=b24d2ae901" width="40" height="40" alt="">
+      <img class="nav-wordmark" src="/img/wordmark-v3.svg?v=c9aff99348" width="652" height="126" alt="CartoVox">
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/features/">Features</a>
+      <a href="/discover/">Discover</a>
+      <a href="/guide/">Guide</a>
+      <a href="/releases/" aria-current="page">Releases</a>
+      <a class="btn btn-gold btn-sm nav-cta-mobile" href="/#download">Download free</a>
+    </nav>
+    <a class="btn btn-gold btn-sm nav-cta" href="/#download">Download free</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/discover/">Discover</a><a href="/guide/">Guide</a><a href="/releases/" aria-current="page">Releases</a><a href="/#download">Download free</a></nav></noscript>
+<main id="main" class="guide">
+  <aside class="guide-toc" aria-label="Release navigation">
+    <p class="eyebrow">Releases</p>
+    <nav class="toc-list">
+      <a href="/releases/">All releases</a>
+      <a href="#full-notes">Full notes</a>
+      <a href="/releases/v1.1.2/"><span>1.1.2</span><small>2026-12-06</small></a>
+    </nav>
+  </aside>
+  <div class="guide-body">
+    <header class="guide-head">
+      <p class="eyebrow"><span class="plate-no">Edition</span>Release notes · 6 December 2026</p>
+      <h1>CartoVox 1.1.3</h1>
+      <p class="lede">Wall maps and night-sky posters a print shop accepts, seasonal wind maps, and moons and planets with surfaces of their own.</p>
+      <p class="muted small">The application was called <i>Atlas Studio</i> until version 0.8.2. CartoVox 1.0 and later are free downloads; Delta builds before it were shared with invited testers on the <a href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener">Discord server</a>. These notes are also readable offline inside the app, under Settings › Release notes. How to use the app is in the <a href="/guide/">guide</a>.</p>
+      <details class="mobile-contents"><summary>On this page</summary><nav class="toc-list mobile-toc" aria-label="Release navigation">
+      <a href="/releases/">All releases</a>
+      <a href="#full-notes">Full notes</a>
+      <a href="/releases/v1.1.2/"><span>1.1.2</span><small>2026-12-06</small></a>
+      </nav></details>
+    </header>
+    <p class="section-lede">Print your world as a wall map a print shop accepts: exact poster sizes in CMYK, a Wall map for print look with strong hill shading, ranked place names and globe insets, and a check of the saved PDF. Print your night sky as a poster, map the seasonal winds, export the orrery as PDF or SVG, give moons and planets their own surfaces and set an eclipse on the solstice. On Windows, builds no longer slow down in the background, and Setup can update a copy that lost its registration.</p>
+    <article class="release release-detail release-full" id="v1.1.3">
+      <h2 id="full-notes">Full notes</h2>
+      <div class="doc-body">
+<p>CartoVox 1.1.3 follows CartoVox 1.1.2, released on 6 December 2026.</p>
+<h3 id="notes-highlights">Highlights</h3>
+<ul>
+<li>Print your world as a wall map a print shop accepts, in exact sizes and CMYK.</li>
+<li>Print your world's night sky as a wall poster.</li>
+<li>Map the seasonal winds, and export the orrery as a PDF or SVG.</li>
+<li>Give moons and planets their own surfaces, and set an eclipse on the solstice.</li>
+</ul>
+<h3 id="fixes">Fixes</h3>
+<ul>
+<li>In the installed app, "Original" (Map layers and Atlas plates), "Poster PDF" and "Open base PNG" now save the file from inside CartoVox. They used to open the system browser, which showed only {"error": "This API requires the application window"}.</li>
+<li>Windows Setup can update a personal CartoVox installation that Windows no longer listed (uninstalling a second personal copy removed its registration). Setup used to stop with "Choose an empty folder", and that copy's uninstaller refused to run. When Setup does refuse a folder, it now names it.</li>
+</ul>
+<h3 id="speed">Speed</h3>
+<ul>
+<li>On Windows 11, a world build is no longer slowed down for running without a window. Windows could throttle CartoVox's windowless build workers onto a processor's slower efficiency cores at lower clocks, which made some Full builds up to 5% slower. CartoVox now asks Windows to run them at full speed. Every world comes out exactly as before.</li>
+<li>On a Mac, the experimental Metal setting (Settings › Performance) no longer slows a build down. It used to solve the climate one season at a time, which made a Full build about a fifth slower. Now the seasons run side by side, as they do on the CPU.</li>
+<li>On Windows and Linux, Settings › Performance now explains that GPU acceleration is Mac-only and that the CPU builds the same worlds.</li>
+</ul>
+<h3 id="sky-planet">Sky &amp; planet</h3>
+<ul>
+<li>Sky setup supports up to 16 companion planets and eight added moons around each host.</li>
+<li>Export the orrery as a printable PDF or an editable SVG, with planet orbits, your asteroid belt, and an inset showing the moons that orbit your world.</li>
+<li>Set an authored solar eclipse to recur on either hemisphere’s summer solstice. The Sky panel also explains why eclipses predicted from the moon’s orbit drift through the year.</li>
+<li>Give a moon or planet its own look. Pick a material and colours or describe it, such as white marble with iron veins. Its map, globe and picture exports use the same surface.</li>
+</ul>
+<h3 id="weather">Weather</h3>
+<ul>
+<li>The Seasonal wind map shows wind arrows, trade winds, westerlies, polar winds, monsoons, pressure centres and the tropical convergence belt. Scrub through the year and export the chosen season as a PNG or an editable SVG with its legend.</li>
+</ul>
+<h3 id="maps-and-exports">Maps and exports</h3>
+<ul>
+<li>The vector map prints as a wall poster a print shop accepts. Choose an exact 18 x 24, 24 x 36 or 27 x 40 in poster, or your own width and height in inches or millimetres. The page is exactly that size, turned whichever way holds the larger map. Pick Print (CMYK) for the shop's colours, and add the new Shaded relief layer, drawn at 300 dpi for the sheet. The setup says what the PDF will be before you export, then checks the saved file and shows the result: size, picture resolution, CMYK, embedded fonts and one flat page.</li>
+<li>New "Wall map for print" look in the vector map setup. One choice sets up a 24 x 36 in CMYK poster in the style of a national wall map: height colours from green lowlands through browns to pale peaks, strong hill shading, roads, rail, rivers and dashed realm borders. It also adds ranked place names (realm capitals in bold, then cities, then towns), summit heights, numbered lines of latitude and longitude round the edge, a height and depth scale, and three globe insets (both poles and the sheet's centre). A bigger sheet fits more names, and no two names overlap. You can still change any layer afterwards.</li>
+<li>Shaded relief is much stronger, so it shows clearly in print. Each world's hill shading is scaled to its own slopes. Mountains get deep shadows from a north-west light, and plains stay almost clear.</li>
+<li>Print your world’s night sky as a wall poster. Both hemispheres show star brightness, the sky grid and a constellation key. Add an orrery inset and check the paper size, colour and embedded fonts before handing the PDF to a print shop.</li>
+<li>Searching for “straight edges” now opens Built island in Sculpt, with the setting at the top of Shape. Search also finds the tools for cenotes, white and black sand, moon and planet maps, removing generated settlements, and checking for updates.</li>
+</ul>
+      </div>
+    </article>
+    <nav class="release-pager" aria-label="Neighbouring releases">
+      <a href="/releases/v1.1.2/">← CartoVox 1.1.2</a>
+      <span></span>
+    </nav>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="/img/lockup-v3.svg?v=457fbc1a9d" width="200" height="258" alt="CartoVox" loading="lazy" decoding="async">
+      <p class="footer-tag">Simulate. Map. Write. Play.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <div>
+        <p class="footer-h">CartoVox</p>
+        <a href="/features/">Features</a>
+        <a href="/discover/">Discover</a>
+        <a href="/#download">Download</a>
+        <a href="/releases/">Releases</a>
+      </div>
+      <div>
+        <p class="footer-h">Learn</p>
+        <a href="/guide/">Guide</a>
+        <a href="/guide/videos/">Video guides</a>
+        <a href="/features/#faq">FAQ</a>
+        <a href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener">Discord community</a>
+      </div>
+      <div>
+        <p class="footer-h">Legal</p>
+        <a href="/privacy/">Privacy</a>
+        <a href="/eula/">Licence</a>
+        <a href="/third-party-notices/">Third-party notices</a>
+      </div>
+    </nav>
+    <p class="footer-fine">© 2026 Harsit Upadhya. CartoVox is proprietary software; the worlds and screenshots shown here were made with it. This site sets no cookies and runs no analytics.</p>
+  </div>
+</footer>
+<script src="/js/site.js?v=1f3faa318b" defer></script>
+</body>
+</html>
