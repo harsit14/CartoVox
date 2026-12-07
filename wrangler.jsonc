@@ -13,7 +13,7 @@
     // Route guide media through the script for byte ranges, and download links
     // through it to count them (worker/downloads.js); pages stay static.
     "run_worker_first": ["/v1/*", "/admin", "/admin/*", "/media/guides/*",
-      "/get/*", "/download", "/download/", "/beta", "/beta/", "/stats/*"]
+      "/get/*", "/download", "/download/", "/beta", "/beta/", "/stats/*", "/downloads.json"]
   },
   "d1_databases": [
     {

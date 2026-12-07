@@ -181,4 +181,23 @@
       guideVideos.forEach((other) => { if (other !== video) other.pause(); });
     });
   });
+
+  // The homepage's download count (worker/public-downloads.js). The slots stay
+  // hidden unless the count arrives, so a failure shows nothing rather than 0.
+  const downloadSlots = document.querySelectorAll("[data-downloads]");
+  if (downloadSlots.length) {
+    fetch("/downloads.json", { headers: { accept: "application/json" } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((counts) => {
+        if (!counts || !(Number(counts.total) > 0)) return;
+        const number = (value) => Number(value || 0).toLocaleString("en-US");
+        for (const key of ["total", "windows", "macos", "linux"]) {
+          document.querySelectorAll(`[data-downloads-${key}]`).forEach((node) => {
+            node.textContent = number(counts[key]);
+          });
+        }
+        downloadSlots.forEach((slot) => { slot.hidden = false; });
+      })
+      .catch(() => {});
+  }
 })();

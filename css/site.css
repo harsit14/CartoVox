@@ -612,6 +612,8 @@ kbd { font-family: var(--font-ui); font-size: 0.78em; padding: 1px 6px; border: 
 .facts div:last-child { border-right: 0; margin-right: 0; }
 .facts dt { font: 600 0.64rem/1.4 var(--font-ui); font-stretch: 80%; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-3); }
 .facts dd { margin: 3px 0 0; font: 400 0.82rem/1.4 var(--font-mono); color: var(--text); }
+.facts-note { margin: 10px 0 0; }
+.facts-note b { font-family: var(--font-mono); font-weight: 400; color: var(--text); }
 @media (min-width: 641px) { .facts { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; } .facts dt, .facts dd { white-space: nowrap; } }
 @media (min-width: 641px) and (max-width: 1240px) { .facts div:nth-child(4) dd { white-space: normal; } }
 

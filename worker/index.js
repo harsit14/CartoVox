@@ -8,6 +8,7 @@
 import { handle } from './delta/service.js';
 import { serveGuideVideo } from './media.js';
 import { DOWNLOAD_PATH, STATS_PATH, handleDownload, handleStats } from './downloads.js';
+import { PUBLIC_DOWNLOADS_PATH, handlePublicDownloads } from './public-downloads.js';
 
 const SERVICE = /^\/(v1(\/|$)|admin(\/|$))/;
 
@@ -17,6 +18,7 @@ export default {
     if (SERVICE.test(path)) return handle(request, env);
     if (DOWNLOAD_PATH.test(path)) return handleDownload(request, env, ctx);
     if (STATS_PATH.test(path)) return handleStats(request, env);
+    if (PUBLIC_DOWNLOADS_PATH.test(path)) return handlePublicDownloads(request, ctx);
     if (/^\/media\/guides\/[^/]+\/[^/]+\.mp4$/.test(path)) return serveGuideVideo(request, env.ASSETS, ctx);
     return env.ASSETS.fetch(request);
   },
