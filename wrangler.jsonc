@@ -28,5 +28,8 @@
   },
   // ADMIN_TOKEN (the /admin and /stats/downloads password) is an encrypted secret set in the
   // dashboard: Workers & Pages -> cartovox -> Settings -> Variables and Secrets.
+  // GITHUB_TOKEN (optional) is a secret set the same way: a fine-grained GitHub token with read-only
+  // access to public repositories, so the homepage's download count (worker/public-downloads.js)
+  // gets GitHub's authenticated allowance instead of the shared anonymous one.
   "observability": { "enabled": true }
 }
