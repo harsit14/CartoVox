@@ -1057,7 +1057,7 @@ function adminApp() {
     writeAddress(state.view, slot); fromAddress();
   }
   function fromAddress() {
-    const nextSlot = (/^#(D-\d{3,5})$/.exec(location.hash || '') || [])[1] || '';
+    const nextSlot = (/^#(D-\d{3,5}|anonymous)$/.exec(location.hash || '') || [])[1] || '';
     const requested = new URLSearchParams(location.search || '').get('view');
     const nextView = VIEWS[requested] ? requested : 'overview';
     if (nextSlot === state.slot && state.data) {
@@ -1246,7 +1246,7 @@ function adminApp() {
   $('auto').checked = store.get(AUTO) === '1';
   $('hide-test').checked = store.get(HIDE) !== '0';
   const savedToken = store.get(KEY) || '';
-  state.slot = (/^#(D-\d{3,5})$/.exec(location.hash || '') || [])[1] || '';
+  state.slot = (/^#(D-\d{3,5}|anonymous)$/.exec(location.hash || '') || [])[1] || '';
   const initialView = new URLSearchParams(location.search || '').get('view');
   state.view = VIEWS[initialView] ? initialView : 'overview';
   if (savedToken) authenticate(savedToken, true); else $('t').focus();

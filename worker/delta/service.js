@@ -1,9 +1,21 @@
 // CartoVox Delta service: a Cloudflare Worker over a D1 database.
 //
-// The desktop app (desktop/delta_access/service.py) calls two routes:
+// Delta builds (up to Delta V16.1, the last) call two routes:
 //   POST /v1/activate  register a computer under an access code's digest
 //   POST /v1/events    a batch of usage events (empty = a check-in)
-// Every answer carries the code's status, which is how a code is revoked.
+// CartoVox 1.0 has no access codes. Its usage report is opt-in, off by
+// default, and registers with
+//   POST /v1/register  {install_id, facts} -> {token, status}
+// then sends the same /v1/events batches, and may ask
+//   POST /v1/forget    {install_id, token} -> {status: "forgotten", deleted}
+// for everything it sent to be deleted. No route stores an IP address.
+// An anonymous install carries no
+// code and belongs to no person's slot: it sits under the reserved slot
+// "anonymous", known only by the random 32-hex id the app made when the
+// author opted in (a Reset makes a new one), with the same facts and event
+// shapes a Delta build sends.
+// Every answer carries the status of the install's code (or of the reserved
+// row), which is how a code is revoked and anonymous reports switched off.
 //
 // The owner reads the results at /admin (the dashboard in admin.js, which
 // asks for the admin token once) or through /v1/admin/report;
@@ -30,6 +42,8 @@ export const SCHEMA = [
     os TEXT, os_version TEXT, arch TEXT, cpu_count INTEGER, memory_gb REAL,
     event_count INTEGER NOT NULL DEFAULT 0)`,
   'CREATE INDEX IF NOT EXISTS installs_slot ON installs(slot)',
+  // Bounds the daily anonymous-registration count to the last day's rows.
+  'CREATE INDEX IF NOT EXISTS installs_slot_first_seen ON installs(slot, first_seen)',
   `CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY AUTOINCREMENT, install_id TEXT NOT NULL, slot TEXT NOT NULL,
     at TEXT NOT NULL, received_at TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL,
@@ -43,8 +57,15 @@ export const SCHEMA = [
 
 const readiness = new WeakMap();
 
-// Tables, then every issued code (desktop/delta_access/issuer.py writes
-// codes.js). INSERT OR IGNORE never brings a withdrawn code back.
+// The reserved codes row every anonymous install hangs from. Its digest is
+// not 32 hex, so /v1/activate can never match it; revoking the slot through
+// /v1/admin/codes/anonymous switches anonymous reports off.
+export const ANON_SLOT = 'anonymous';
+const ANON_DIGEST = 'anonymous';
+
+// Tables, then every issued Delta code (codes.js, frozen since Delta
+// ended), then the anonymous row. INSERT OR IGNORE never brings a
+// withdrawn code, or switched-off anonymous reports, back.
 export async function ensureReady(env) {
   let ready = readiness.get(env.DB);
   if (!ready) {
@@ -60,6 +81,8 @@ export async function ensureReady(env) {
           + group.map(() => '(?, ?, ?)').join(', '))
           .bind(...group.flatMap(([digest, slot]) => [digest, slot, Number(CODES.max_installs || 3)])));
       }
+      statements.push(env.DB.prepare(`INSERT OR IGNORE INTO codes (digest, slot, max_installs, note)
+        VALUES (?, ?, 0, 'CartoVox 1.0 opt-in reports')`).bind(ANON_DIGEST, ANON_SLOT));
       await env.DB.batch(statements);
     })().catch(error => { readiness.delete(env.DB); throw error; });
     readiness.set(env.DB, ready);
@@ -163,6 +186,54 @@ async function activate(request, env) {
   return json({ ok: true, token, slot: code.slot, status: 'active' });
 }
 
+// CartoVox 1.0: an opt-in install registers with no code. A known anonymous
+// id is re-keyed (new token, fresh facts); an id a Delta code registered is
+// never moved; at most ANON_DAILY_REGISTRATIONS new ids a day, so a script
+// cannot fill the free D1 plan with endless installs.
+async function register(request, env) {
+  const [body, failure] = await readJson(request);
+  if (failure) return failure;
+  const installId = String(body.install_id || '');
+  if (!HEX32.test(installId)) return json({ error: 'That request did not come from CartoVox.' }, 400);
+  const anonymous = await env.DB.prepare('SELECT status FROM codes WHERE slot = ?').bind(ANON_SLOT).first();
+  if (!anonymous || anonymous.status === 'revoked') {
+    return json({ error: 'Anonymous usage reports are switched off.', status: 'revoked' }, 403);
+  }
+  const existing = await env.DB.prepare('SELECT slot FROM installs WHERE id = ?').bind(installId).first();
+  if (existing && existing.slot !== ANON_SLOT) {
+    return json({ error: 'That install id is already registered.', status: 'taken' }, 409);
+  }
+  if (!existing) {
+    const since = new Date(Date.now() - 86400000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+    const recent = await env.DB.prepare(
+      'SELECT COUNT(*) AS n FROM installs WHERE slot = ? AND first_seen >= ?').bind(ANON_SLOT, since).first();
+    if ((recent?.n || 0) >= Number(env.ANON_DAILY_REGISTRATIONS || 2000)) {
+      return json({ error: 'The usage service is busy. CartoVox will try again later.', status: 'busy' }, 429);
+    }
+  }
+  const token = randomHex(32);
+  const facts = body.facts && typeof body.facts === 'object' ? body.facts : {};
+  const stamp = now();
+  // The WHERE keeps a Delta install where it is even if one registered
+  // between the check above and this write.
+  const written = await env.DB.prepare(`INSERT INTO installs (id, slot, token_hash, first_seen, last_seen,
+      app_version, release, os, os_version, arch, cpu_count, memory_gb)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET token_hash = excluded.token_hash,
+      last_seen = excluded.last_seen, app_version = excluded.app_version, release = excluded.release,
+      os = excluded.os, os_version = excluded.os_version, arch = excluded.arch,
+      cpu_count = excluded.cpu_count, memory_gb = excluded.memory_gb
+    WHERE installs.slot = excluded.slot`)
+    .bind(installId, ANON_SLOT, await sha256(token), stamp, stamp, clip(facts.app_version, 40),
+      clip(facts.release, 40), clip(facts.os, 40), clip(facts.os_version, 80), clip(facts.arch, 40),
+      number(facts.cpu_count), number(facts.memory_gb))
+    .run();
+  if (written?.meta && written.meta.changes === 0) {
+    return json({ error: 'That install id is already registered.', status: 'taken' }, 409);
+  }
+  return json({ ok: true, token, status: 'active' });
+}
+
 async function events(request, env) {
   const [body, failure] = await readJson(request);
   if (failure) return failure;
@@ -177,7 +248,8 @@ async function events(request, env) {
     return json({ error: 'This computer is not registered for Delta.', status: 'unknown_install' }, 401);
   }
   if (install.status === 'revoked') {
-    return json({ error: 'This access code has been withdrawn.', status: 'revoked' }, 403);
+    return json({ error: install.slot === ANON_SLOT ? 'Anonymous usage reports are switched off.'
+      : 'This access code has been withdrawn.', status: 'revoked' }, 403);
   }
   const batch = Array.isArray(body.events) ? body.events.slice(0, MAX_EVENTS) : [];
   const stamp = now();
@@ -205,6 +277,35 @@ async function events(request, env) {
   return json({ ok: true, status: 'active', accepted: statements.length - 1 });
 }
 
+// CartoVox 1.1.5: an author who turns reports off can ask for what their
+// install sent to be deleted. The install's own token proves the id is
+// theirs; every event under it, and the install row, go. An id the service
+// does not know (already deleted, never registered) answers the same, so a
+// retry after a lost reply is harmless. Only anonymous installs: a Delta
+// computer's history stays the owner's to free (/v1/admin/codes/<slot>).
+async function forget(request, env) {
+  const [body, failure] = await readJson(request);
+  if (failure) return failure;
+  const installId = String(body.install_id || '');
+  if (!HEX32.test(installId) || typeof body.token !== 'string') {
+    return json({ error: 'That request did not come from CartoVox.' }, 400);
+  }
+  const install = await env.DB.prepare('SELECT slot, token_hash FROM installs WHERE id = ?')
+    .bind(installId).first();
+  if (!install) return json({ ok: true, status: 'forgotten', deleted: 0 });
+  if (!sameText(install.token_hash, await sha256(body.token))) {
+    return json({ error: 'This computer is not registered.', status: 'unknown_install' }, 401);
+  }
+  if (install.slot !== ANON_SLOT) {
+    return json({ error: 'Only anonymous usage reports can be deleted here.', status: 'refused' }, 403);
+  }
+  const [removed] = await env.DB.batch([
+    env.DB.prepare('DELETE FROM events WHERE install_id = ?').bind(installId),
+    env.DB.prepare('DELETE FROM installs WHERE id = ?').bind(installId),
+  ]);
+  return json({ ok: true, status: 'forgotten', deleted: Number(removed?.meta?.changes || 0) });
+}
+
 function authorised(request, env) {
   // Both sides trimmed: a secret pasted with a trailing line break or space
   // could never match a header, and the owner saw only "Not authorised".
@@ -217,11 +318,14 @@ const DAY_MS = 86400000;
 // The per-minute workspace counts a Delta V2 page sends (not the per-tab
 // ones, which count the same minutes again).
 const ACTIVE_KEY = "'ui:time:%' AND key NOT LIKE 'ui:time:tab:%'";
-const SLOT = /^D-\d{3,5}$/;
+// A Delta code's slot, or the reserved one CartoVox 1.0's anonymous reports use.
+const SLOT = /^(D-\d{3,5}|anonymous)$/;
 
 // ?days=7|30|90 (anything else: all time), ?tz=<minutes east of UTC> for the
 // owner's own calendar days, ?exclude=D-051,... to leave test codes out, and
 // ?slot=D-012 for one tester's numbers alone (exclude is then ignored).
+// "anonymous" works in both: ?slot=anonymous for 1.0 reports alone,
+// ?exclude=anonymous for Delta testers alone.
 export function reportOptions(url) {
   const days = [7, 30, 90].includes(Number(url.searchParams.get('days')))
     ? Number(url.searchParams.get('days')) : 0;
@@ -496,9 +600,11 @@ async function report(env, { days = 0, tz = 0, exclude = [], slot = null } = {})
       unclean: seen?.unclean || 0,
       last_event: seen?.last_event || null, days: seen?.days || {} };
   });
-  totals.codes_issued = codes.length;
-  totals.codes_activated = codes.filter(code => code.computers > 0).length;
-  totals.codes_revoked = codes.filter(code => code.status === 'revoked').length;
+  // The anonymous row is not an issued code.
+  const issued = codes.filter(code => code.slot !== ANON_SLOT);
+  totals.codes_issued = issued.length;
+  totals.codes_activated = issued.filter(code => code.computers > 0).length;
+  totals.codes_revoked = issued.filter(code => code.status === 'revoked').length;
 
   const machines = (data.machines)
     .filter(machine => inScope(machine.slot));
@@ -576,7 +682,7 @@ async function admin(request, env, path) {
   if (request.method === 'GET' && path === '/v1/admin/report') {
     return json(await report(env, reportOptions(new URL(request.url))));
   }
-  const match = path.match(/^\/v1\/admin\/codes\/(D-\d{3,5})$/);
+  const match = path.match(/^\/v1\/admin\/codes\/(D-\d{3,5}|anonymous)$/);
   if (request.method === 'POST' && match) {
     const [body, failure] = await readJson(request);
     if (failure) return failure;
@@ -618,11 +724,13 @@ export async function handle(request, env) {
         return new Response(ADMIN_SCRIPT, { headers: {
           'content-type': 'application/javascript; charset=utf-8', ...ADMIN_HEADERS } });
       }
-      if (path === '/v1/health' || path === '/v1/activate' || path === '/v1/events') {
+      if (['/v1/health', '/v1/activate', '/v1/register', '/v1/events', '/v1/forget'].includes(path)) {
         await ensureReady(env);
         if (request.method === 'GET' && path === '/v1/health') return json({ ok: true });
         if (request.method === 'POST' && path === '/v1/activate') return await activate(request, env);
+        if (request.method === 'POST' && path === '/v1/register') return await register(request, env);
         if (request.method === 'POST' && path === '/v1/events') return await events(request, env);
+        if (request.method === 'POST' && path === '/v1/forget') return await forget(request, env);
       }
       return json({ error: 'Not found.' }, 404);
     } catch (error) {

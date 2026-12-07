@@ -1,6 +1,7 @@
-// Written by desktop/delta_access/issuer.py: every issued code's digest and
-// slot. The service loads them into D1 on first use; withdrawing a code
-// happens in D1, never by editing this file.
+// Every issued Delta code's digest and slot, written by the Delta issuer
+// (removed from the app in CartoVox 1.0; no more codes are issued). The
+// service loads them into D1 on first use; withdrawing a code happens in D1,
+// never by editing this file.
 export default {
   "max_installs": 3,
   "codes": {
