@@ -1,9 +1,9 @@
 # Short doors. From 1.0 CartoVox is a free download from its release page;
 # the community and support stay on Discord. The old Delta and invite doors
-# lead to the homepage's download section.
+# lead to the homepage's download section. /download and /beta (to the latest
+# release page) are answered by the Worker, which counts the click first:
+# see worker/downloads.js and run_worker_first in wrangler.jsonc.
 /discord   https://discord.gg/Y5aRPkk8g2  302
-/download  https://github.com/harsit14/cartovox-releases/releases/latest  302
-/beta      https://github.com/harsit14/cartovox-releases/releases/latest  302
 /delta     /#download                    302
 /invite    /#download                    302
 /licence   /eula/                        301

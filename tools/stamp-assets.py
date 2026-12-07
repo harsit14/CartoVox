@@ -6,6 +6,10 @@
 Content hashes make changed assets fetch under new URLs, including branding
 images cached for a month. Run this last, after any generator has written its
 files. Manifest icon URLs are stamped before hashing the manifest itself.
+
+It also turns any direct GitHub release link pasted into a page (a release
+file, a release page, or latest) into the site's counted form under /get/
+(worker/downloads.js), so a release edit can paste GitHub's own addresses.
 """
 from __future__ import annotations
 
@@ -33,6 +37,23 @@ SCREENSHOTS = tuple(path.relative_to(ROOT).as_posix()
 def stamp(text: str, rel: str, digest: str) -> str:
     pattern = re.compile(r"(/" + re.escape(rel) + r")(?:(?:\?v=)[0-9a-f]+)?")
     return pattern.sub(lambda m: f"{m.group(1)}?v={digest}", text)
+
+
+RELEASES = "https://github.com/harsit14/cartovox-releases/releases/"
+# GitHub release addresses and their counted /get/ forms; the Worker
+# redirects each back to exactly the address on the left.
+RELEASE_LINKS = (
+    (re.compile(re.escape(RELEASES) + r"download/(v[0-9][0-9A-Za-z.-]*)/([A-Za-z0-9][A-Za-z0-9._+-]*)"), r"/get/\1/\2"),
+    (re.compile(re.escape(RELEASES) + r"latest/download/([A-Za-z0-9][A-Za-z0-9._+-]*)"), r"/get/latest/\1"),
+    (re.compile(re.escape(RELEASES) + r"tag/(v[0-9][0-9A-Za-z.-]*)"), r"/get/\1"),
+    (re.compile(re.escape(RELEASES) + r"latest(?![/A-Za-z0-9])"), "/get/latest"),
+)
+
+
+def count_download_links(text: str) -> str:
+    for pattern, replacement in RELEASE_LINKS:
+        text = pattern.sub(replacement, text)
+    return text
 
 
 def main() -> None:
@@ -65,6 +86,7 @@ def main() -> None:
         if ".git" in page.parts:
             continue
         text = original = page.read_text(encoding="utf-8")
+        text = count_download_links(text)
         for rel, digest in {**font_stamps, **stamps}.items():
             text = stamp(text, rel, digest)
         if text != original:

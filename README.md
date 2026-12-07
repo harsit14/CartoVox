@@ -24,8 +24,8 @@ together with the Delta service CartoVox's Delta builds talk to (`worker/`).
 | `fonts/` | Subsetted Newsreader (prose), Archivo (interface), DM Mono (figures and notes) and Cinzel (map lettering) for the published pages: the app's own faces |
 | `font-sources/` | Unserved OFL font originals used to rebuild the subsets |
 | `img/` | Every image the site ships, derived by `tools/build-images.py` |
-| `_headers`, `_redirects` | Static-asset headers (CSP, caching) and short links (`/download`, `/beta` to the release page; `/delta`, `/invite` to the download section; `/discord`) |
-| `worker/`, `wrangler.jsonc`, `.assetsignore` | The Worker: static files straight from the assets, and the Delta service (`/v1/…` for the app, `/admin` for the owner's report). The service is copied from the app repository by `tools/sync-delta-service.py` |
+| `_headers`, `_redirects` | Static-asset headers (CSP, caching) and short links (`/delta`, `/invite` to the download section; `/discord`). `/download` and `/beta` (to the latest release page) are answered by the Worker so they are counted |
+| `worker/`, `wrangler.jsonc`, `.assetsignore` | The Worker: static files straight from the assets, the Delta service (`/v1/…` for the app, `/admin` for the owner's report), and counted download links (`/get/…`, `/download`, `/beta`) with their report at `/stats/downloads` (`worker/downloads.js`, `worker/downloads-page.js`). The service is copied from the app repository by `tools/sync-delta-service.py` |
 | `robots.txt`, `sitemap.xml`, `site.webmanifest` | Crawl controls; the sitemap is generated from indexable canonical pages |
 
 ## Positioning and onboarding
@@ -127,10 +127,38 @@ free for everyone, with no invite or access code.
 ## Downloads
 
 From 1.0 the installers are published on GitHub Releases
-(`harsit14/cartovox-releases`). Every download button on the site uses a stable
-per-file link, `https://github.com/harsit14/cartovox-releases/releases/latest/download/<file>`,
-so the file names in `index.html` must match the release's assets exactly;
-`/download` and `/beta` redirect to the latest release page. GitHub appears
+(`harsit14/cartovox-releases`). Every download link on the site goes through
+the Worker, which counts the click and then 302-redirects to the same GitHub
+address: `/get/<tag>/<file>` for a release file (GitHub's
+`…/releases/download/<tag>/<file>`), `/get/<tag>` for a release page (“All
+files”), `/get/latest/<file>` and `/get/latest`; `/download` and `/beta` go to
+the latest release page. The file names in `index.html` must match the
+release's assets exactly. At a release, paste GitHub's own addresses if that is
+easier: `tools/stamp-assets.py` (run last anyway) rewrites every direct GitHub
+release link in a page to its `/get/` form. The Worker redirects only to
+`harsit14/cartovox-releases` release addresses; anything else under `/get/`
+gets the 404 page.
+
+Each click is one row in the D1 table `download_clicks` (binding `DB`):
+UTC time, file, version, platform (from the file name), the site page the
+link was on (the referrer's path on cartovox.org, another site's host, or
+`direct`) and Cloudflare's country. No IP address, user agent, cookie or
+identifier, and no client-side script. The table is created by the Worker on
+its first write (no migration, no production step). Link unfurlers and
+crawlers (user agents naming a bot, crawler, spider or preview) are not
+counted; HEAD requests are redirected without a row. The write runs after the
+redirect is answered (`ctx.waitUntil`), and a failed write only logs.
+
+The owner reads the counts at `/stats/downloads` with the same `ADMIN_TOKEN`
+as `/admin` (asked for in the page and sent only as a bearer header; a token
+remembered by `/admin` opens it too): clicks per day for 90 days, by file and
+platform, version, page, country, the latest 200 clicks, and a CSV of every
+row. The privacy page's “Download and Discord links” section says what is
+counted; keep it in step with any change here.
+
+To try it locally, put a dummy `ADMIN_TOKEN=…` in `.dev.vars` (gitignored and
+kept out of the assets) and run `npx wrangler dev --port 8792`; it uses a local
+D1, never the production one. GitHub appears
 only in download links and in the privacy page's account of the update check;
 keep it out of other copy. Discord stays the community and support door.
 Sizes on the homepage are decimal MB from the release's byte counts, and the
