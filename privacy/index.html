@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy — CartoVox</title>
-  <meta name="description" content="What this website and the CartoVox application do with your data: no CartoVox analytics or account; the embedded Discord widget; CartoVox 1.0 sends nothing about you and only checks for new versions; and what older Delta builds sent.">
+  <meta name="description" content="How CartoVox handles your work, update checks and optional anonymous usage reports. Includes website privacy, the Discord widget and older Delta builds.">
   <link rel="canonical" href="https://cartovox.org/privacy/">
   <meta name="theme-color" content="#0b0c10">
   <link rel="icon" href="/favicon.ico?v=fe52cfaba8" sizes="any">
@@ -43,7 +43,7 @@
       <li><b>No CartoVox cookies.</b> CartoVox's own pages and scripts set no cookies. The Discover page includes a third-party Discord widget, described below.</li>
       <li><b>No analytics.</b> No page-view counter, no tag manager, no pixel, no session recorder, no A/B testing.</li>
       <li><b>Self-hosted site assets.</b> Our fonts, scripts, stylesheets and images are served from this domain. The Discover page's live Discord widget connects to Discord when it loads.</li>
-      <li><b>The Delta service shares this domain.</b> The addresses under <code>/v1/</code> answered the Delta test builds of CartoVox, not your browser: no page on this site calls them, so reading the site sends nothing to them. CartoVox 1.0 does not use them.</li>
+      <li><b>The app’s reporting service shares this domain.</b> CartoVox 1.1.5 uses the addresses under <code>/v1/</code> for optional anonymous reports and requests to delete them. Reading this website does not contact those addresses. Older Delta builds used the same service under the terms below.</li>
       <li><b>No account, no form.</b> There is nothing here to sign up for and nowhere to type your email address, so none is collected.</li>
       <li><b>Server logs.</b> The site is static and served by Cloudflare, which sees the ordinary request information any web server sees — your IP address, the page requested, your browser's user-agent string — and uses it to serve and protect the site. That is Cloudflare's processing, not ours, and no one here builds a profile from it or joins it to anything else.</li>
     </ul>
@@ -75,10 +75,12 @@
       browser details or other identifiers are kept, so a click cannot be traced back to you.
     </p>
 
-    <h2 id="the-app">The application (CartoVox 1.0)</h2>
+    <h2 id="the-app">The application (CartoVox 1.1.5)</h2>
     <ul>
-      <li><b>CartoVox never sends anything about you.</b> It only checks for new versions, and you can turn that off. There is no account, no access code, no usage report and no check-in, and it works offline.</li>
-      <li><b>Your work is stored on your computer.</b> Worlds, maps, lore, names, campaigns, manuscripts, file names and anything you type are files on your own disk. CartoVox does not upload them to the project owner or a cloud account.</li>
+      <li><b>Anonymous usage reports are off by default.</b> CartoVox works offline without an account. After your first finished world build it may ask once whether you want to share a report. Choose <b>Not now</b> to leave reporting off. While it is off, the app records and sends no usage data.</li>
+      <li><b>What a report contains.</b> If you opt in, the app sends its version, operating system family and major version, processor core count, rounded memory and graphics vendor. It also reports minutes spent in workspaces and tools, build and stage times, types of build failures and page errors, and startup time. Reports carry a random ID created when you opt in. The service does not store IP addresses. Reports are used only to improve CartoVox and are never sold.</li>
+      <li><b>You control reporting.</b> In <b>Settings › Data &amp; privacy</b> you can preview the exact next report, reset the ID, turn reporting off and ask the service to delete reports you sent. See <a href="/eula/#6-privacy-and-network-access">licence section 6.4</a>.</li>
+      <li><b>Your work is stored on your computer.</b> Worlds, maps, lore, names, campaigns, manuscripts, seeds, file paths and anything you type are files on your own disk. CartoVox does not upload them to the project owner or a cloud account.</li>
       <li><b>The update check.</b> When it opens, at most once a day, the installed app asks the public GitHub Releases address where CartoVox is published whether there is a new version. The request carries no user or device identifier, no cookies and nothing about your work; GitHub receives the ordinary network information needed to answer it. Turn automatic checks off, or choose when to download or install an update, in <b>Settings › Updates &amp; support</b>. An update is used only after CartoVox has checked it against our own signature. See section 6 of the <a href="/eula/">licence</a>.</li>
       <li><b>Optional tabletop sharing.</b> Choosing <b>Invite players</b> and then <b>Start inviting</b> at the GM desk shares that table's player view with the devices that join, on your own network, or through a VPN or your own web server if you set one up. It includes the player map with fog applied and what you allow players to do, such as rolling dice, pinning notes and moving their own token. GM notes, private rolls and unrevealed tokens stay out of that view. Nothing is shared until you start the invitation, and you can remove a player or stop at any time. <a href="/guide/play/#tabletop">How invitations work</a>.</li>
       <li><b>Your licence signature stays with you.</b> The name you sign the licence with at first launch is kept on your computer and is not sent anywhere.</li>
