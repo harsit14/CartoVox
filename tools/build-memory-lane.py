@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build /memory-lane/: one seed, built again by every tagged version.
 
-    python3 tools/build-memory-lane.py <captures>
+    python3 tools/build-memory-lane.py ~/.cvx-tools/memory-lane
 
 <captures> holds what each tag produced when it was run from source:
 
