@@ -218,6 +218,7 @@ PAGE = """<!doctype html>
         <a href="/discover/">Discover</a>
         <a href="/#download">Download</a>
         <a href="/releases/">Releases</a>
+        <a href="/memory-lane/">Memory lane</a>
       </div>
       <div>
         <p class="footer-h">Learn</p>

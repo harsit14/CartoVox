@@ -584,6 +584,14 @@ kbd { font-family: var(--font-ui); font-size: 0.78em; padding: 1px 6px; border: 
 }
 
 /* A screenshot in a plate frame: a ruled mat and an inner neatline. */
+/* Memory lane: the first map and the latest, side by side (home page and /memory-lane/). */
+.lane-then-now { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lane-fig { margin: 0; padding: 6px; border: 1px solid var(--line-strong); background: var(--ink-1); box-shadow: var(--shadow); }
+.lane-fig img { display: block; width: 100%; height: auto; outline: 1px solid var(--line); }
+.lane-fig figcaption { padding: 9px 4px 3px; font: 400 0.76rem/1.55 var(--font-mono); color: var(--text-3); }
+.lane-fig figcaption b { color: var(--gold-2); font-weight: 400; }
+.lane-more { margin: 24px 0 0; }
+@media (max-width: 860px) { .lane-then-now { grid-template-columns: 1fr; } }
 .shot { position: relative; margin: 0; padding: 6px; border: 1px solid var(--line-strong); background: var(--ink-1); box-shadow: var(--shadow); }
 .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; outline: 1px solid var(--line); }
 .shot figcaption, .cap { font: 400 0.76rem/1.55 var(--font-mono); color: var(--text-3); }
