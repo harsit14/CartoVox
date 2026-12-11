@@ -2,7 +2,17 @@
    /guide/ and /releases/ only; uses site.css's tokens and its .guide grid. */
 
 /* ---------- Tags ---------- */
-/* As on the home page: a figure in a ruled box, the brass of something new. */
+/* Keep long-form prose in the reading face beside the studio navigation. */
+.guide-toc { padding: 18px 14px; background: var(--ink-1); border: 1px solid var(--line); border-radius: var(--r); }
+.guide-toc .toc-list a { padding-block: 7px; }
+.toc-list a:is(.is-current,[aria-current]) { background: #edc4750e; }
+.guide-head { padding: clamp(20px, 3vw, 38px); border: 1px solid var(--line); border-radius: var(--r); background: linear-gradient(115deg,var(--ink-1),#122632); margin-bottom: 16px; }
+.guide-head .lede { font: 1.06rem/1.6 var(--font-ui); }
+.guide-head .eyebrow { color: var(--gold); }
+.guide-head h1 { letter-spacing: -.025em; }
+.guide-head .plate-no { border: 0; border-right: 1px solid var(--neat); padding: 0 12px 0 0; }
+.guide-body img { border-radius: var(--r); }
+
 .tag-new { display: inline-block; vertical-align: 0.15em; margin-left: 6px; padding: 1px 6px 0; border: 1px solid rgba(217,180,92,0.55); font: 400 0.64rem/1.5 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold-2); white-space: nowrap; }
 h2 .tag-new, h3 .tag-new { font-size: 0.56rem; }
 .path { font-family: var(--font-ui); font-size: 0.86em; color: var(--text); background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: var(--r); padding: 1px 7px; white-space: nowrap; }
@@ -58,15 +68,11 @@ h2 .tag-new, h3 .tag-new { font-size: 0.56rem; }
 .guide-map a:hover { border-color: var(--gold); background: rgba(217,180,92,0.06); }
 
 /* ---------- Release archive: the editions ---------- */
-/* The current edition is printed on parchment and stamped; the rest are a
-   ruled register: edition, date, what it brought. */
-.guide-body > .release-latest { position: relative; margin: 0 0 40px; padding: clamp(24px, 4vw, 40px); border: 0; background: radial-gradient(ellipse at 30% 20%, #f6eed8, var(--paper) 55%, var(--paper-2)); color: var(--paper-ink); box-shadow: 0 1px 0 rgba(0,0,0,0.4), 0 24px 50px -24px rgba(0,0,0,0.9); }
-.release-latest::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(43, 36, 24, 0.4); pointer-events: none; }
-.release-latest::after { content: "Current edition"; position: absolute; top: 26px; right: 26px; padding: 6px 10px 5px; border: 2px solid var(--paper-red); outline: 1px solid var(--paper-red); outline-offset: 2px; color: var(--paper-red); font: 400 0.72rem/1.2 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-6deg); opacity: 0.85; }
-.release-latest .eyebrow { color: var(--paper-brass); }
-.release-latest h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 6px 0 8px; color: var(--paper-ink); }
-.release-latest .release-headline { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--paper-ink); margin: 0 0 12px; max-width: 60ch; }
-.guide-body .release-latest p { color: var(--paper-ink-2); max-width: 70ch; }
+.guide-body > .release-latest { margin: 28px 0; padding: clamp(22px, 4vw, 40px); border: 1px solid var(--line-strong); border-left: 3px solid var(--gold); border-radius: var(--r); background: var(--ink-1); }
+.guide-body .release-latest .eyebrow { color: var(--gold); }
+.release-latest h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.guide-body .release-headline { font: italic 1.24rem/1.4 var(--font-serif); color: var(--text); }
+.release-latest p { max-width: 70ch; }
 .release-latest .btn { margin-top: 8px; }
 .release-era { margin: 44px 0 0; scroll-margin-top: 90px; }
 .release-era > h2 { font-size: 1.4rem; margin: 0 0 4px; }
@@ -96,7 +102,7 @@ h2 .tag-new, h3 .tag-new { font-size: 0.56rem; }
   .ws-grid { grid-template-columns: 1fr; }
   .release-row { grid-template-columns: auto 1fr; }
   .release-row .rh { grid-column: 1 / -1; }
-  .release-latest::after { position: static; display: inline-block; margin-top: 18px; }
+  .guide-head { padding: 20px 14px; }
   .guide-pager { grid-template-columns: 1fr; }
   .guide-pager .next { grid-column: 1; }
   .path { white-space: normal; }

@@ -35,10 +35,15 @@ FALLBACK_HEADER = """<header class="nav is-scrolled">
       <a href="/features/">Features</a>
       <a href="/discover/">Discover</a>
       <a href="/guide/">Guide</a>
+      <a href="/guide/videos/">Video guides</a>
       <a href="/releases/">Releases</a>
+      <a href="/memory-lane/">Memory lane</a>
+      <a href="/features/#faq">FAQ</a>
+      <a class="mobile-community" href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener">Discord ↗</a>
       <a class="btn btn-gold btn-sm nav-cta-mobile" href="/#download">Download free</a>
     </nav>
-    <a class="btn btn-gold btn-sm nav-cta" href="/#download">Download free</a>
+    <a class="nav-community" href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener" aria-label="Join the CartoVox Discord" title="Join Discord"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg#discord"/></svg></a>
+    <a class="btn btn-gold btn-sm nav-cta" href="/#download"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg#download"/></svg>Download free</a>
     <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>"""

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+  </symbol>
+  <symbol id="discord" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 5q2-1 4.4-1.4l.7 1.5a20 20 0 0 1 3.8 0l.7-1.5Q17 4 19 5q4.2 6 4 12.3-2.6 2-5.8 3l-1.3-2.1 2-1.1-.5-.4q-5.4 2.5-10.8 0l-.5.4 2 1.1-1.3 2.1q-3.2-1-5.8-3Q.8 11 5 5Zm3.4 5.1c-2.8 0-2.8 4.9 0 4.9s2.8-4.9 0-4.9Zm7.2 0c-2.8 0-2.8 4.9 0 4.9s2.8-4.9 0-4.9Z"/>
+  </symbol>
+  <symbol id="expand" viewBox="0 0 24 24">
+    <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6Z"/><path d="m10.5 10.5 3 3"/>
+  </symbol>
+  <symbol id="relief" viewBox="0 0 24 24"><path d="M1 19 10 4l9 15Zm13-9 2-3 7 12h-4M7 9l2 2 2-2 2 1"/></symbol>
+  <symbol id="realms" viewBox="0 0 24 24"><path d="M5 22V3c5-4 9 4 15 0v11c-6 4-10-4-15 0"/></symbol>
+  <symbol id="temperature" viewBox="0 0 24 24"><path d="M13 14V5a3 3 0 0 0-6 0v9a5 5 0 1 0 6 0ZM10 9v8m7-12h3m-3 4h2m-2 4h3"/><circle cx="10" cy="17.5" r="1.25"/></symbol>
+  <symbol id="simulate" viewBox="0 0 48 48">
+    <g transform="rotate(-22 24 24)">
+      <circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="8.5" ry="17"/>
+      <path d="M7 24h34M10 14q14 6 28 0M10 34q14-6 28 0M24 2v44M5 14a21.5 21.5 0 0 0 38 20"/>
+    </g>
+  </symbol>
+  <symbol id="map" viewBox="0 0 48 48">
+    <path d="m4 12 13-6 14 6 13-6v30l-13 6-14-6-13 6ZM17 6v30m14-24v30"/>
+    <path d="M8 34q1-10 9-10t14 3q8 1 8-10" stroke-dasharray="2 3"/><path d="m36 12 5 5m0-5-5 5M7 21l4-7 4 7"/>
+  </symbol>
+  <symbol id="build" viewBox="0 0 48 48">
+    <path d="M3 41h42M6 41V21l-2-3v-6h4v3h4v-3h4v6l-2 3v20m20 0V21l-2-3v-6h4v3h4v-3h4v6l-2 3v20M14 24h20M6 21h8m20 0h8M20 41v-7a4 4 0 0 1 8 0v7M19 24V12l5-8 5 8v12M10 26v4m28-4v4m-14-15v4"/>
+  </symbol>
+  <symbol id="write" viewBox="0 0 48 48">
+    <path d="M6 43 36 10M12 36C15 19 22 9 43 4c-1 6-3 11-6 15l-7 3h5l-5 6-8 2 4 1q-5 4-14 5ZM22 17v8M14 43h26"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 48 48">
+    <path d="m24 3 18 10.5v21L24 45 6 34.5v-21ZM6 13.5h36L24 45ZM24 3 12 31l24 0L24 3ZM6 34.5l6-3.5m24 0 6 3.5"/>
+  </symbol>
+</svg>

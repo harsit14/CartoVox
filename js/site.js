@@ -15,18 +15,18 @@
       if (open) setTimeout(() => links.querySelector("a")?.focus(), 60);
     };
     const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
-    const collapsed = window.matchMedia("(max-width: 860px)");
+    const collapsed = window.matchMedia("(max-width: 1000px)");
     const sync = () => { if (!collapsed.matches) { setOpen(false); links.querySelectorAll("a").forEach((a) => { a.tabIndex = 0; }); } else if (!isOpen()) setOpen(false); };
     sync();
     collapsed.addEventListener("change", sync);
     toggle.addEventListener("click", () => setOpen(!isOpen()));
-    links.addEventListener("click", (event) => { if (event.target.closest("a")) setOpen(false); });
+    links.addEventListener("click", (event) => { if (isOpen() && event.target.closest("a")) setOpen(false); });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && isOpen()) { setOpen(false); toggle.focus(); }
     });
   }
 
-  /* ── tabs: "One world, every use" on the home page ──
+  /* ── tabs: home page studio tour ──
      Without JavaScript every panel shows, stacked, and the tab bar hides. */
   document.querySelectorAll("[data-tabs]").forEach((root) => {
     const tabs = [...root.querySelectorAll('[role="tab"]')];

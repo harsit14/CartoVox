@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -68 128 134" stroke="#f4d48b" stroke-width=".8" fill="none">
+  <defs>
+    <g id="point"><path d="M0-53 7-7 0 0-7-7Z" fill="#0a222b"/><path d="M0-53 0 0-7-7Z" fill="#ffe6ab"/></g>
+    <g id="axis"><use href="#point"/><use href="#point" transform="rotate(180)"/></g>
+    <g id="star"><use href="#axis"/><use href="#axis" transform="rotate(90)"/></g>
+  </defs>
+  <circle r="39"/><circle r="34"/><circle r="27"/><circle r="36.5" stroke-width="3.6" stroke-dasharray=".6 2.267"/>
+  <use href="#star" transform="rotate(22.5) scale(.5)"/><use href="#star" transform="rotate(-22.5) scale(.5)"/>
+  <use href="#star" transform="rotate(45) scale(.76)"/><use href="#star"/>
+  <circle r="6" fill="#102330"/><circle r="3" fill="#f4d48b"/>
+  <g fill="#ffedc7" stroke="none" font-family="Georgia, serif" font-size="11" text-anchor="middle">
+    <text y="-56">N</text><text y="64">S</text><text y="4" x="-58">W</text><text y="4" x="58">E</text>
+  </g>
+</svg>

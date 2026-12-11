@@ -20,15 +20,22 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ("css/site.css", "css/guide.css", "js/site.js", "js/guide.js", "js/globe.js")
+ASSETS = ("css/site.css", "css/guide.css", "css/home.css", "js/site.js",
+          "js/guide.js", "js/tour.js", "js/globe.js", "js/home.js", "img/windrose.svg",
+          "img/instruments.svg", "js/eruption.js", "img/orelan-ash.webp", "img/orelan-ash.json")
 BRANDING = ("img/nav-mark-v3.svg", "img/wordmark-v3.svg", "img/lockup-v3.svg",
             "favicon.ico", "img/icon-32.png", "img/icon-64.png", "img/icon-180.png",
             "img/icon-192.png", "img/icon-512.png", "img/social-card.jpg")
 # The map furniture and the home page's globe (tools/build-furniture.py,
-# tools/build-globe.py): referenced from site.css as well as pages.
-FURNITURE = ("img/globe-eofordal.webp", "img/globe-eofordal-poster.webp", "img/meridian-ring.svg",
+# tools/build-globe.py, tools/build-tour.py) appear in CSS and HTML.
+TOUR = tuple(p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "img" / "tour").glob("*.webp")))
+FURNITURE = (*TOUR, "img/orelan-relief.webp", "img/orelan-temperature.webp", "img/orelan-realms.webp",
+             "img/orelan-relief-winter.webp", "img/orelan-relief-summer.webp",
+             "img/orelan-temperature-winter.webp", "img/orelan-temperature-summer.webp",
+             "img/globe-eofordal.webp", "img/globe-eofordal-poster.webp", "img/meridian-ring.svg",
              "img/rose.svg", "img/rose-paper.svg", "img/rose-small.svg")
-FONTS = tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "fonts").glob("*.woff2")))
+FONTS = tuple(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "fonts").glob("*"))
+              if path.suffix in {".woff2", ".ttf"})
 SCREENSHOTS = tuple(path.relative_to(ROOT).as_posix()
                     for path in [*sorted((ROOT / "img").glob("app-*.webp")),
                                  *sorted((ROOT / "img" / "discover").glob("*.webp"))])
@@ -63,12 +70,13 @@ def main() -> None:
         font_stamps[rel] = digest
     for rel in FURNITURE:
         font_stamps[rel] = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:10]
-    css_path = ROOT / "css" / "site.css"
-    css = original_css = css_path.read_text(encoding="utf-8")
-    for rel, digest in font_stamps.items():
-        css = stamp(css, rel, digest)
-    if css != original_css:
-        css_path.write_text(css, encoding="utf-8")
+    for name in ("site.css", "home.css"):
+        css_path = ROOT / "css" / name
+        css = original_css = css_path.read_text(encoding="utf-8")
+        for rel, digest in font_stamps.items():
+            css = stamp(css, rel, digest)
+        if css != original_css:
+            css_path.write_text(css, encoding="utf-8")
 
     stamps = {}
     for rel in (*ASSETS, *BRANDING, *SCREENSHOTS):
