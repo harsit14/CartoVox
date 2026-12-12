@@ -10,7 +10,7 @@ together with the Delta service CartoVox's Delta builds talk to (`worker/`).
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Interactive Orelan map, five-part studio tour, Discover globe and desktop downloads |
+| `index.html` | Interactive Orelan map, five-part studio tour, Discover world picker and desktop downloads |
 | `features/` | Everything CartoVox does, by area, with real 1.1 screenshots, the “New in 1.1” tags and the FAQ (with its FAQPage JSON-LD) |
 | `showcase/` | Community maps, feedback, creator credits and Discord |
 | `guide/` | The Start-here guide for CartoVox 1.1: `/guide/` (install, layout, first hour) and one page per workspace plus a reference page, generated from `tools/guide-src/` by `tools/build-guide.py`. `js/guide.js` searches every guide page and forwards the old one-page anchors (`/guide/#sculpt`, `/guide/#new-v1-0-1` …) to their new homes. `guide/visual/` contains six hand-authored screenshot walkthroughs |
@@ -21,7 +21,7 @@ together with the Delta service CartoVox's Delta builds talk to (`worker/`).
 | `css/site.css`, `css/guide.css` | Shared typography, navigation, page layouts and documentation |
 | `css/home.css`, `js/home.js` | Homepage layout, map layer switching, expanded map and installer selection |
 | `js/tour.js`, `img/tour/` | Interactive studio maps, flow animation and screenshot viewer |
-| `js/globe.js` | Four draggable Discover worlds, still for reduced motion |
+| `js/globe.js` | Nine draggable Discover worlds, still for reduced motion |
 | `css/gallery.css`, `js/gallery.js` | Community showcase, annotated visual guides and image viewer |
 | `js/site.js` | Navigation, the features jump bar and guide contents |
 | `fonts/` | Almendra (titles), Newsreader (prose), Archivo (interface), DM Mono (figures and notes) and Cinzel (map lettering) |
@@ -262,7 +262,7 @@ and studio screenshots come from a sandboxed run of the app.
 python3 tools/build-images.py --brand brand/v3 --worlds <library>/worlds --shots <shots-dir>
 python3 tools/build-legal.py <app>/EULA.md <app>/THIRD-PARTY-NOTICES.md
 python3 tools/build-releases.py <released-notes-dir> --through 1.0.1
-python3 tools/build-worlds.py <app>        # The four globe textures and fallback poster
+python3 tools/build-worlds.py <app> <sandbox>/worlds  # Discover maps and fallback poster
 python3 tools/build-faq-schema.py          # FAQPage JSON-LD, derived from the FAQ on /features/
 python3 tools/subset-fonts.py              # Rebuild self-hosted fonts after copy changes
 python3 tools/build-sitemap.py             # Also runs after build-releases.py and stamp-assets.py
@@ -273,7 +273,17 @@ Screenshot names decide where they land: a PNG called `world-map.png` becomes
 written beside it for `srcset` (cards and phones use it). The 1.1 pages use the
 `app-v11-*` screenshots (whole screens) and `app-v11-card-*` (16:10 crops of
 the same captures for earlier home cards); older `app-*` files remain for pages
-that still cite them. The homepage selector uses app maps in `img/worlds/`. Check the names, seeds and descriptions in `index.html` against the app catalogue when refreshing the maps.
+that still cite them.
+
+The homepage picker uses full maps in `img/worlds/`. Build the nine Discover
+recipes named in `tools/build-worlds.py` with the release version of the app
+in a temporary library. Use the original seeds and detail levels. Pass the
+temporary `worlds/` directory to the script, which uses the app's renderers
+and Playwright Chromium. Use `--only the-gilded-rim` to render a single map.
+The disc uses an 1800 px natural colour render, flat maps use their native
+biome sheets and globes use eight tiles with vector coasts and rivers at
+2048 × 1024. Check names, seeds and descriptions against the catalogue and
+run `python3 tools/stamp-assets.py` after refreshing the maps.
 
 The `--through` release argument names the newest version actually shared with
 testers. It keeps later development notes and `unreleased.txt` off the public

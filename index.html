@@ -33,7 +33,7 @@
   <link rel="preload" href="/fonts/Almendra-Italic.ttf?v=972eb95dd0" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/fonts/Archivo-Variable.woff2?v=6211c1e95c" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css?v=2568efe2b9">
-  <link rel="stylesheet" href="/css/home.css?v=39230472da">
+  <link rel="stylesheet" href="/css/home.css?v=9540f50afa">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -390,7 +390,7 @@
   </dialog>
 
   <section class="library" id="strengths" aria-labelledby="library-title">
-    <img class="library-map" src="/img/worlds/ringed-world.webp?v=607010b207" loading="lazy" alt="">
+    <img class="library-map" src="/img/worlds/ringed-world.webp?v=a052f421f3" loading="lazy" alt="">
     <div class="wrap">
       <figure class="globe" data-planet="ringed">
         <div class="globe-stage">
@@ -408,16 +408,31 @@
         <p class="eyebrow"><span class="north-star" aria-hidden="true"></span>Discover in the app</p>
         <h2 id="library-title">Choose <em>your world.</em></h2>
         <div class="world-picks" role="group" aria-label="Preview a world" hidden>
-          <button type="button" aria-pressed="true" data-kind="ringed" data-src="/img/worlds/ringed-world.webp?v=607010b207" data-start="0.23" data-world="Uzbadnyxil" data-seed="863915095" data-description="Rings of ice and dust cast a shadow across the winter hemisphere. Where would you settle?">
+          <button type="button" aria-pressed="false" data-kind="normal" data-src="/img/worlds/great-rivers.webp?v=0d863b4b37" data-start="0.23" data-world="Amajima" data-seed="588927283" data-description="On this Earth-like globe, great rivers cross rain-soaked continents. Follow one from the mountains to its delta.">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><ellipse cx="18" cy="18" rx="6.5" ry="14"/><path d="M4 18h28M7 10q11 5 22 0M7 26q11-5 22 0"/></svg>Normal world
+          </button>
+          <button type="button" aria-pressed="false" data-kind="disc" data-src="/img/worlds/the-gilded-rim.webp?v=7c2ec11844" data-start="0.01" data-world="The Gilded Rim" data-seed="6423" data-description="Travel out from an icy centre to the warm coast. Sail past the rim and the ocean falls away beneath you.">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="15" rx="15" ry="8"/><ellipse cx="18" cy="15" rx="7" ry="3"/><path d="M3 15v6a15 8 0 0 0 30 0v-6M10 22v6m16-6v6"/></svg>Disc world
+          </button>
+          <button type="button" aria-pressed="false" data-kind="flat" data-src="/img/worlds/the-lantern-sea.webp?v=44a363a5cc" data-start="0.055" data-world="The Lantern Sea" data-seed="174218" data-description="A sun circles above a flat sea. Its path decides where the warmest shores lie on this rectangular world.">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><path d="m2 16 12-9 20 9-12 9zM2 16v5l20 9 12-9v-5M22 25v5M8 18l6-4 4 3 3-1 5 3"/></svg>Flat world
+          </button>
+          <button type="button" aria-pressed="true" data-kind="ringed" data-src="/img/worlds/ringed-world.webp?v=a052f421f3" data-start="0.23" data-world="Uzbadnyxil" data-seed="863915095" data-description="Rings of ice and dust cast a shadow across the winter hemisphere. Where would you settle?">
             <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="10"/><ellipse cx="18" cy="18" rx="17" ry="4" transform="rotate(-26 18 18)"/></svg>Ringed
           </button>
-          <button type="button" aria-pressed="false" data-kind="frozen" data-src="/img/worlds/snowball.webp?v=90a2e916f9" data-start="0" data-world="Ixnyxildum" data-seed="1369749998" data-description="Ice covers more than half of the planet. A narrow belt of open water survives around the equator.">
+          <button type="button" aria-pressed="false" data-kind="ringworld" data-src="/img/worlds/six-straits.webp?v=5905585780" data-start="0.04" data-world="Six Straits" data-seed="61146" data-description="Six engineered continents line the inside of a ring. Sail the straight channels between them and look up at the next shore.">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(-18 18 18)"><ellipse cx="18" cy="14" rx="15" ry="7"/><path d="M3 14v8a15 7 0 0 0 30 0v-8M5 18q13-7 26 0M12 21v7m12-7v7"/></g></svg>Ringworld
+          </button>
+          <button type="button" aria-pressed="false" data-kind="torus" data-src="/img/worlds/the-hollow-crown.webp?v=f514340913" data-start="0.18" data-world="The Hollow Crown" data-seed="31415" data-description="A day lasts less than three hours. From the inner coast, watch the opposite shore cast its shadow across the sea.">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(-22 18 18)"><ellipse cx="18" cy="18" rx="16" ry="12"/><ellipse cx="18" cy="16" rx="7" ry="5"/><path d="M12 18q6-4 12 0M6 21q4 6 12 6"/></g></svg>Doughnut
+          </button>
+          <button type="button" aria-pressed="false" data-kind="frozen" data-src="/img/worlds/snowball.webp?v=44d016d17c" data-start="0" data-world="Ixnyxildum" data-seed="1369749998" data-description="Ice covers more than half of the planet. A narrow belt of open water survives around the equator.">
             <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3v30M5 10l26 16M5 26l26-16M13 6l5 5 5-5M13 30l5-5 5 5M5 16l7-2-2-7M26 29l-2-7 7-2M5 20l7 2-2 7M26 7l-2 7 7 2"/></svg>Frozen
           </button>
-          <button type="button" aria-pressed="false" data-kind="islands" data-src="/img/worlds/shattered-archipelago.webp?v=be4e6b07ad" data-start="0.13" data-world="Tapuroa" data-seed="1520432796" data-description="Dozens of islands rise from shallow seas. Trace a route between them without losing sight of land.">
+          <button type="button" aria-pressed="false" data-kind="islands" data-src="/img/worlds/shattered-archipelago.webp?v=dbeecebec7" data-start="0.13" data-world="Tapuroa" data-seed="1520432796" data-description="Dozens of islands rise from shallow seas. Trace a route between them without losing sight of land.">
             <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 22l7-11 5 7 7-12 11 16M3 24q4-3 8 0t8 0 8 0 6 0M3 29q4-3 8 0t8 0 8 0 6 0"/></svg>Archipelago
           </button>
-          <button type="button" aria-pressed="false" data-kind="alien" data-src="/img/worlds/tidally-locked.webp?v=19bd005a74" data-start="0.025" data-world="Ulnoth" data-seed="263729597" data-description="One face always looks toward a red star. A ring of twilight separates endless day from permanent night.">
+          <button type="button" aria-pressed="false" data-kind="alien" data-src="/img/worlds/tidally-locked.webp?v=4721b22ee6" data-start="0.025" data-world="Ulnoth" data-seed="263729597" data-description="One face always looks toward a red star. A ring of twilight separates endless day from permanent night.">
             <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M19 6a13 13 0 1 0 11 19A15 15 0 0 1 19 6ZM27 4v12m-6-6h12M11 18v6m-3-3h6"/></svg>Alien
           </button>
         </div>
@@ -613,7 +628,7 @@
   </div>
 </footer>
 <script src="/js/site.js?v=3ca528a08f" defer></script>
-<script src="/js/globe.js?v=1f49ea1a3a" defer></script>
+<script src="/js/globe.js?v=246cd97570" defer></script>
 <script src="/js/eruption.js?v=5ae4ec7072" defer></script>
 <script src="/js/tour.js?v=510d91395f" defer></script>
 <script src="/js/studio.js?v=91feda6f8a" defer></script>

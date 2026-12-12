@@ -395,6 +395,9 @@ body:has(#app-view[open]) { overflow: hidden; }
 .library { scroll-margin-top: var(--nav-height); border-block: 1px solid var(--line-strong); overflow: hidden; }
 .library-map, .download-chart { position: absolute; z-index: -2; width: 100%; height: 100%; object-fit: cover; inset: 0; }
 .library-map { opacity: .45; filter: saturate(.7); }
+/* Keep the baked-in white rim of the square disc map outside the backdrop,
+   even when the section itself is square. */
+.library:has(.globe[data-shape="disc"]) .library-map { transform: scale(1.56); }
 .library::before, #download::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .library::before { background: radial-gradient(ellipse at 31% 46%, #21546880, #07131dc9 55%, #08131df5 85%),linear-gradient(90deg, transparent 34%,#08131dc9 67%); }
 .library .wrap { display: grid; grid-template-columns: 1.13fr 1fr; align-items: center; gap: clamp(32px, 7vw, 118px); padding-block: clamp(48px, 6vw, 106px); min-height: calc(100svh - var(--nav-height)); }
@@ -505,7 +508,7 @@ body:has(#app-view[open]) { overflow: hidden; }
 }
 
 /* Discover worlds */
-.library .world-picks:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 24px; }
+.library .world-picks:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 24px; }
 .world-picks button, .turn-toggle {
   cursor: pointer;
   background: #08131d85;
@@ -515,13 +518,21 @@ body:has(#app-view[open]) { overflow: hidden; }
   font: 500 clamp(.71rem, 1.08vw, .95rem)/1.3 var(--font-ui);
   padding: 12px 0;
 }
+.world-picks button { display: flex; align-items: center; justify-content: center; gap: clamp(4px, .55vw, 10px); }
 .world-picks button:hover, .world-picks [aria-pressed="true"] { background: #e9c07719; color: var(--gold-2); border-color: var(--gold); }
-.world-picks svg { width: 32px; display: block; margin: 0 auto 6px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.world-picks svg { width: clamp(23px, 2.2vw, 32px); flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 .library .world-info .planet-story { margin-bottom: 12px; min-height: 4.74em; }
 .library .world-info .planet-build { font-size: 1rem; margin: 0; }
 .planet-build b { color: var(--gold-2); font-weight: 600; }
 .turn-toggle { background: none; border: 0; text-decoration: underline; padding: 6px; font-size: .82rem; color: var(--gold-2); }
 .globe-disc:focus-within { outline: 2px solid var(--gold-2); outline-offset: 4px; }
+/* The canvas supplies its own silhouette and lighting for non-spherical maps. */
+.globe[data-shape] .globe-disc { inset: 0; background: none; border-radius: 0; box-shadow: none; overflow: visible; }
+.globe[data-shape] .globe-disc::after { display: none; }
+.globe[data-shape] canvas { filter: drop-shadow(0 14px 20px #020810aa); }
+.globe[data-shape] .globe-ring { opacity: .56; }
+.library .globe-rose { pointer-events: none; }
+.globe[data-shape="ringworld"] canvas, .globe[data-shape="torus"] canvas { transform: rotate(-16deg); }
 .globe[data-planet="alien"] .globe-disc { box-shadow: -14px -8px 56px #ea663959, 0 0 1px 1px #f5a874; }
 .globe[data-planet="alien"] .globe-disc::after { background: linear-gradient(108deg, #fa53298a, #d9673222 40%, #00071caf 72%, #00071cf2); }
 .globe[data-planet="ringed"] .globe-disc { inset: 15%; }
@@ -540,6 +551,7 @@ body:has(#app-view[open]) { overflow: hidden; }
 }
 .globe.is-live[data-planet="ringed"] .globe-stage::after { clip-path: inset(50% 0 0); }
 @media (max-width: 1050px) {
+  .world-picks button { flex-direction: column; font-size: .82rem; padding-block: 8px; }
   .world-copy .cta-row { gap: 8px; margin-block: 18px; }
   .world-copy .cta-row .btn { font-size: .84rem; padding: 12px; }
 }
@@ -551,13 +563,14 @@ body:has(#app-view[open]) { overflow: hidden; }
   .library .world-picks:not([hidden]) { grid-row: 3; margin: 4px 0 10px; }
   .library .world-info .planet-story { min-height: auto; }
   .library #memory-lane, .world-copy .cta-row { margin: 0; }
-  .world-picks button { font-size: clamp(.65rem, 2.8vw, .9rem); padding-block: 8px; }
   .world-picks svg { width: 26px; }
+  .world-picks button { font-size: clamp(.73rem, 3.2vw, .9rem); }
   .library .globe { width: min(89%, 42vh, 420px); }
   .library .globe-cap { margin-top: 8px; }
 }
 @media (max-width: 370px) {
   .library .wrap { width: 92%; }
+  .library h2 { font-size: 12.2vw; }
   .world-copy .cta-row .btn { padding-inline: 9px; font-size: .77rem; }
 }
 
