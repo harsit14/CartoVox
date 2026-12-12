@@ -1,0 +1,45 @@
+<!--
+route: /free-tools/islands/
+current: /free-tools/
+title: Free fantasy island map generator | CartoVox
+description: Find a coastline for your story. Change the sea level, scatter the land into islands or turn the same terrain into a winter chart.
+css: /css/free-tools.css?v=a860b51f95
+js: /js/free-tools.js?v=1e8bc17990 /js/islands.js?v=08d3b8f4bf
+-->
+<header class="page-head tool-head">
+  <div class="wrap">
+    <a class="eyebrow" href="/free-tools/">← Free tools</a>
+    <h1>Island <em>generator</em></h1>
+    <p class="lede">Find a coastline for your story. Change the sea level, scatter the land into islands or turn the same terrain into a winter chart.</p>
+  </div>
+</header>
+<div class="wrap workbench islands-bench">
+  <noscript class="callout">Enable JavaScript to use this tool in your browser.</noscript>
+  <section class="tool-panel design-controls">
+    <h2>Geography</h2>
+    <label>Map title<input id="title" value="The Saffron Isles" maxlength="36"></label>
+    <label>World seed<input id="seed" value="Saffron" maxlength="48" placeholder="Any word or number"></label>
+    <label>Landform<select id="shape">
+      <option value="island">Island</option><option value="chain">Archipelago</option>
+      <option value="ring">Caldera</option><option value="ridge">Mountain spine</option>
+    </select></label>
+    <label>Map style<select id="style">
+      <option value="atlas">Relief</option><option value="ice">Frost</option>
+      <option value="sand">Desert</option><option value="ink">Antique chart</option>
+    </select></label>
+    <label>Sea level<input type="range" id="sea" min="-20" max="20" value="0"></label>
+    <label>Coastline detail<input type="range" id="detail" min="1" max="10" value="7"></label>
+    <label class="tool-check"><input type="checkbox" id="marks" checked> Show towns and compass</label>
+    <button class="btn btn-ghost" type="button" id="random">New seed</button>
+  </section>
+  <section class="tool-panel artwork" aria-label="Preview and export">
+    <canvas id="island" width="1080" height="702" aria-label="Generated island map"></canvas>
+    <div class="tool-actions">
+      <button class="btn btn-gold" id="png" type="button">Download PNG</button>
+      <button class="btn btn-ghost" id="share" type="button">Copy map link</button>
+    </div>
+    <p class="hint">The PNG is 2400 × 1560 pixels. The link saves your seed, title and map settings.</p>
+    <div role="status" class="tool-status"></div>
+  </section>
+</div>
+<aside class="wrap tool-note">Take a world through plate movement, rainfall and settlement in CartoVox. <a href="/guide/create/#build">Build a world →</a></aside>

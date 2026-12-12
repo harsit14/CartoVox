@@ -1,0 +1,48 @@
+<!--
+route: /free-tools/stars/
+current: /free-tools/
+title: Free constellation maker | CartoVox
+description: Trace a constellation across a sky of your own. Select stars in order, then start another line to add a branch.
+css: /css/free-tools.css?v=a860b51f95
+js: /js/free-tools.js?v=1e8bc17990 /js/stars.js?v=dda55c6019
+-->
+<header class="page-head tool-head">
+  <div class="wrap">
+    <a class="eyebrow" href="/free-tools/">← Free tools</a>
+    <h1>Constellation <em>maker</em></h1>
+    <p class="lede">Trace a constellation across a sky of your own. Select stars in order, then start another line to add a branch.</p>
+  </div>
+</header>
+<div class="wrap workbench stars-bench">
+  <noscript class="callout">Enable JavaScript to use this tool in your browser.</noscript>
+  <section class="tool-panel design-controls">
+    <h2>Night sky</h2>
+    <label>Constellation name<input id="title" maxlength="32" value="The Lantern"></label>
+    <label>Sky<select id="sky">
+      <option value="indigo">Midnight blue</option><option value="green">Northern lights</option>
+      <option value="violet">Amethyst</option><option value="black">Deep space</option>
+    </select></label>
+    <label>Starlight<select id="glow">
+      <option value="#ffdb94">Honey gold</option><option value="#dfedff">Silver</option>
+      <option value="#84eadc">Sea glass</option><option value="#ffaca6">Coral</option>
+    </select></label>
+    <label>Line style<select id="line"><option>Solid</option><option>Dashed</option><option>Dotted</option></select></label>
+    <label class="tool-check"><input type="checkbox" id="chart" checked> Show celestial circles</label>
+    <button class="btn btn-ghost" id="scatter" type="button">New sky</button>
+  </section>
+  <section class="tool-panel artwork" aria-label="Preview and export">
+    <div id="sky-art"></div>
+    <div class="tool-actions">
+      <button class="btn btn-ghost btn-sm" id="next" type="button">New line</button>
+      <button class="btn btn-ghost btn-sm" id="undo" type="button">Undo</button>
+      <button class="btn btn-ghost btn-sm" id="clear" type="button">Clear lines</button>
+    </div>
+    <div class="tool-actions">
+      <button class="btn btn-gold" id="png" type="button">Download PNG</button>
+      <button class="btn btn-ghost" id="svg" type="button">Download SVG</button>
+    </div>
+    <p class="hint">Choose any bright star to begin. The small background stars are decorative. Use Undo to recover your last drawing or sky.</p>
+    <div role="status" class="tool-status"></div>
+  </section>
+</div>
+<aside class="wrap tool-note">Give your night sky its own seasons and moons. <a href="/calendar-maker/">Make a calendar →</a></aside>

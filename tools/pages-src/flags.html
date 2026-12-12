@@ -1,0 +1,60 @@
+<!--
+route: /free-tools/flags/
+current: /free-tools/
+title: Free fantasy flag designer with SVG and PNG export | CartoVox
+description: Create a flag for a kingdom, guild or noble house. Combine heraldic patterns, emblems and custom colours, then save a vector SVG or a high-resolution PNG.
+css: /css/free-tools.css?v=a860b51f95
+js: /js/free-tools.js?v=1e8bc17990 /js/flags.js?v=e7cc87a1ba
+-->
+<header class="page-head tool-head">
+  <div class="wrap">
+    <a class="eyebrow" href="/free-tools/">← Free tools</a>
+    <h1>Flag <em>designer</em></h1>
+    <p class="lede">Give a ruling house, a rebel fleet or a whole nation a banner of its own.</p>
+  </div>
+</header>
+<div class="wrap workbench flag-bench">
+  <noscript class="callout">Enable JavaScript to design a flag in your browser.</noscript>
+  <section class="tool-panel">
+    <h2>Heraldry</h2>
+    <label>Field
+      <select id="layout">
+        <option value="chevron">Twin chevrons</option><option value="bars">Horizontal bands</option>
+        <option value="pale">Vertical bands</option><option value="quartered">Quartered</option>
+        <option value="cross">Saltire</option><option value="frame">Border</option><option value="diagonal">Diagonal sash</option>
+        <option value="diamond">Diamond</option><option value="stripes">Five stripes</option><option value="solid">Solid</option>
+      </select>
+    </label>
+    <label>Emblem
+      <select id="symbol">
+        <option value="sun">Sunburst</option><option value="moon">Crescent and star</option>
+        <option value="peaks">Three peaks</option><option value="tree">Great pine</option>
+        <option value="star">North star</option><option value="crown">Crown</option><option value="lotus">Lotus</option><option value="tower">Tower</option>
+        <option value="wave">Ocean waves</option><option value="none">None</option>
+      </select>
+    </label>
+    <label>Cut
+      <select id="cut"><option value="plain">Rectangle</option><option value="fork">Swallowtail</option><option value="point">Pointed</option><option value="shield">Shield</option></select>
+    </label>
+    <label>Emblem scale
+      <input type="range" id="emblem-size" min="50" max="130" value="100" step="5">
+    </label>
+    <fieldset class="palettes"><legend>Palettes</legend></fieldset>
+    <div class="colours">
+      <label>Base<input type="color" id="base"></label>
+      <label>Pattern<input type="color" id="pattern"></label>
+      <label>Emblem<input type="color" id="ink"></label>
+    </div>
+    <button class="btn btn-ghost" id="shuffle" type="button">Surprise me</button>
+  </section>
+  <section class="tool-panel flag-sheet" aria-label="Flag preview">
+    <div id="flag-art"></div>
+    <div class="tool-actions">
+      <button class="btn btn-gold" type="button" id="svg">Download SVG</button>
+      <button class="btn btn-ghost" type="button" id="png">Download PNG</button>
+    </div>
+    <p class="hint">The SVG scales to any size. The PNG is 3600 × 2400 pixels.</p>
+    <div role="status" class="tool-status"></div>
+  </section>
+</div>
+<aside class="wrap tool-note">Bring your heraldry to the tabletop in CartoVox. <a href="/guide/play/#tokens">Make tokens and medallions →</a></aside>

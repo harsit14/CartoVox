@@ -8,7 +8,7 @@
   const app = document.getElementById("cal-app");
   if (!app || !C) return;
 
-  /* Three invented calendars to start from. tools/test-calendar-maker.mjs
+  /* Five invented calendars to start from. tools/test-calendar-maker.mjs
      reads this block, so keep it plain data. */
   const EXAMPLES = [
     {
@@ -95,6 +95,33 @@
         { name: "The Long Rest", kind: "festival", month: 10, day: 5, length: 1 },
       ],
     },
+    {
+      name: "The Coral Cycle", theme: "Tidepool", present: 87, yearLength: 300,
+      era: { name: "After Landfall", abbr: "AL" },
+      months: ["Sea Glass","Blue Shoal","Shellwake","Bright Reef","Long Sail","Storm Eye","Red Kelp","Deep Current","Pearl","Home Tide"].map(name => ({ name, days: 30 })),
+      week: ["Spring", "Spray", "Crest", "Ebb", "Still"],
+      moons: [{ name: "Mother of Tides", period: 15, phase: 2, colour: "jade" }],
+      events: [
+        { name: "The returning sails", kind: "festival", month: 0, day: 6, length: 3 },
+        { name: "Trade winds", kind: "season", month: 0, day: 1 },
+        { name: "Storm season", kind: "season", month: 5, day: 1 },
+        { name: "Pearl divers’ vigil", kind: "festival", month: 8, day: 15 },
+      ],
+    },
+    {
+      name: "The Long Night", theme: "Midnight", present: 427, yearLength: 336,
+      era: { name: "The Watch", abbr: "TW" },
+      months: ["First Ice","Dark Water","Still Sky","Blue Hour","Dawn","Snowmelt","High Sun","White Night","Swiftwater","Last Light","Rime","Wolf Moon"].map(name => ({ name, days: 28 })),
+      week: ["Flint", "Flame", "Smoke", "Ash", "Iron", "Salt", "Snow"],
+      moons: [{ name: "Lantern", period: 28, colour: "copper" }, { name: "Wisp", period: 37, phase: 11, colour: "lilac" }],
+      events: [
+        { name: "Polar night", kind: "season", month: 0, day: 1 },
+        { name: "Passing the flame", kind: "festival", month: 0, day: 14 },
+        { name: "Thaw", kind: "season", month: 4, day: 1 },
+        { name: "Midnight sun", kind: "season", month: 6, day: 1 },
+        { name: "Frost", kind: "season", month: 10, day: 1 },
+      ],
+    },
   ];
   const BLANK = {
     name: "My calendar", era: { name: "", abbr: "", offset: 0 }, present: 1, epochWeekday: 0, yearLength: 360,
@@ -102,8 +129,8 @@
     week: Array.from({ length: 7 }, (_, i) => `Day ${i + 1}`),
     leaps: [], moons: [{ name: "The Moon", period: 29.5, phase: 0, colour: "silver" }], events: [],
   };
-  const MOON_FILL = { silver: "#eef0f3", rose: "#f1bfae", blue: "#b6d3ee", gold: "#f3d488" };
-  const COLOUR_NAMES = { silver: "Silver", rose: "Rose", blue: "Blue", gold: "Gold" };
+  const MOON_FILL = { silver: "#eef0f3", rose: "#f1bfae", blue: "#b6d3ee", gold: "#f3d488", jade: "#98e4c6", lilac: "#d3bafa", copper: "#ee966a" };
+  const COLOUR_NAMES = { silver: "Silver", rose: "Rose", blue: "Blue", gold: "Gold", jade: "Jade", lilac: "Lilac", copper: "Copper" };
   const INK = "#2b2418";
 
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -687,9 +714,22 @@
   }
 
   /* ── state changes ───────────────────────────────── */
+  const themes = $("#cal-themes");
+  for (const theme of C.THEMES) {
+    const label = document.createElement("label");
+    label.dataset.theme = theme;
+    label.innerHTML = `<input type="radio" name="theme" value="${theme}"><span>${theme}</span>`;
+    themes.append(label);
+  }
+  themes.addEventListener("change", event => {
+    raw.theme = event.target.value;
+    changed();
+  });
   let hashTimer = 0;
   function changed(link = true) {
     cal = C.normalise(raw);
+    $(".cal-sheet").dataset.theme = cal.theme;
+    themes.querySelector(`input[value="${cal.theme}"]`).checked = true;
     const list = $("#cal-problems");
     const found = C.problems(cal);
     list.innerHTML = found.map((p) => `<li>${esc(p)}</li>`).join("");
@@ -817,25 +857,27 @@
     const rows = Math.ceil((lead + days.length) / cols);
     const W = 1400, pad = 56, cw = (W - pad * 2) / cols, ch = 132, top = 190;
     const H = top + rows * ch + pad + 30;
-    const items = [{ t: "rect", x: 0, y: 0, w: W, h: H, fill: "#efe4c8" },
-      { t: "rect", x: 18, y: 18, w: W - 36, h: H - 36, stroke: "#6f5212", fill: "none", sw: 2 },
-      { t: "text", x: pad, y: 96, s: 54, font: "title", fill: INK, text: m.name },
-      { t: "text", x: W - pad, y: 96, s: 26, font: "ui", fill: "#574b33", anchor: "end", text: C.yearLabel(cal, year) },
-      { t: "text", x: pad, y: 134, s: 20, font: "ui", fill: "#574b33", text: [cal.name, cal.era.name, m.week ? "" : "Days outside the week"].filter(Boolean).join(" · ") }];
-    if (m.week) cal.week.forEach((w, i) => items.push({ t: "text", x: pad + i * cw + 10, y: top - 14, s: cols > 9 ? 14 : 17, font: "ui", fill: "#6f5212", text: fit(w, cw - 16, cols > 9 ? 14 : 17), weight: 600 }));
-    for (let r = 0; r <= rows; r++) items.push({ t: "line", x1: pad, y1: top + r * ch, x2: W - pad, y2: top + r * ch, stroke: "#cdbb93" });
-    for (let c = 0; c <= cols; c++) items.push({ t: "line", x1: pad + c * cw, y1: top, x2: pad + c * cw, y2: top + rows * ch, stroke: "#cdbb93" });
+    const sheet = getComputedStyle($(".cal-sheet"));
+    const colour = key => sheet.getPropertyValue("--" + key).trim();
+    const items = [{ t: "rect", x: 0, y: 0, w: W, h: H, fill: colour("paper") },
+      { t: "rect", x: 18, y: 18, w: W - 36, h: H - 36, stroke: colour("paper-brass"), fill: "none", sw: 2 },
+      { t: "text", x: pad, y: 96, s: 54, font: "title", fill: colour("paper-ink"), text: m.name },
+      { t: "text", x: W - pad, y: 96, s: 26, font: "ui", fill: colour("paper-ink-2"), anchor: "end", text: C.yearLabel(cal, year) },
+      { t: "text", x: pad, y: 134, s: 20, font: "ui", fill: colour("paper-ink-2"), text: [cal.name, cal.era.name, m.week ? "" : "Days outside the week"].filter(Boolean).join(" · ") }];
+    if (m.week) cal.week.forEach((w, i) => items.push({ t: "text", x: pad + i * cw + 10, y: top - 14, s: cols > 9 ? 14 : 17, font: "ui", fill: colour("paper-brass"), text: fit(w, cw - 16, cols > 9 ? 14 : 17), weight: 600 }));
+    for (let r = 0; r <= rows; r++) items.push({ t: "line", x1: pad, y1: top + r * ch, x2: W - pad, y2: top + r * ch, stroke: colour("paper-3") });
+    for (let c = 0; c <= cols; c++) items.push({ t: "line", x1: pad + c * cw, y1: top, x2: pad + c * cw, y2: top + rows * ch, stroke: colour("paper-3") });
     days.forEach((f, i) => {
       const k = lead + i, x = pad + (k % cols) * cw, y = top + Math.floor(k / cols) * ch;
-      if (f.festivals.length) items.push({ t: "rect", x: x + 1, y: y + 1, w: cw - 2, h: ch - 2, fill: "#e4d6b3" });
-      items.push({ t: "text", x: x + 10, y: y + 30, s: 24, font: "serif", fill: INK, text: String(f.date.day) });
-      f.moons.filter((mm) => view.everyDay || mm.event === "New moon" || mm.event === "Full moon").forEach((mm, j) => items.push({ t: "moon", cx: x + cw - 18 - j * 26, cy: y + 22, r: 10, f: mm.f, colour: mm.moon.colour }));
-      const lines = [...(starts.get(f.n) || []).map((s) => [s.name + " begins", "#6f5212"]), ...f.festivals.map((e) => [e.name, "#9c3a24"])];
+      if (f.festivals.length) items.push({ t: "rect", x: x + 1, y: y + 1, w: cw - 2, h: ch - 2, fill: colour("paper-2") });
+      items.push({ t: "text", x: x + 10, y: y + 30, s: 24, font: "serif", fill: colour("paper-ink"), text: String(f.date.day) });
+      f.moons.filter((mm) => view.everyDay || mm.event === "New moon" || mm.event === "Full moon").forEach((mm, j) => items.push({ t: "moon", stroke: colour("paper-ink"), cx: x + cw - 18 - j * 26, cy: y + 22, r: 10, f: mm.f, colour: mm.moon.colour }));
+      const lines = [...(starts.get(f.n) || []).map((s) => [s.name + " begins", colour("paper-brass")]), ...f.festivals.map((e) => [e.name, colour("paper-red")])];
       const wrapped = lines.flatMap(([text, fill]) => wrap(text, cw - 18, 15).map((line) => [line, fill]));
       const room = Math.floor((ch - 66) / 19);
       wrapped.slice(0, room).forEach(([text, fill], j) => items.push({ t: "text", x: x + 10, y: y + 58 + j * 19, s: 15, font: "ui", fill, text: j === room - 1 && wrapped.length > room ? fit(text + " …", cw - 18, 15) : text }));
     });
-    items.push({ t: "text", x: W - pad, y: H - 34, s: 14, font: "ui", fill: "#574b33", anchor: "end", text: "Made with the free calendar maker at cartovox.org" });
+    items.push({ t: "text", x: W - pad, y: H - 34, s: 14, font: "ui", fill: colour("paper-ink-2"), anchor: "end", text: "Made with the free calendar maker at cartovox.org" });
     return { W, H, items };
   }
   // Word-wrap a label to the cell; a single word longer than a line is cut.
@@ -862,7 +904,7 @@
       if (it.t === "rect") out.push(`<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="${it.fill}"${it.stroke ? ` stroke="${it.stroke}" stroke-width="${it.sw || 1}"` : ""}/>`);
       if (it.t === "line") out.push(`<line x1="${it.x1}" y1="${it.y1}" x2="${it.x2}" y2="${it.y2}" stroke="${it.stroke}" stroke-width="1"/>`);
       if (it.t === "text") out.push(`<text x="${it.x}" y="${it.y}" font-family="${FONTS[it.font]}" font-size="${it.s}"${it.weight ? ` font-weight="${it.weight}"` : ""} fill="${it.fill}"${it.anchor ? ` text-anchor="${it.anchor}"` : ""}>${esc(it.text)}</text>`);
-      if (it.t === "moon") out.push(`<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="${INK}"/><path d="${moonPath(it.cx, it.cy, it.r, it.f)}" fill="${MOON_FILL[it.colour]}"/><circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="none" stroke="${INK}" stroke-width="1.5"/>`);
+      if (it.t === "moon") out.push(`<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="${INK}"/><path d="${moonPath(it.cx, it.cy, it.r, it.f)}" fill="${MOON_FILL[it.colour]}"/><circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="none" stroke="${it.stroke}" stroke-width="1.5"/>`);
     }
     out.push("</svg>");
     return out.join("\n");
@@ -890,7 +932,7 @@
       if (it.t === "moon") {
         g.fillStyle = INK; g.beginPath(); g.arc(it.cx, it.cy, it.r, 0, Math.PI * 2); g.fill();
         g.fillStyle = MOON_FILL[it.colour]; g.fill(new Path2D(moonPath(it.cx, it.cy, it.r, it.f)));
-        g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.arc(it.cx, it.cy, it.r, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = it.stroke; g.lineWidth = 1.5; g.beginPath(); g.arc(it.cx, it.cy, it.r, 0, Math.PI * 2); g.stroke();
       }
     }
     return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));

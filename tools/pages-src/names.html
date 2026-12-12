@@ -1,0 +1,56 @@
+<!--
+route: /free-tools/names/
+current: /free-tools/
+title: Free fantasy name generator for characters and places | CartoVox
+description: Create fantasy names for people, towns, kingdoms and rivers. Choose a sound, add a shared root and collect your favourite names in a list to copy or download.
+css: /css/free-tools.css?v=a860b51f95
+js: /js/free-tools.js?v=1e8bc17990 /js/names.js?v=1ce84b06ac
+-->
+<header class="page-head tool-head">
+  <div class="wrap">
+    <a class="eyebrow" href="/free-tools/">← Free tools</a>
+    <h1>Fantasy <em>name generator</em></h1>
+    <p class="lede">Give a whole region a family of names. Star the ones you want to keep as you roll new batches.</p>
+  </div>
+</header>
+<div class="wrap workbench name-bench">
+  <noscript class="callout">Enable JavaScript to generate names in your browser.</noscript>
+  <section class="tool-panel">
+    <h2>Shape the sound</h2>
+    <label>Name a
+      <select id="subject"><option>Town</option><option>Kingdom</option><option>Person</option><option>River</option>
+        <option>Island</option><option>Forest</option><option>Mountain</option><option>Fortress</option><option>House</option></select>
+    </label>
+    <label>Sound
+      <select id="sound"><option value="flow">Flowing · L, R, V</option><option value="stone">Rugged · K, D, G</option><option value="wind">Whispered · S, H, Th</option><option value="tide">Open · A, O, U</option></select>
+    </label>
+    <label>Name length
+      <select id="length"><option value="short">Short</option><option value="regular" selected>Regular</option><option value="long">Long</option></select>
+    </label>
+    <label>Shared beginning (optional)
+      <input type="text" id="root" maxlength="14" placeholder="e.g. Val" autocomplete="off">
+    </label>
+    <label>Batch size
+      <select id="count"><option>6</option><option selected>12</option><option>24</option></select>
+    </label>
+    <button type="button" class="btn btn-gold" id="roll">Generate names</button>
+    <p class="hint">Your stars stay on this page until you leave. Download your list to keep it.</p>
+  </section>
+  <section class="tool-panel name-sheet">
+    <h2>New names</h2>
+    <div id="batch" class="name-grid"></div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="copy-batch">Copy batch</button>
+    </div>
+    <section id="picks" hidden>
+      <h2>Starred names</h2>
+      <div id="kept" class="name-grid"></div>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-gold btn-sm" id="copy-list">Copy starred</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="save-list">Download TXT</button>
+      </div>
+    </section>
+    <div role="status" class="tool-status"></div>
+  </section>
+</div>
+<aside class="wrap tool-note">In CartoVox, you can give each language its own sounds, roots and script. <a href="/guide/write/#tongues">Explore the Lexicon →</a></aside>

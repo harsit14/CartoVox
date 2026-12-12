@@ -1,0 +1,80 @@
+<!--
+route: /free-tools/travel/
+current: /free-tools/
+title: Fantasy travel time calculator for maps and campaigns | CartoVox
+description: Estimate when a party will arrive. Set distance, speed, terrain, travel hours and rest days for a journey with multiple stops, in miles or kilometres.
+css: /css/free-tools.css?v=a860b51f95
+js: /js/free-tools.js?v=1e8bc17990 /js/journey.js?v=9220bb0593
+-->
+<header class="page-head tool-head">
+  <div class="wrap">
+    <a class="eyebrow" href="/free-tools/">← Free tools</a>
+    <h1>Travel time <em>calculator</em></h1>
+    <p class="lede">Will the riders reach the pass before nightfall? Add each stretch of the route and adjust the pace to suit your world.</p>
+  </div>
+</header>
+<div class="wrap workbench journey-bench">
+  <noscript class="callout">Enable JavaScript to calculate travel time in your browser.</noscript>
+  <section class="tool-panel">
+    <h2>Travel pace</h2>
+    <label>Units
+      <select id="unit"><option value="km">Kilometres</option><option value="mi">Miles</option></select>
+    </label>
+    <label>Travel by
+      <select id="mode">
+        <option value="4">Foot</option><option value="8">Horse</option><option value="3">Wagon</option>
+        <option value="12">Ship</option><option value="40">Dragon</option><option value="6">Camel</option><option value="16">Airship</option><option value="5">Canoe</option><option value="custom">Custom</option>
+      </select>
+    </label>
+    <label>Base speed (<span class="unit">km</span>/h)
+      <input type="number" id="speed" value="4" min="0.01" max="100000" step="any" required>
+    </label>
+    <label>Travel hours per day
+      <input type="number" id="hours" value="8" min="1" max="24" required>
+    </label>
+    <label>Conditions · speed
+      <select id="conditions"><option value="1">Fair · 100%</option><option value=".8">Rain · 80%</option>
+        <option value=".65">Snow · 65%</option><option value=".45">Storm · 45%</option><option value="1.2">Tailwind · 120%</option></select>
+    </label>
+    <label>Daily departure
+      <input type="time" id="depart" value="08:00" required>
+    </label>
+    <label>Rest every (travel days)
+      <input type="number" id="rest" value="6" min="0" max="365" required>
+    </label>
+    <p class="hint">A rest adds one full day between travel days. Enter 0 for no rests. All speeds and terrain factors are story estimates.</p>
+  </section>
+  <section class="tool-panel route-sheet">
+    <div class="arrival" role="status">
+      <span class="eyebrow">Estimated arrival</span>
+      <h2 id="arrival"></h2>
+      <p id="totals"></p>
+    </div>
+    <div id="legs"></div>
+    <template id="leg">
+      <fieldset class="leg">
+        <legend></legend>
+        <label>Destination<input type="text" maxlength="60" placeholder="Name a stop"></label>
+        <label>Distance (<span class="unit">km</span>)<input type="number" min="0.01" max="10000000" step="any" required></label>
+        <label>Terrain · speed
+          <select>
+            <option value="1">Clear · 100%</option><option value="1.25">Road · 125%</option>
+            <option value="0.75">Hills · 75%</option><option value="0.6">Forest · 60%</option>
+            <option value="0.5">Mountains · 50%</option><option value="0.4">Marsh · 40%</option>
+            <option value="0.7">Desert · 70%</option><option value="0.3">Glacier · 30%</option>
+            <option value="1.5">Downstream · 150%</option><option value="0.55">Upstream · 55%</option>
+          </select>
+        </label>
+        <button type="button" class="remove" aria-label="Remove stop">×</button>
+        <p class="hint"></p>
+      </fieldset>
+    </template>
+    <div class="tool-actions">
+      <button type="button" id="add" class="btn btn-ghost">+ Add stop</button>
+      <button type="button" id="save-route" class="btn btn-ghost">Download TXT</button>
+      <button type="button" id="copy-route" class="btn btn-gold">Copy itinerary</button>
+    </div>
+    <div role="status" class="tool-status"></div>
+  </section>
+</div>
+<aside class="wrap tool-note">In CartoVox, plan a route across a map with rivers, borders and seasonal hazards. <a href="/guide/world/#journey">Explore the journey planner →</a></aside>

@@ -1,15 +1,15 @@
 <!--
 route: /calendar-maker/
-current: /calendar-maker/
+current: /free-tools/
 title: Free fantasy calendar maker — months, moons and festivals | CartoVox
 description: Make a calendar for your fantasy world in your browser: name months and weekdays, add leap days, up to three moons, seasons and festivals, convert dates, then print the year or share a link. Free, no account.
-css: /css/calendar.css?v=75188c8a44
-js: /js/calendar-core.js?v=b253102b06 /js/calendar.js?v=8f39e93401
+css: /css/calendar.css?v=293316c75a
+js: /js/calendar-core.js?v=e35f443a9b /js/calendar.js?v=57719b941d
 body: cal-page
 -->
 <section class="page-head cal-head" aria-labelledby="page-title">
   <div class="wrap">
-    <p class="eyebrow"><span class="plate-no">Free tool</span>Fantasy calendar maker</p>
+    <p class="eyebrow"><a href="/free-tools/">← Free tools</a>Fantasy calendar maker</p>
     <h1 id="page-title">A calendar for <em>your world.</em></h1>
     <p class="lede">Name the months and weekdays, add leap days, moons, seasons and festivals, then find the weekday of any date and print the year. It runs in your browser with no account, and your calendar stays on this page unless you save or share it.</p>
   </div>
@@ -17,7 +17,7 @@ body: cal-page
 
 <section class="band cal-band" aria-label="Calendar maker">
   <div class="wrap cal-app" id="cal-app">
-    <noscript><p class="callout">The calendar maker needs JavaScript. Everything else on this site works without it.</p></noscript>
+    <noscript><p class="callout">The calendar maker needs JavaScript.</p></noscript>
     <div class="cal-toolbar">
       <div class="cal-start">
         <label for="cal-example">Start from</label>
@@ -26,6 +26,8 @@ body: cal-page
           <option value="0">The Ysseren Almanac: three moons, 13 months</option>
           <option value="1">The Saltmarch Reckoning: 6-day week, lantern nights</option>
           <option value="2">The Hearthcount of Kaz Durrem: 8-day week, two moons</option>
+          <option value="3">The Coral Cycle · 5-day week, tide festivals</option>
+          <option value="4">The Long Night · polar seasons, 2 moons</option>
           <option value="blank">A blank calendar</option>
         </select>
       </div>
@@ -39,6 +41,7 @@ body: cal-page
         <input type="file" id="cal-file" accept=".json,application/json" hidden>
       </div>
     </div>
+    <fieldset id="cal-themes"><legend>Calendar theme</legend></fieldset>
     <p class="cal-status" id="cal-status" role="status" aria-live="polite"></p>
     <div class="cal-share-box" id="cal-share-box" hidden>
       <label for="cal-share-url">Link to this calendar</label>
@@ -167,7 +170,7 @@ body: cal-page
       </details>
       <details>
         <summary>How do I print the year?</summary>
-        <p>Choose <b>Print the year</b> for the year shown in the Year tab, or use your browser’s own Print. The page prints every month on light paper with the festivals, seasons, new and full moons. To keep a single month as a picture, save it as PNG or SVG.</p>
+        <p>Choose <b>Print the year</b> for the year shown in the Year tab, or use your browser’s own Print. The selected theme appears in shared calendars and month images. The page prints every month on light paper with the festivals, seasons, new and full moons. To keep a single month as a picture, save it as PNG or SVG.</p>
       </details>
     </div>
   </div>

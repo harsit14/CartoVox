@@ -1,0 +1,42 @@
+<!--
+route: /free-tools/tokens/
+current: /free-tools/
+title: Free tabletop token maker | CartoVox
+description: Frame a portrait or monogram for your party. Your image stays in this browser and the exported PNG has transparent corners.
+css: /css/free-tools.css?v=a860b51f95
+js: /js/free-tools.js?v=1e8bc17990 /js/tokens.js?v=6c6024f93d
+-->
+<header class="page-head tool-head">
+  <div class="wrap">
+    <a class="eyebrow" href="/free-tools/">← Free tools</a>
+    <h1>Tabletop <em>token maker</em></h1>
+    <p class="lede">Frame a portrait or monogram for your party. Your image stays in this browser and the exported PNG has transparent corners.</p>
+  </div>
+</header>
+<div class="wrap workbench tokens-bench">
+  <noscript class="callout">Enable JavaScript to use this tool in your browser.</noscript>
+  <section class="tool-panel design-controls">
+    <h2>Portrait</h2>
+    <label>Local image<input type="file" id="portrait" accept="image/png,image/jpeg,image/webp"></label>
+    <label>Monogram<input id="letters" maxlength="3" value="AL"></label>
+    <label>Frame<select id="frame"><option>Sunburst</option><option>Compass</option><option>Beaded</option><option>Plain</option><option>None</option></select></label>
+    <label>Metal<select id="metal"><option>Gold</option><option>Silver</option><option>Copper</option><option>Jade</option></select></label>
+    <label>Background<input type="color" id="ground" value="#1b414a"></label>
+    <fieldset id="crop" hidden>
+      <legend>Portrait crop</legend>
+      <label>Zoom<input type="range" id="zoom" min="100" max="400" value="100"></label>
+      <label>Horizontal position<input type="range" id="panX" min="-100" max="100" value="0"></label>
+      <label>Vertical position<input type="range" id="panY" min="-100" max="100" value="0"></label>
+      <button class="btn btn-ghost btn-sm" id="clear" type="button">Remove portrait</button>
+    </fieldset>
+  </section>
+  <section class="tool-panel artwork" aria-label="Preview and export">
+    <canvas id="token" width="1024" height="1024" aria-label="Round token preview"></canvas>
+    <div class="tool-actions">
+      <button class="btn btn-gold" id="png" type="button">Download PNG</button>
+    </div>
+    <p class="hint">1024 × 1024 pixels. Use a PNG, JPEG or WebP portrait, or edit the initials for a quick character marker.</p>
+    <div role="status" class="tool-status"></div>
+  </section>
+</div>
+<aside class="wrap tool-note">In CartoVox you can keep your tokens with their characters. <a href="/guide/play/#tokens">Explore tabletop tokens →</a></aside>

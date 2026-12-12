@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ("css/site.css", "css/guide.css", "css/home.css", "css/gallery.css", "js/gallery.js", "js/site.js",
           "js/guide.js", "js/tour.js", "js/studio.js", "js/paths.js", "css/paths.css", "js/globe.js", "js/home.js", "img/windrose.svg",
           "css/lane.css", "js/lane.js", "css/checklist.css", "js/checklist.js", "img/instruments.svg",
+          "js/islands.js", "js/stars.js", "js/tokens.js",
+          "css/free-tools.css", "js/free-tools.js", "js/names.js", "js/flags.js", "js/journey.js",
           "css/calendar.css", "js/calendar-core.js", "js/calendar.js", "css/compare.css", "js/eruption.js", "img/orelan-ash.webp", "img/orelan-ash.json")
 BRANDING = ("img/nav-mark-v3.svg", "img/wordmark-v3.svg", "img/lockup-v3.svg",
             "favicon.ico", "img/icon-32.png", "img/icon-64.png", "img/icon-180.png",
@@ -72,7 +74,7 @@ def main() -> None:
         font_stamps[rel] = digest
     for rel in FURNITURE:
         font_stamps[rel] = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:10]
-    for name in ("site.css", "home.css", "gallery.css", "paths.css", "checklist.css"):
+    for name in ("site.css", "home.css", "gallery.css", "paths.css", "checklist.css", "free-tools.css"):
         css_path = ROOT / "css" / name
         css = original_css = css_path.read_text(encoding="utf-8")
         for rel, digest in font_stamps.items():

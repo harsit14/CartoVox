@@ -35,7 +35,7 @@ FALLBACK_HEADER = """<header class="nav is-scrolled">
       <a href="/features/">Features</a>
       <a href="/showcase/">Showcase</a>
       <a href="/guide/">Guides</a>
-      <a href="/calendar-maker/">Free calendar maker</a>
+      <a href="/free-tools/">Free tools</a>
       <a href="/releases/">Releases</a>
       <a href="/memory-lane/">Memory lane</a>
       <a href="/features/#faq">FAQ</a>

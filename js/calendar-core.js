@@ -15,7 +15,8 @@
 
   const LIMITS = { months: 40, monthDays: 1000, week: 20, moons: 3, leaps: 10, events: 200, text: 60, year: 1000000, period: 100000 };
   const KINDS = ["festival", "season"];
-  const MOON_COLOURS = ["silver", "rose", "blue", "gold"];
+  const MOON_COLOURS = ["silver", "rose", "blue", "gold", "jade", "lilac", "copper"];
+  const THEMES = ["Parchment", "Tidepool", "Wildwood", "Rosewood", "Midnight", "Ember"];
   const PHASES = [
     [0, "New moon"], [0.25, "First quarter"], [0.5, "Full moon"], [0.75, "Last quarter"],
   ];
@@ -72,6 +73,7 @@
     const offset = int(era.offset, 0, -LIMITS.year, LIMITS.year);
     return {
       v: 1,
+      theme: THEMES.includes(src.theme) ? src.theme : THEMES[0],
       name: text(src.name, "My calendar"),
       era: { name: text(era.name, ""), abbr: text(era.abbr, "").slice(0, 12), offset },
       present: int(src.present, offset + 1, -LIMITS.year, LIMITS.year),
@@ -299,7 +301,7 @@
   }
 
   root.CalendarCore = {
-    LIMITS, MOON_COLOURS, normalise, problems, averageYear, monthDays, yearDays, isLeap,
+    LIMITS, MOON_COLOURS, THEMES, normalise, problems, averageYear, monthDays, yearDays, isLeap,
     daysBefore, toDayNumber, fromDayNumber, fromDayOfYear, dayOfYear, weekday, isValidDate,
     moonPhase, moonEvent, phaseName, eventsIn, seasonOn, festivalsOn, yearLabel, internal, shown,
     toJSON, base64url, unbase64url, mod,

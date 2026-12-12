@@ -5,7 +5,7 @@
 // A Gregorian calendar built with the maker's own leap rules is checked
 // against JavaScript's Date for thousands of days, including years before 1,
 // then the parts Gregorian cannot reach: days outside the week, leap months
-// that only exist in some years, era offsets, moons and share codes. The three
+// that only exist in some years, era offsets, moons and share codes. The five
 // example calendars on the page are checked too.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -192,6 +192,14 @@ test("normalise clamps hostile input and keeps the limits", () => {
     "every 6 years meets a year with no leap day (year 6)");
 });
 
+test("Themes survive a round trip and older files open on parchment", () => {
+  assert.equal(C.normalise({}).theme, "Parchment");
+  assert.equal(C.normalise({theme: "unknown"}).theme, "Parchment");
+  for (const theme of C.THEMES) {
+    assert.equal(C.normalise(JSON.parse(C.toJSON(C.normalise({theme})))).theme, theme);
+  }
+});
+
 test("Share codes round-trip any text", () => {
   const cal = C.normalise({ name: "Ysseren · Ilse’s “almanac” — ñ 月", months: [{ name: "Ýlwen", days: 28 }] });
   const bytes = new TextEncoder().encode(C.toJSON(cal));
@@ -202,12 +210,12 @@ test("Share codes round-trip any text", () => {
   assert.throws(() => C.unbase64url("not a code!"));
 });
 
-test("The page's three example calendars are sound", () => {
+test("The page's five example calendars are sound", () => {
   const page = readFileSync(new URL("js/calendar.js", here), "utf8");
   const block = page.match(/const EXAMPLES = (\[[\s\S]*?\n {2}\]);/);
   assert.ok(block, "js/calendar.js declares const EXAMPLES = [...]");
   const examples = vm.runInNewContext(block[1]);
-  assert.equal(examples.length, 3);
+  assert.equal(examples.length, 5);
   for (const raw of examples) {
     const cal = C.normalise(raw);
     assert.deepEqual([...C.problems(cal)], [], `${cal.name} has no problems`);
