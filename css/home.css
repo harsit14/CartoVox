@@ -503,3 +503,60 @@ body:has(#app-view[open]) { overflow: hidden; }
   .download-info { grid-template-columns: 1fr 1.2fr; }
   #checksums { padding-left: clamp(22px,3vw,48px); border-left: 1px solid var(--line-strong); }
 }
+
+/* Discover worlds */
+.library .world-picks:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 24px; }
+.world-picks button, .turn-toggle {
+  cursor: pointer;
+  background: #08131d85;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  color: var(--text-2);
+  font: 500 clamp(.71rem, 1.08vw, .95rem)/1.3 var(--font-ui);
+  padding: 12px 0;
+}
+.world-picks button:hover, .world-picks [aria-pressed="true"] { background: #e9c07719; color: var(--gold-2); border-color: var(--gold); }
+.world-picks svg { width: 32px; display: block; margin: 0 auto 6px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.library .world-info .planet-story { margin-bottom: 12px; min-height: 4.74em; }
+.library .world-info .planet-build { font-size: 1rem; margin: 0; }
+.planet-build b { color: var(--gold-2); font-weight: 600; }
+.turn-toggle { background: none; border: 0; text-decoration: underline; padding: 6px; font-size: .82rem; color: var(--gold-2); }
+.globe-disc:focus-within { outline: 2px solid var(--gold-2); outline-offset: 4px; }
+.globe[data-planet="alien"] .globe-disc { box-shadow: -14px -8px 56px #ea663959, 0 0 1px 1px #f5a874; }
+.globe[data-planet="alien"] .globe-disc::after { background: linear-gradient(108deg, #fa53298a, #d9673222 40%, #00071caf 72%, #00071cf2); }
+.globe[data-planet="ringed"] .globe-disc { inset: 15%; }
+.globe.is-live[data-planet="ringed"] .globe-stage::before,
+.globe.is-live[data-planet="ringed"] .globe-stage::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -10%;
+  transform: rotate(-17deg) scaleY(.255);
+  background: radial-gradient(closest-side,
+    transparent 66%, #efd5a046 67%, #dcc99788 70%, #e8c47988 72%, transparent 73%,
+    #edd199c9 74%, #94805fb0 77%, #dac08e 78%, #fbe7b9cd 83%, #dbc7a8d1 84%,
+    #957e63ab 85%, #ffedbf 86%, transparent 86.5%, transparent 88%, #dbc29ecc 89%,
+    #f1d39e99 92%, #dec79955 93%, transparent 94%, #ffd89c8a 95%, transparent 96%);
+}
+.globe.is-live[data-planet="ringed"] .globe-stage::after { clip-path: inset(50% 0 0); }
+@media (max-width: 1050px) {
+  .world-copy .cta-row { gap: 8px; margin-block: 18px; }
+  .world-copy .cta-row .btn { font-size: .84rem; padding: 12px; }
+}
+@media (max-width: 860px) {
+  .library .world-copy { display: contents; }
+  .library .wrap { gap: 12px; }
+  .library .eyebrow { grid-row: 1; margin: 0; }
+  .library h2 { grid-row: 2; margin: 0; }
+  .library .world-picks:not([hidden]) { grid-row: 3; margin: 4px 0 10px; }
+  .library .world-info .planet-story { min-height: auto; }
+  .library #memory-lane, .world-copy .cta-row { margin: 0; }
+  .world-picks button { font-size: clamp(.65rem, 2.8vw, .9rem); padding-block: 8px; }
+  .world-picks svg { width: 26px; }
+  .library .globe { width: min(89%, 42vh, 420px); }
+  .library .globe-cap { margin-top: 8px; }
+}
+@media (max-width: 370px) {
+  .library .wrap { width: 92%; }
+  .world-copy .cta-row .btn { padding-inline: 9px; font-size: .77rem; }
+}

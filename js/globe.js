@@ -1,36 +1,24 @@
-/* cartovox.org — the home page's turning globe.
-
-   Eofordal, the example world every new copy of CartoVox opens on, wrapped
-   round an orthographic globe on a 2D canvas (no WebGL) with a graticule of
-   thirty-degree meridians and parallels. Each pixel of the disc knows once
-   which latitude and longitude it shows, so a frame is one pass of 32-bit
-   copies; light and the limb are CSS over the canvas.
-
-   It turns slowly and only while it is on screen and the tab is visible.
-   Reduced motion draws one still frame. Dragging turns it either way.
-   The still poster under the canvas (tools/build-globe.py) is what shows
-   before this runs, or without JavaScript. TILT and START match that tool. */
+/* Wrap the app’s equirectangular maps around a draggable orthographic globe.
+   Cache the latitude and longitude lookup until the canvas or map size changes. */
 (() => {
   "use strict";
-  const box = document.querySelector("[data-globe]");
+  const box = document.querySelector(".library .globe");
   if (!box) return;
   const canvas = box.querySelector("canvas");
-  const src = box.getAttribute("data-globe");
-  if (!canvas || !src || !canvas.getContext) return;
+  const section = box.closest(".library");
+  const picks = section.querySelector(".world-picks");
+  const toggle = box.querySelector(".turn-toggle");
+  if (!canvas || !canvas.getContext) return;
 
   const TILT = 18 * Math.PI / 180;
-  const START = 0.62;
+  let paused = false;
   const TURN_SECONDS = 150;   // one whole turn
   const FPS = 24;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const img = new Image();
-  img.decoding = "async";
-  img.src = src;
-
   let tex32 = null, tw = 0, th = 0;
   let size = 0, map = null, frame = null, out32 = null, ctx = null;
-  let offset = START, last = 0, running = false, visible = true, raf = 0;
+  let offset = 0, last = 0, running = false, visible = true, raf = 0;
   let drag = null;
 
   const setup = () => {
@@ -67,47 +55,6 @@
     return true;
   };
 
-  // The graticule: meridians every 30 degrees turn with the world,
-  // parallels stay put.
-  const project = (latR, lonR) => {
-    const x = Math.cos(latR) * Math.sin(lonR);
-    const y = Math.sin(latR);
-    const z = Math.cos(latR) * Math.cos(lonR);
-    const y2 = y * Math.cos(TILT) - z * Math.sin(TILT);
-    const z2 = y * Math.sin(TILT) + z * Math.cos(TILT);
-    return [x, y2, z2];
-  };
-  const graticule = () => {
-    const r = size / 2;
-    ctx.save();
-    ctx.lineWidth = Math.max(1, size / 520);
-    ctx.strokeStyle = "rgba(241, 215, 143, 0.34)";
-    const line = (pts) => {
-      let pen = false;
-      ctx.beginPath();
-      for (const [x, y, z] of pts) {
-        if (z < 0) { pen = false; continue; }
-        const px = r + x * r, py = r - y * r;
-        if (pen) ctx.lineTo(px, py); else { ctx.moveTo(px, py); pen = true; }
-      }
-      ctx.stroke();
-    };
-    for (let m = 0; m < 12; m++) {
-      const lonR = (m / 12 - offset) * 2 * Math.PI;
-      const pts = [];
-      for (let a = -90; a <= 90; a += 4) pts.push(project(a * Math.PI / 180, lonR));
-      line(pts);
-    }
-    for (let p = -60; p <= 60; p += 30) {
-      const pts = [];
-      for (let a = 0; a <= 360; a += 4) pts.push(project(p * Math.PI / 180, a * Math.PI / 180));
-      if (p === 0) ctx.strokeStyle = "rgba(241, 215, 143, 0.5)";
-      line(pts);
-      if (p === 0) ctx.strokeStyle = "rgba(241, 215, 143, 0.34)";
-    }
-    ctx.restore();
-  };
-
   const draw = () => {
     if (!map) return;
     const { idx, row, lon } = map;
@@ -119,7 +66,6 @@
       out32[idx[k]] = tex32[row[k] + Math.min(tw - 1, (u * tw) | 0)];
     }
     ctx.putImageData(frame, 0, 0);
-    graticule();
   };
 
   const tick = (now) => {
@@ -134,26 +80,61 @@
     raf = requestAnimationFrame(tick);
   };
   const play = () => {
-    const should = visible && !still.matches && !document.hidden && map;
+    const should = visible && !paused && !still.matches && !document.hidden && map;
     if (should && !running) { running = true; last = 0; raf = requestAnimationFrame(tick); }
     if (!should && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
   };
 
-  const start = () => {
+  let request = 0;
+  const select = async button => {
+    const ticket = ++request;
+    const data = button.dataset;
+    const img = new Image();
+    img.src = data.src;
+    try {
+      await img.decode();
+    } catch {
+      if (ticket === request) box.querySelector(".globe-hint").textContent = "Preview unavailable. Try another world.";
+      return;
+    }
+    if (ticket !== request) return;
+    if (tw !== img.naturalWidth || th !== img.naturalHeight) size = 0;
     tw = img.naturalWidth; th = img.naturalHeight;
     const scratch = document.createElement("canvas");
     scratch.width = tw; scratch.height = th;
     const sctx = scratch.getContext("2d", { willReadFrequently: true });
     sctx.drawImage(img, 0, 0);
     tex32 = new Uint32Array(sctx.getImageData(0, 0, tw, th).data.buffer);
+    box.dataset.planet = data.kind;
+    offset = Number(data.start);
+    drag = null;
     if (!setup()) return;
     draw();
     box.classList.add("is-live");
+    box.querySelector(".mono").textContent = data.world + " · seed " + data.seed;
+    box.querySelector(".globe-hint").textContent = "Drag or use ← → to turn.";
+    canvas.tabIndex = 0;
+    canvas.setAttribute("aria-label", data.world + " globe. Use left and right arrows to turn.");
+    section.querySelector(".library-map").src = img.src;
+    section.querySelector(".planet-story").textContent = data.description;
+    section.querySelector(".planet-build b").textContent = data.world;
+    for (const pick of picks.children) pick.setAttribute("aria-pressed", String(pick === button));
+    toggle.hidden = still.matches;
     play();
   };
-  img.addEventListener("load", () => {
-    // Build the lookup off the first paint.
-    (window.requestIdleCallback || ((fn) => setTimeout(fn, 1)))(start);
+  for (const button of picks.children) button.addEventListener("click", () => select(button));
+  picks.hidden = false;
+  select(picks.firstElementChild);
+  toggle.onclick = () => {
+    paused = !paused;
+    toggle.textContent = paused ? "Resume" : "Pause";
+    play();
+  };
+  canvas.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    offset += event.key === "ArrowLeft" ? .04 : -.04;
+    draw();
   });
 
   if ("IntersectionObserver" in window) {
@@ -163,7 +144,7 @@
     }).observe(box);
   }
   document.addEventListener("visibilitychange", play);
-  still.addEventListener?.("change", play);
+  still.addEventListener?.("change", () => { toggle.hidden = still.matches; play(); });
   let resizeTimer = 0;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
