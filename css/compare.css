@@ -1,0 +1,68 @@
+/* cartovox.org — the comparison pages (/compare/…). The side-by-side
+   table reuses the free-plans table from css/checklist.css (.compare,
+   .table-frame); these rules fit it to two products and add the sources. */
+
+.compare-page .page-head h1 { max-width: 22ch; }
+.compare-page .page-head .lede { max-width: 60ch; }
+
+/* Two products: no column picker, and no tick in the CartoVox column,
+   because not every row is a point in its favour. */
+.compare-pair table { min-width: 0; }
+.compare-pair col.c-label { width: 18%; }
+.compare-pair td:nth-child(2) { padding-left: 18px; }
+.compare-pair td:nth-child(2)::before { content: none; }
+.compare-pair td { vertical-align: top; }
+.compare-pair td a { white-space: nowrap; }
+.compare-pair code { font-size: .8em; }
+.src {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  color: var(--gold-2);
+  font: .7rem/1.5 var(--font-mono);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: 1px;
+}
+.src:hover, .src:focus-visible { border-color: var(--gold); color: #fff; }
+
+.pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pick { position: relative; padding: clamp(20px, 2.6vw, 30px); background: var(--ink-1); border: 1px solid var(--line-strong); border-radius: var(--r); }
+.pick-cartovox { border-color: var(--neat); background: linear-gradient(160deg, #efc37512, transparent 55%), var(--ink-1); }
+.pick h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 18px; }
+.pick-cartovox h3 { color: var(--gold-2); }
+.pick .ticks li { font-family: var(--font-ui); }
+.fair-note { margin-top: 28px; max-width: 900px; }
+.fair-note p { font-family: var(--font-ui); }
+
+.compare-sources h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.source-list { margin: 0 0 24px; padding-left: 1.6em; display: grid; gap: 10px; max-width: 980px; font: .92rem/1.55 var(--font-ui); color: var(--text-2); }
+.source-list li { scroll-margin-top: calc(var(--nav-height) + 24px); }
+.source-list li::marker { color: var(--gold); font-family: var(--font-mono); }
+.source-list li:target { color: var(--text); }
+.source-note { max-width: 980px; color: var(--text-3); font: .88rem/1.6 var(--font-ui); }
+
+.compare-cards { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.compare-cards a {
+  display: flex; flex-direction: column; gap: 10px; height: 100%;
+  padding: 24px; background: var(--ink-1); border: 1px solid var(--line-strong); border-radius: var(--r);
+  color: var(--text-2); text-decoration: none; font: .98rem/1.55 var(--font-ui);
+}
+.compare-cards a:hover, .compare-cards a:focus-visible { border-color: var(--gold); background: #efc3750b; color: var(--text-2); }
+.compare-cards strong { color: var(--text); font: 400 1.45rem/1.2 var(--font-title); }
+.compare-cards a:hover strong { color: var(--gold-2); }
+.compare-kind { color: var(--gold); font: 600 .72rem/1.4 var(--font-ui); letter-spacing: .16em; text-transform: uppercase; }
+.compare-cards small { margin-top: auto; color: var(--text-3); font: .74rem var(--font-mono); }
+
+@media (max-width: 900px) {
+  .pick-grid, .compare-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .compare-pair col.c-label { width: 26%; }
+  .compare-pair td:nth-child(2) { padding-left: 6px; }
+  .compare-pair td a { white-space: normal; }
+  .compare-sources .wrap, .compare-index .wrap { width: calc(100% - 32px); }
+}
+.compare-pair th[scope="row"] { vertical-align: top; }
