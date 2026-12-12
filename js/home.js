@@ -9,14 +9,16 @@
   const status = view.querySelector(".map-status");
   view.querySelector(".map-tools").hidden = false;
 
+  const compact = matchMedia("(max-width: 600px)");
   let selected = layers[0];
   let pending;
   async function showLayer(button) {
     const season = view.dataset.season;
-    const seasonal = season && button.dataset[season];
+    const asset = key => button.dataset[compact.matches ? key + "Small" : key];
+    const seasonal = season && asset(season);
     const image = new Image();
     pending = image;
-    image.src = seasonal || button.dataset.map;
+    image.src = seasonal || asset("map");
     status.className = "map-status sr-only";
     status.textContent = "Loading " + button.textContent;
     try {
@@ -25,7 +27,7 @@
       if (pending !== image) return;
       // Never show the last season's terrain under a new ash cloud.
       if (seasonal) {
-        image.src = button.dataset.map;
+        image.src = asset("map");
       } else {
         status.className = "map-status";
         status.textContent = "Couldn’t load this layer. Try again.";
@@ -34,6 +36,7 @@
       }
     }
     if (pending !== image) return;
+    terrain.removeAttribute("srcset");
     terrain.src = image.src;
     terrain.alt = seasonal && image.getAttribute("src") === seasonal
       ? button.textContent + " in Orelan’s " + season
@@ -44,7 +47,7 @@
     if (seasonal) {
       const other = new Image();
       other.fetchPriority = "low";
-      other.src = button.dataset[season === "winter" ? "summer" : "winter"];
+      other.src = asset(season === "winter" ? "summer" : "winter");
     }
   }
   for (const button of layers) {
@@ -53,6 +56,7 @@
       showLayer(button);
     });
   }
+  compact.addEventListener("change", () => showLayer(selected));
   view.addEventListener("seasonchange", () => showLayer(selected));
   expand.addEventListener("click", () => {
     dialog.append(view);
@@ -97,18 +101,61 @@
     file.append(button);
   }
 
-  // Keep the selected workspace in view even from the bottom of the hero.
-  const tour = document.querySelector("#uses");
-  const tabs = tour.querySelector('[role="tablist"]');
-  if ("IntersectionObserver" in window) {
-    const reveal = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < 0.02) return;
-      tabs.classList.add("revealed");
-      reveal.disconnect();
-    }, { threshold: 0.02 });
-    reveal.observe(tabs);
+  // Share the stable page link, never a device-specific installer.
+  const handoff = document.querySelector(".handoff");
+  const url = handoff.querySelector("a.handoff-url");
+  const share = handoff.querySelector("#share-link");
+  const copy = handoff.querySelector("#copy-link");
+  const statusLine = handoff.querySelector("[role=status]");
+  share.hidden = !navigator.share;
+  copy.hidden = false;
+  url.hidden = true;
+  function revealLink() {
+    url.hidden = false;
+    statusLine.textContent = "Select the link to copy it.";
   }
-  tabs.addEventListener("click", (event) => {
-    if (event.target.closest('[role="tab"]')) tour.scrollIntoView({ block: "start" });
-  });
+  share.onclick = async () => {
+    try {
+      await navigator.share({ title: "CartoVox desktop app", url: url.href });
+    } catch (error) {
+      if (error.name !== "AbortError") revealLink();
+    }
+  };
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(url.href);
+      statusLine.textContent = "Download link copied.";
+    } catch {
+      revealLink();
+    }
+  };
+
+  // Reuse the release checksums printed on this page. No upload or storage.
+  const checker = document.querySelector(".file-check");
+  const input = checker.querySelector("input");
+  const output = checker.querySelector("[role=status]");
+  if (window.crypto?.subtle && Blob.prototype.arrayBuffer) checker.hidden = false;
+  input.onchange = async () => {
+    const file = input.files[0];
+    output.textContent = "";
+    if (!file) return;
+    if (!file.size || file.size > 450 * 1024 * 1024) {
+      output.textContent = "This size does not match any installer in this release.";
+      return;
+    }
+    input.disabled = true;
+    output.textContent = "Calculating SHA-256…";
+    try {
+      const bytes = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+      const digest = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("");
+      const match = [...document.querySelectorAll("#checksums dd code")].find(code => code.textContent === digest);
+      output.textContent = match
+        ? "Checksum matches " + match.closest("dd").previousElementSibling.firstChild.textContent
+        : "No match for this release. Do not open this file. Check the version and download source.";
+    } catch {
+      output.textContent = "Couldn’t read this file. Compare its SHA-256 manually below.";
+    } finally {
+      input.disabled = false;
+    }
+  };
 })();

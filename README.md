@@ -23,7 +23,7 @@ together with the Delta service CartoVox's Delta builds talk to (`worker/`).
 | `js/tour.js`, `img/tour/` | Interactive studio maps, flow animation and screenshot viewer |
 | `js/globe.js` | Four draggable Discover worlds, still for reduced motion |
 | `css/gallery.css`, `js/gallery.js` | Community showcase, annotated visual guides and image viewer |
-| `js/site.js` | Navigation, accessible tabs (`[data-tabs]`), the features jump bar and guide contents |
+| `js/site.js` | Navigation, the features jump bar and guide contents |
 | `fonts/` | Almendra (titles), Newsreader (prose), Archivo (interface), DM Mono (figures and notes) and Cinzel (map lettering) |
 | `font-sources/` | Unserved OFL font originals used to rebuild the subsets |
 | `img/` | Every image the site ships, derived by `tools/build-images.py` |
@@ -51,14 +51,21 @@ controls, DM Mono annotations and Cinzel map lettering. Headings use
 [Almendra](https://github.com/google/fonts/tree/main/ofl/almendra), served
 from the original regular and italic TTF files with the licence in
 `fonts/OFL-Almendra.txt`. The opening map fills the viewport below the header.
-The studio tabs appear on scroll and respect reduced motion. Each workspace
-pairs an interactive chart with a real screenshot accessible through App view.
+The five studio sections share sticky anchor navigation and respect reduced motion.
+Each workspace pairs an interactive chart with a real screenshot. The numbered
+pins in `js/studio.js` use percentages of the corresponding 16:10 capture.
+Update the pins if you replace a screenshot. The audience links on Features
+open short routes into the written guide, with the full catalogue below.
 Run `python3 -B tools/build-tour.py <app>` with NumPy, Pillow, the app's
 Python dependencies and cwebp to regenerate the charts. The tool reads
 Ixrixenrond's saved fields, two 4096 px Render Studio exports, Selathilion's
 plan and the Drowned Lantern scene from Discover. City lighting, tabletop
-shading and the ship's log are site illustrations. Run the asset stamper
-after regenerating.
+shading and the ship's log are site illustrations. Run `sh tools/build-compact-maps.sh`
+after regenerating the maps, then run the asset stamper. The reduced images
+are for narrow displays. Never resize the numeric ash and flow grids.
+The voyage after an eruption uses the ten-day ash reading from the replay.
+The two narrative branches, including the printable adventure, are written
+for the website. They do not modify a visitor's desktop world.
 
 The homepage map is a site illustration rendered from Ixrixenrond’s saved
 simulation arrays. Run `python3 -B tools/build-orelan.py <app>/worlds/world_90ae45f361f3`
@@ -95,6 +102,9 @@ skip link, current page marker, keyboard handling and no-script alternative.
 The download section groups installers by platform. Update filenames, sizes,
 SHA-256 values, release notes and install requirements together. Show every
 installer as a direct link without platform detection or disclosure controls.
+The optional browser check in `js/home.js` compares the selected file locally
+with the SHA-256 list. Revisit the 450 MiB file size guard if packages grow.
+The mobile sharing controls link to the stable download section.
 
 `/guide/` is the newcomer route: install, the six workspaces, then seven
 first-hour tasks with app paths and visible results, linking to one

@@ -32,9 +32,8 @@
   <link rel="preload" href="/fonts/Almendra-Regular.ttf?v=b127a61212" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/fonts/Almendra-Italic.ttf?v=972eb95dd0" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/fonts/Archivo-Variable.woff2?v=6211c1e95c" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/img/orelan-relief.webp?v=35d901c8a4" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="/css/site.css?v=2568efe2b9">
-  <link rel="stylesheet" href="/css/home.css?v=362f58d9d8">
+  <link rel="stylesheet" href="/css/home.css?v=b002c7859d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,12 +62,12 @@
 <noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/showcase/">Showcase</a><a href="/guide/">Guide</a><a href="/guide/visual/">Visual guides</a><a href="/releases/">Releases</a><a href="/memory-lane/">Memory lane</a><a href="/features/#faq">FAQ</a><a href="/#download">Download free</a></nav></noscript>
 
 <main id="main">
-  <section class="horizon" aria-labelledby="intro-title">
+  <section class="horizon" id="summit" aria-labelledby="intro-title">
     <div class="wrap horizon-inner">
       <div class="invitation">
-        <p class="eyebrow"><span class="north-star" aria-hidden="true"></span><span id="chapter">Worldbuilding studio</span></p>
+        <p class="eyebrow"><span class="north-star" aria-hidden="true"></span><span id="chapter">Free worldbuilding studio</span></p>
         <h1 id="intro-title"><span>Build a world.</span><br><em>Tell its story.</em></h1>
-        <p class="pitch">Make maps, write stories and run campaigns on a planet that reacts to you.</p>
+        <p class="pitch">Make maps, write novels and run campaigns on a planet that reacts to you.</p>
         <div id="timeline" hidden>
           <div class="reading"><span id="day"></span><span>Selathilion · <strong id="depth"></strong> of ash</span></div>
           <div class="scrub">
@@ -87,17 +86,17 @@
           <a class="btn btn-gold btn-lg" href="#download"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#download"/></svg>Download free</a>
           <a class="btn btn-ghost btn-lg" href="#uses"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#compass"/></svg>Explore the studio</a>
         </div>
-        <p class="systems">Offline <span>·</span> No account <span>·</span> macOS, Windows &amp; Linux</p>
-        <p id="aftermath" class="systems" hidden>Write what happens next in CartoVox.</p>
+        <p class="systems">Works offline <span>·</span> No account <span>·</span> No generative AI</p>
+        <a id="aftermath" hidden href="#fallout">Decide the fate of the port ↓</a>
         <p id="event-status" class="sr-only" role="status"></p>
       </div>
-      <a class="scroll-cue" href="#uses">
+      <a class="scroll-cue" href="#studio">
         <svg class="instrument" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg>
         Scroll to explore
       </a>
       <div class="atlas-view">
         <figure class="landscape">
-          <img id="terrain" src="/img/orelan-relief.webp?v=35d901c8a4" width="1800" height="1200" fetchpriority="high" alt="Shaded relief of Orelan, with the Silverpeaks running from the northern islands to the southern coast">
+          <img id="terrain" srcset="/img/compact/orelan-relief.webp?v=ffa4579594 960w, /img/orelan-relief.webp?v=35d901c8a4 1800w" sizes="(max-width: 600px) min(100vw, 320px), 100vw" src="/img/orelan-relief.webp?v=35d901c8a4" width="1800" height="1200" fetchpriority="high" alt="Shaded relief of Orelan, with the Silverpeaks running from the northern islands to the southern coast">
           <canvas id="ash" width="600" height="400" data-fields="/img/orelan-ash.webp?v=ccb0fe6fe3" data-port="/img/orelan-ash.json?v=885fbc35c2" aria-hidden="true"></canvas>
           <canvas id="fire" width="900" height="900" aria-hidden="true"></canvas>
           <button class="vent" type="button" aria-label="Wake the Silverpeaks volcano" hidden>
@@ -141,9 +140,9 @@
         <div class="scale">-25 °C <span>34 °C</span></div>
         <div class="map-tools" hidden>
           <div class="layers" role="group" aria-label="Orelan map layer">
-            <button type="button" aria-pressed="true" data-winter="/img/orelan-relief-winter.webp?v=f103e84bcd" data-summer="/img/orelan-relief-summer.webp?v=23237467b4" data-map="/img/orelan-relief.webp?v=35d901c8a4" data-description="Shaded relief of Orelan"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#relief"/></svg>Relief</button>
-            <button type="button" aria-pressed="false" data-map="/img/orelan-realms.webp?v=08b9c9c031" data-description="Orelan’s realms in different colours, with gold borders"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#realms"/></svg>Realms</button>
-            <button type="button" aria-pressed="false" data-winter="/img/orelan-temperature-winter.webp?v=934c760302" data-summer="/img/orelan-temperature-summer.webp?v=d79da7882c" data-map="/img/orelan-temperature.webp?v=e8b1b6f65d" data-description="Mean annual temperature in Orelan, from cold blue mountains to warm orange plains"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#temperature"/></svg>Temperature</button>
+            <button type="button" aria-pressed="true" data-winter="/img/orelan-relief-winter.webp?v=f103e84bcd" data-winter-small="/img/compact/orelan-relief-winter.webp?v=cfc3c8fc2a" data-summer="/img/orelan-relief-summer.webp?v=23237467b4" data-summer-small="/img/compact/orelan-relief-summer.webp?v=6c0783fdb9" data-map="/img/orelan-relief.webp?v=35d901c8a4" data-map-small="/img/compact/orelan-relief.webp?v=ffa4579594" data-description="Shaded relief of Orelan"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#relief"/></svg>Relief</button>
+            <button type="button" aria-pressed="false" data-map="/img/orelan-realms.webp?v=08b9c9c031" data-map-small="/img/compact/orelan-realms.webp?v=e419f21d86" data-description="Orelan’s realms in different colours, with gold borders"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#realms"/></svg>Realms</button>
+            <button type="button" aria-pressed="false" data-winter="/img/orelan-temperature-winter.webp?v=934c760302" data-winter-small="/img/compact/orelan-temperature-winter.webp?v=4ec64ebe14" data-summer="/img/orelan-temperature-summer.webp?v=d79da7882c" data-summer-small="/img/compact/orelan-temperature-summer.webp?v=0db0d13064" data-map="/img/orelan-temperature.webp?v=e8b1b6f65d" data-map-small="/img/compact/orelan-temperature.webp?v=5153b7d3dc" data-description="Mean annual temperature in Orelan, from cold blue mountains to warm orange plains"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#temperature"/></svg>Temperature</button>
           </div>
           <button type="button" class="enlarge" aria-label="Expand map" title="Expand map"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg></button>
         </div>
@@ -155,30 +154,112 @@
     <div class="atlas-bar">Orelan · Ixrixenrond<button type="button" aria-label="Close map" autofocus><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#close"/></svg></button></div>
   </dialog>
 
-  <section id="uses" data-tabs aria-label="Explore the studio">
+  <section id="fallout" class="spread" aria-labelledby="fate-title" hidden>
+    <img class="spread-map" src="/img/tour/lanterns.webp?v=c4e436b77f" srcset="/img/compact/lanterns.webp?v=bada97de0d 960w, /img/tour/lanterns.webp?v=c4e436b77f 1800w" sizes="100vw" alt="" loading="lazy">
+    <div class="wrap">
+      <div class="spread-copy">
+        <p class="eyebrow">Selathilion · Day 10</p>
+        <h2 id="fate-title">One ship.<br><em>One tide left.</em></h2>
+        <p class="fate-reading"><span></span> · Cataclysm Lab simulation</p>
+        <p class="fate-question"></p>
+        <div class="fate-options" role="group" aria-label="Choose a story branch">
+          <button type="button" class="btn btn-ghost" aria-pressed="false">Send the healer</button>
+          <button type="button" class="btn btn-ghost" aria-pressed="false">Send the mapmaker</button>
+        </div>
+        <p class="fate-note">In this story, your choice changes the ship’s log and the tabletop scene below.</p>
+      </div>
+      <aside class="chronicle" aria-live="polite" hidden>
+        <p class="eyebrow">From the port chronicle</p>
+        <blockquote></blockquote>
+        <a href="#use-write">Read the ship’s log →</a>
+        <a href="#use-play">Play the next scene →</a>
+        <button type="button" class="print-log">Print your adventure ↗</button>
+      </aside>
+    </div>
+    <article id="adventure" hidden aria-label="Printable adventure">
+      <p class="print-title">CartoVox · Selathilion</p>
+      <h2>The last tide</h2>
+      <p class="print-reading"></p>
+      <div class="print-map">
+        <img width="1800" height="1200" loading="lazy" alt="The coast between Selathilion and Duinidor" src="/img/tour/passage.webp?v=597adbb58b">
+        <svg viewBox="0 0 600 400" aria-hidden="true">
+          <use href="#voyage" stroke="#fff2bb" stroke-width="4"/>
+          <use href="#voyage" stroke="#802c1d" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="335" cy="105" r="5"/><text x="323" y="111">Selathilion</text>
+          <circle cx="460" cy="295" r="5"/><text x="447" y="301">Duinidor</text>
+          <text x="367" y="217" class="sea-name">Seluil Gulf</text>
+        </svg>
+      </div>
+      <p class="print-intro"></p>
+      <div class="print-columns">
+        <div><h3>The ship’s log</h3><ol></ol></div>
+        <div><h3>At the Drowned Lantern</h3><ol></ol></div>
+      </div>
+      <footer>Build the rest of the world in CartoVox · cartovox.org</footer>
+    </article>
+  </section>
+
+  <section id="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <div class="studio-copy">
+        <p class="eyebrow"><span class="north-star" aria-hidden="true"></span>Inside CartoVox</p>
+        <h2 id="studio-title">Your world.<br><em>Our cut? 0%.</em></h2>
+        <p>Print the atlas. Publish the novel. Sell the adventure. You own what you make, and CartoVox takes <a href="/eula/#7-your-content-and-your-output">no royalties</a>.</p>
+        <ul>
+          <li>Free for commercial use</li>
+          <li>Works offline, without an account</li>
+          <li>No subscriptions or generative AI</li>
+        </ul>
+        <a class="btn btn-gold" href="#download">Download free</a>
+        <a class="studio-link" href="/guide/visual/">Visual guides →</a>
+      </div>
+      <div class="desk">
+        <div class="desk-switch" role="group" aria-label="Preview an app screen" hidden>
+          <button type="button" aria-pressed="true">World</button>
+          <button type="button" aria-pressed="false">Atlas</button>
+          <button type="button" aria-pressed="false">City</button>
+          <button type="button" aria-pressed="false">Manuscript</button>
+          <button type="button" aria-pressed="false">Tabletop</button>
+        </div>
+        <div class="desk-photo">
+          <a href="/img/app-v11-hero.webp?v=129bcd36b0" aria-label="Expand app screenshot">
+            <img src="/img/app-v11-hero.webp?v=129bcd36b0" srcset="/img/app-v11-hero-900.webp?v=e4976a2aa2 900w, /img/app-v11-hero.webp?v=129bcd36b0 1800w" sizes="(max-width: 900px) 95vw, 60vw" width="1800" height="1125" loading="lazy" alt="World map and planetary data in CartoVox">
+          </a>
+        </div>
+        <div class="desk-caption" hidden>
+          <p aria-live="polite"><b></b> <span></span></p>
+          <button type="button" aria-label="Next point of interest">→</button>
+          <button type="button" aria-label="Expand app screenshot"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="uses" aria-label="Explore the studio">
     <div class="workspace-rail">
-      <div class="wrap workspaces" role="tablist" aria-label="Studio tour">
-        <button type="button" role="tab" id="tab-simulate" aria-controls="use-simulate" aria-selected="true"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#simulate"/></svg><span>Simulate<small>Shape a planet</small></span></button>
-        <button type="button" role="tab" id="tab-map" aria-controls="use-map" aria-selected="false"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#map"/></svg><span>Map<small>Chart the land</small></span></button>
-        <button type="button" role="tab" id="tab-build" aria-controls="use-build" aria-selected="false"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#build"/></svg><span>Build<small>Design cities</small></span></button>
-        <button type="button" role="tab" id="tab-write" aria-controls="use-write" aria-selected="false"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#write"/></svg><span>Write<small>Connect your lore</small></span></button>
-        <button type="button" role="tab" id="tab-play" aria-controls="use-play" aria-selected="false"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#play"/></svg><span>Play<small>Run a campaign</small></span></button>
+      <div class="wrap workspaces" role="navigation" aria-label="Studio tour">
+        <a id="tab-simulate" href="#use-simulate" aria-current="location"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#simulate"/></svg><span>Simulate<small>Shape a planet</small></span></a>
+        <a id="tab-map" href="#use-map"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#map"/></svg><span>Map<small>Chart the land</small></span></a>
+        <a id="tab-build" href="#use-build"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#build"/></svg><span>Build<small>Design cities</small></span></a>
+        <a id="tab-write" href="#use-write"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#write"/></svg><span>Write<small>Connect your lore</small></span></a>
+        <a id="tab-play" href="#use-play"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#play"/></svg><span>Play<small>Run a campaign</small></span></a>
       </div>
     </div>
     <div id="screen">
-      <div class="tour" id="use-simulate" role="tabpanel" aria-labelledby="tab-simulate" data-step="0">
+      <div class="tour" id="use-simulate" role="region" aria-labelledby="tab-simulate" data-step="0">
         <div class="tour-copy">
           <p class="eyebrow"><span class="north-star" aria-hidden="true"></span>Studio · 01 / 05 · Simulate</p>
           <h2>Read the winds.<br><em>Follow the sea.</em></h2>
           <p>Watch winds curl around the mountains, then switch to ocean currents to see how heat travels along the coast.</p>
           <div class="tour-actions">
             <a class="btn btn-gold" href="/features/#worlds">World simulation →</a>
-            <a class="screen" href="/img/app-v11-hero.webp?v=129bcd36b0" data-alt="A relief map of Uzbadnyxil beside its ringed globe and measured planetary data" aria-label="View full screenshot of Simulate"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg>App view</a>
+            <a class="screen" href="/img/app-v11-hero.webp?v=129bcd36b0" data-alt="A relief map of Uzbadnyxil beside its ringed globe and measured planetary data" aria-label="View full screenshot of Simulate"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg>See the app</a>
           </div>
         </div>
         <div class="chart">
           <div class="sheet" aria-hidden="true">
-            <img loading="lazy" decoding="async" src="/img/tour/coasts.webp?v=7ed955a9d0" width="1800" height="1200" alt="">
+            <template><img decoding="async" srcset="/img/compact/coasts.webp?v=25a71a496c 960w, /img/tour/coasts.webp?v=7ed955a9d0 1800w" sizes="(max-width: 600px) min(100vw, 320px), 100vw" src="/img/tour/coasts.webp?v=7ed955a9d0" width="1800" height="1200" alt=""></template>
+            <noscript><img src="/img/tour/coasts.webp?v=7ed955a9d0" alt=""></noscript>
             <canvas class="flow" width="1200" height="800" data-field="/img/tour/flow.webp?v=0da2869934"></canvas>
             <svg viewBox="0 0 600 400" class="chart-labels">
               <path id="cael" stroke="none" d="M294 210Q392 247 520 176" fill="none"/>
@@ -191,40 +272,42 @@
           </div>
         </div>
       </div>
-      <div class="tour" id="use-map" role="tabpanel" aria-labelledby="tab-map" data-step="0">
+      <div class="tour" id="use-map" role="region" aria-labelledby="tab-map" data-step="0">
         <div class="tour-copy">
           <p class="eyebrow"><span class="north-star" aria-hidden="true"></span>Studio · 02 / 05 · Map</p>
           <h2>One coast.<br><em>Two atlases.</em></h2>
           <p>Trace Orelan’s painted peaks, then uncover the borders running through them. Choose from over 90 maps, set the lettering and export a poster or layered PSD.</p>
           <div class="tour-actions">
             <a class="btn btn-gold" href="/features/#maps">Maps and exports →</a>
-            <a class="screen" href="/img/app-v11-atlas.webp?v=f217620165" data-alt="Illustrated world map with names and a scale in the atlas editor" aria-label="View full screenshot of Map"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg>App view</a>
+            <a class="screen" href="/img/app-v11-atlas.webp?v=f217620165" data-alt="Illustrated world map with names and a scale in the atlas editor" aria-label="View full screenshot of Map"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg>See the app</a>
           </div>
         </div>
         <div class="chart">
           <div class="sheet" aria-hidden="true">
-            <img loading="lazy" decoding="async" src="/img/tour/paint.webp?v=3093c29f66" width="1800" height="1200" alt="">
-            <img class="alternate" loading="lazy" decoding="async" src="/img/tour/borders.webp?v=361e19330a" width="1800" height="1200" alt="">
+            <template><img decoding="async" srcset="/img/compact/paint.webp?v=a962f69936 960w, /img/tour/paint.webp?v=3093c29f66 1800w" sizes="(max-width: 600px) min(100vw, 320px), 100vw" src="/img/tour/paint.webp?v=3093c29f66" width="1800" height="1200" alt=""></template>
+            <noscript><img src="/img/tour/paint.webp?v=3093c29f66" alt=""></noscript>
+            <template><img class="alternate" decoding="async" srcset="/img/compact/borders.webp?v=d41b8279ab 960w, /img/tour/borders.webp?v=361e19330a 1800w" sizes="(max-width: 600px) min(100vw, 320px), 100vw" src="/img/tour/borders.webp?v=361e19330a" width="1800" height="1200" alt=""></template>
           </div>
           <div class="chart-tools" hidden>
             <div class="layers" role="group" aria-label="Map preview"><button type="button" aria-pressed="true">Illustrated</button><button type="button" aria-pressed="false">Realms</button></div>
           </div>
         </div>
       </div>
-      <div class="tour" id="use-build" role="tabpanel" aria-labelledby="tab-build" data-step="0">
+      <div class="tour" id="use-build" role="region" aria-labelledby="tab-build" data-step="0">
         <div class="tour-copy">
           <p class="eyebrow"><span class="north-star" aria-hidden="true"></span>Studio · 03 / 05 · Build</p>
           <h2>Inside<br><em>Selathilion.</em></h2>
           <p>Follow the river past the citadel and into the market. Lay out streets, plan a neighbourhood, then build its inns and keeps floor by floor.</p>
           <div class="tour-actions">
             <a class="btn btn-gold" href="/features/#build">Cities and scenes →</a>
-            <a class="screen" href="/img/app-v11-city.webp?v=269f2ed1f9" data-alt="The river city of Nudazoth in the city builder" aria-label="View full screenshot of Build"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg>App view</a>
+            <a class="screen" href="/img/app-v11-city.webp?v=269f2ed1f9" data-alt="The river city of Nudazoth in the city builder" aria-label="View full screenshot of Build"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg>See the app</a>
           </div>
         </div>
         <div class="chart">
           <div class="sheet" aria-hidden="true">
-            <img loading="lazy" decoding="async" src="/img/tour/lanterns.webp?v=c4e436b77f" width="1800" height="1200" alt="">
-            <img class="alternate" loading="lazy" decoding="async" src="/img/tour/streets.webp?v=7ac07ce55c" width="1800" height="1200" alt="">
+            <template><img decoding="async" srcset="/img/compact/lanterns.webp?v=bada97de0d 960w, /img/tour/lanterns.webp?v=c4e436b77f 1800w" sizes="(max-width: 600px) min(100vw, 320px), 100vw" src="/img/tour/lanterns.webp?v=c4e436b77f" width="1800" height="1200" alt=""></template>
+            <noscript><img src="/img/tour/lanterns.webp?v=c4e436b77f" alt=""></noscript>
+            <template><img class="alternate" decoding="async" srcset="/img/compact/streets.webp?v=5143e36fc9 960w, /img/tour/streets.webp?v=7ac07ce55c 1800w" sizes="(max-width: 600px) min(100vw, 320px), 100vw" src="/img/tour/streets.webp?v=7ac07ce55c" width="1800" height="1200" alt=""></template>
             <svg viewBox="0 0 600 400" class="chart-labels city-labels">
               <text x="312" y="191">The Citadel</text><text x="400" y="187">Market Quarter</text>
               <text x="424" y="94">Artisans’ Ward</text><text x="492" y="233">Garden Ward</text>
@@ -245,7 +328,7 @@
           </div>
         </div>
       </div>
-      <div class="tour" id="use-write" role="tabpanel" aria-labelledby="tab-write" data-step="0">
+      <div class="tour" id="use-write" role="region" aria-labelledby="tab-write" data-step="0">
         <div class="tour-copy">
           <p class="eyebrow"><span class="north-star" aria-hidden="true"></span>Studio · 04 / 05 · Write</p>
           <h2>Every journey<br><em>leaves a trace.</em></h2>
@@ -253,12 +336,13 @@
           <blockquote aria-live="polite">“At dawn we left Selathilion with thirteen names on the manifest.”</blockquote>
           <div class="tour-actions">
             <a class="btn btn-gold" href="/features/#writing">Writing and lore →</a>
-            <a class="screen" href="/img/app-v11-manuscript.webp?v=3be9e1683a" data-alt="Chapters, linked names and the Insights panel in Manuscript" aria-label="View full screenshot of Write"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg>App view</a>
+            <a class="screen" href="/img/app-v11-manuscript.webp?v=3be9e1683a" data-alt="Chapters, linked names and the Insights panel in Manuscript" aria-label="View full screenshot of Write"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg>See the app</a>
           </div>
         </div>
         <div class="chart">
           <div class="sheet" aria-hidden="true">
-            <img loading="lazy" decoding="async" src="/img/tour/passage.webp?v=597adbb58b" width="1800" height="1200" alt="">
+            <template><img decoding="async" srcset="/img/compact/passage.webp?v=71a9619939 960w, /img/tour/passage.webp?v=597adbb58b 1800w" sizes="(max-width: 600px) min(100vw, 320px), 100vw" src="/img/tour/passage.webp?v=597adbb58b" width="1800" height="1200" alt=""></template>
+            <noscript><img src="/img/tour/passage.webp?v=597adbb58b" alt=""></noscript>
             <svg class="chart-labels route" viewBox="0 0 600 400">
               <defs><path id="voyage" d="M335 105 Q361 105 386 135 T460 179 Q511 197 499 237 T460 295" fill="none"/></defs>
               <use href="#voyage" stroke="#fff2bb" stroke-width="3"/>
@@ -274,19 +358,21 @@
           </div>
         </div>
       </div>
-      <div class="tour" id="use-play" role="tabpanel" aria-labelledby="tab-play" data-step="0">
+      <div class="tour" id="use-play" role="region" aria-labelledby="tab-play" data-step="0">
         <div class="tour-copy">
           <p class="eyebrow"><span class="north-star" aria-hidden="true"></span>Studio · 05 / 05 · Play</p>
           <h2>Pass the torch.<br><em>Take a turn.</em></h2>
+          <blockquote class="play-prompt" aria-live="polite" hidden></blockquote>
           <p>Move the torch through the Drowned Lantern. Run a session with tokens and fog of war while players join from their own devices.</p>
           <div class="tour-actions">
             <a class="btn btn-gold" href="/features/#table">Tabletop play →</a>
-            <a class="screen" href="/img/app-v11-tabletop.webp?v=c6cb35f616" data-alt="A tabletop session with named tokens on a galleon deck" aria-label="View full screenshot of Play"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg>App view</a>
+            <a class="screen" href="/img/app-v11-tabletop.webp?v=c6cb35f616" data-alt="A tabletop session with named tokens on a galleon deck" aria-label="View full screenshot of Play"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#expand"/></svg>See the app</a>
           </div>
         </div>
         <div class="chart">
           <div class="sheet" aria-hidden="true">
-            <img loading="lazy" decoding="async" src="/img/tour/inn.webp?v=5b609e1b38" width="1800" height="1200" alt="">
+            <template><img decoding="async" srcset="/img/compact/inn.webp?v=f512c346d9 960w, /img/tour/inn.webp?v=5b609e1b38 1800w" sizes="(max-width: 600px) min(100vw, 320px), 100vw" src="/img/tour/inn.webp?v=5b609e1b38" width="1800" height="1200" alt=""></template>
+            <noscript><img src="/img/tour/inn.webp?v=5b609e1b38" alt=""></noscript>
             <div class="fog"></div>
             <div class="pawn"><svg viewBox="0 0 24 24"><path d="M13 1C14 7 5 7 9 13Q5 12 6 8C-3 23 21 28 20 13Q19 6 13 1Z"/><path fill="#613117" d="M13 11Q14 14 10 16C7 21 15 23 16 18Q17 15 13 11"/></svg></div>
           </div>
@@ -346,8 +432,22 @@
       </div>
     </div>
   </section>
+  <section class="spread" id="featured" aria-labelledby="featured-title">
+    <img class="spread-map" src="/img/community-valestria-terrain.webp" srcset="/img/community-valestria-terrain-800.webp 800w, /img/community-valestria-terrain.webp 2103w" sizes="100vw" loading="lazy" alt="The snowy ridges and inland seas of Valestria by Unshavendillon">
+    <div class="wrap">
+      <div class="spread-copy">
+        <p class="eyebrow">Community spotlight · Campaign world</p>
+        <h2 id="featured-title">Valestria</h2>
+        <p>Unshavendillon spent weeks shaping this world for a grimdark tabletop campaign. See the same mountains in an illustrated atlas and in 3D.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="/showcase/#community-valestria">Explore Valestria →</a>
+          <a class="btn btn-ghost" href="/showcase/#submit">Share your world</a>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="band" id="download" aria-labelledby="download-title">
-    <img class="download-chart" src="/img/tour/passage.webp?v=597adbb58b" loading="lazy" alt="">
+    <img class="download-chart" srcset="/img/compact/passage.webp?v=71a9619939 960w, /img/tour/passage.webp?v=597adbb58b 1800w" sizes="(max-width: 600px) min(100vw, 320px), 100vw" src="/img/tour/passage.webp?v=597adbb58b" loading="lazy" alt="">
     <div class="wrap download">
       <header class="download-heading">
         <div>
@@ -359,6 +459,16 @@
           <a href="/get/v1.1.5" target="_blank" rel="noopener">All files ↗</a>
         </div>
       </header>
+      <div class="handoff">
+        <p>On your phone? Save the desktop download page for later.</p>
+        <div>
+          <button type="button" class="btn btn-ghost" id="share-link" hidden>Share link</button>
+          <button type="button" class="btn btn-ghost" id="copy-link" hidden>Copy link</button>
+          <a href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener">Discord ↗</a>
+        </div>
+        <a class="handoff-url" href="https://cartovox.org/#download">cartovox.org/#download</a>
+        <span role="status"></span>
+      </div>
       <div class="download-list">
         <div class="platforms">
           <section aria-labelledby="platform-mac">
@@ -431,8 +541,8 @@
         <div id="install">
           <h3>Installation help</h3>
           <p>CartoVox needs at least 8 GB of memory. We recommend 16 GB.</p>
-          <p><b>macOS</b> · Check your chip in <b>About This Mac</b> to choose the right installer. Open CartoVox from Applications first. If macOS cannot verify it, go to <b>System Settings › Privacy &amp; Security</b>, scroll to <b>Open Anyway</b> for CartoVox and confirm. <a href="https://support.apple.com/en-us/102445">Apple’s instructions</a></p>
-          <p><b>Windows</b> · If Windows warns you, choose <b>More info › Run anyway</b> only after verifying the checksum.</p>
+          <p><b>macOS</b> · Check your chip in <b>About This Mac</b> to choose the right installer. Open CartoVox from Applications first. If macOS cannot verify the app, check the installer against the published checksum before deciding whether to continue. <a href="https://support.apple.com/en-us/102445">Apple’s instructions</a></p>
+          <p><b>Windows</b> · Check the setup file below before opening it. If you see a warning or the checksum differs, stop and check the download source.</p>
           <p><b>Linux</b> · Use the DEB package on Debian 12+ or Ubuntu 22.04+. The AppImage runs as a single file.</p>
           <p><b>Updates</b> · Apple Silicon, Windows, Debian and portable Linux builds support signed updates under <b>Settings › Updates &amp; support</b>. For Intel Macs and AppImage, download the new file here.</p>
           <p>Free for commercial use. No account, subscription or generative AI. Your files stay on your computer. <a href="/eula/">Licence</a> · <a href="/privacy/">Privacy</a></p>
@@ -441,6 +551,12 @@
         <div id="checksums">
           <h3>Verify your download</h3>
           <p>Match your file’s SHA-256 checksum to the value below or <a href="/get/v1.1.5/SHA256SUMS.txt">download SHA256SUMS.txt</a>.</p>
+          <div class="file-check" hidden>
+            <label for="installer-file">Check an installer on this device</label>
+            <p>Your browser compares the file with the six SHA-256 values below. The file stays on your computer.</p>
+            <input type="file" id="installer-file">
+            <p role="status"></p>
+          </div>
           <dl>
             <dt>CartoVox-1.1.5-macOS-arm64.dmg</dt>
             <dd><code>1caeccecd930e3098b50a1dcc9b810dd6d26ac74461ee76caa0d809966f25f6a</code></dd>
@@ -495,10 +611,11 @@
     <p class="footer-fine">© 2026 Harsit Upadhya. CartoVox is proprietary software; the worlds and screenshots shown here were made with it. This site sets no cookies and runs no analytics.</p>
   </div>
 </footer>
-<script src="/js/site.js?v=941b6be768" defer></script>
+<script src="/js/site.js?v=3ca528a08f" defer></script>
 <script src="/js/globe.js?v=1f49ea1a3a" defer></script>
-<script src="/js/eruption.js?v=9b0d132019" defer></script>
-<script src="/js/tour.js?v=fd718db460" defer></script>
-<script src="/js/home.js?v=91aa3e77c3" defer></script>
+<script src="/js/eruption.js?v=5ae4ec7072" defer></script>
+<script src="/js/tour.js?v=510d91395f" defer></script>
+<script src="/js/studio.js?v=91feda6f8a" defer></script>
+<script src="/js/home.js?v=2e78dc8cae" defer></script>
 </body>
 </html>

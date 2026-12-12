@@ -26,32 +26,6 @@
     });
   }
 
-  /* ── tabs: home page studio tour ──
-     Without JavaScript every panel shows, stacked, and the tab bar hides. */
-  document.querySelectorAll("[data-tabs]").forEach((root) => {
-    const tabs = [...root.querySelectorAll('[role="tab"]')];
-    const select = (tab, focus) => {
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute("aria-selected", String(on));
-        t.tabIndex = on ? 0 : -1;
-        const panel = document.getElementById(t.getAttribute("aria-controls"));
-        if (panel) panel.hidden = !on;
-      });
-      if (focus) tab.focus();
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => select(tab, false));
-      tab.addEventListener("keydown", (event) => {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-        if (step) { event.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
-        if (event.key === "Home") { event.preventDefault(); select(tabs[0], true); }
-        if (event.key === "End") { event.preventDefault(); select(tabs[tabs.length - 1], true); }
-      });
-    });
-    if (tabs.length) select(tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0], false);
-  });
-
   /* ── features: mark the area in view in the jump bar ── */
   const jump = document.querySelector(".jump");
   if (jump && "IntersectionObserver" in window) {

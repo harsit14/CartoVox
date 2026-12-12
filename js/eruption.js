@@ -213,7 +213,18 @@
     find("#timeline").hidden = !season;
     find(".systems").hidden = !!season;
     find("#aftermath").hidden = !season;
-    find("#chapter").textContent = season ? "Cataclysm Lab · " + season : "Worldbuilding studio";
+    find(".scroll-cue").href = season ? "#fallout" : "#studio";
+    const fallout = find("#fallout");
+    fallout.hidden = !season;
+    if (season) {
+      const finalDepth = Math.round(port[season].depth.at(-1));
+      fallout.dataset.season = season;
+      fallout.querySelector(".fate-reading span").textContent = (summer ? "Summer" : "Winter") + " · " + finalDepth + " mm of ash";
+      fallout.querySelector(".fate-question").textContent = summer
+        ? "The docks are clear. A beacon burns across the gulf where no island should be. The last ship has room for one passenger. Who boards?"
+        : "Ash buries the quay. Across the gulf, a distress bell rings from a vanished island. The last ship has room for one passenger. Who boards?";
+    }
+    find("#chapter").textContent = season ? "Cataclysm Lab · " + season : "Free worldbuilding studio";
     find("#intro-title span").textContent = !season ? "Build a world." : summer ? "The port" : "The day it";
     find("#intro-title em").textContent = !season ? "Then break it." : summer ? "is spared." : "rained ash.";
     find(".pitch").textContent = !season ? intro : summer

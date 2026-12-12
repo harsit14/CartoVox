@@ -186,3 +186,4 @@ html:has(#viewer[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .viewer-tools { font-size: .8rem; gap: 6px; }
 }
+#submit { scroll-margin-top: calc(var(--nav-height) + 22px); }
