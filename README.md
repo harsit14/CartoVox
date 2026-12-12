@@ -89,6 +89,15 @@ the current hour and playback state for direct comparison.
 light and cloud texture. With reduced motion the player starts at day ten.
 If the replay fails to load, the studio tour and downloads remain available.
 
+## Feature checklist and free plans
+
+Edit the groups in `features/index.html#included` when a feature ships. Link
+each entry to the relevant guide task or product details. The filters in
+`js/checklist.js` read the headings and entries from the page. The comparison
+in `#compare` lists platforms separately from free personal project limits.
+Recheck the linked publisher sources before updating the date or claims.
+Keep CartoVox in the second column so the mobile selector and tick marks work.
+
 ## Shared header and footer
 
 `features/index.html` is the shared navigation source for guide and release
