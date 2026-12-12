@@ -38,9 +38,11 @@ together with the Delta service CartoVox's Delta builds talk to (`worker/`).
 Lead with one living world used every way: simulate it, map it, build on
 it, write in it, play in it. The home page stays short (about a minute to
 read): one sentence per idea, detail on `/features/`, how-to in `/guide/`.
-“How it compares” names kinds of tools (a map painter, a worldbuilding wiki,
-a writing app, a virtual tabletop, a city generator), never products or
-trademarks. Every product image is a real screen from a sandboxed build of
+The home page's “How it compares” names kinds of tools (a map painter, a
+worldbuilding wiki, a writing app, a virtual tabletop, a city generator).
+Other products are named only on `/features/#compare` and the `/compare/`
+pages, in text, with sources (owner, 12 Dec 2026); never their logos or
+trademarks as images. Every product image is a real screen from a sandboxed build of
 the app; do not substitute mock-ups. The 1.1 screenshots were captured from
 the app's main branch (1.0.2 in development, released as 1.1) at 1600 × 1000,
 2×, from worlds built in one click from Discover (Uzbadnyxil, a ringed
