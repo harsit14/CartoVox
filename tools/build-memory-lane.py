@@ -19,6 +19,7 @@ tools/build-sitemap.py afterwards.
 from __future__ import annotations
 
 import html
+import hashlib
 import re
 import sys
 from datetime import date
@@ -118,6 +119,15 @@ def main() -> None:
         entries[v] = dict(v=v, slug=slug, iso=iso, head=head, href=href, map=m, app=a)
 
     first, last = versions[0], versions[-1]
+    # Repeated maps share a playback image and a shorter hold. Keep every
+    # original capture in the archive, including builds with UI-only changes.
+    seen = {}
+    for v in versions:
+        e = entries[v]
+        name = e["slug"] + "-map.webp"
+        digest = hashlib.sha256((OUT / name).read_bytes()).digest()
+        e["frame"] = seen.setdefault(digest, name)
+
     toc, body = [], []
     for era_id, title, blurb, lo, hi in ERAS:
         inside = [v for v in reversed(versions) if key(lo) <= key(v) <= key(hi)]
@@ -137,7 +147,7 @@ def main() -> None:
                 figs.append(f'<figure class="lane-fig lane-app">{picture(e["slug"] + "-app.webp", e["app"], f"{name} running")}'
                             f'<figcaption>The app at {v}</figcaption></figure>')
             rows.append(
-                f'      <article class="lane-entry" id="v{v}">\n'
+                f'      <article class="lane-entry" id="v{v}" data-frame="/img/lane/{e["frame"]}">\n'
                 f'        <header class="lane-meta"><h3><span class="rv">{v}</span> {html.escape(name)}</h3>{when}{link}</header>\n'
                 f'        {head}\n'
                 f'        <div class="lane-figs">{"".join(figs)}</div>\n'
@@ -157,8 +167,71 @@ def main() -> None:
         f'<figcaption><b>{product(last)}</b> · {long_date(l["iso"])}</figcaption></figure>\n'
         '    </section>')
 
+    chapters = []
+    for era_id, title, _, lo, hi in reversed(ERAS):
+        inside = [v for v in versions if key(lo) <= key(v) <= key(hi)]
+        if inside:
+            chapters.append(f'<button type="button" data-era="{era_id}">{title}</button>')
+    film = f"""
+  <section id="flipbook" class="film" aria-labelledby="film-title" hidden>
+    <div class="film-inner">
+      <header class="film-heading">
+        <div>
+          <p class="eyebrow">Memory lane <span>Seed {SEED}</span></p>
+          <h1 id="film-title">One seed. <em>{len(versions)} versions.</em></h1>
+        </div>
+        <p>Watch {days} days of changes unfold. Keep an eye on the continents when Delta V3 arrives.</p>
+      </header>
+      <div class="film-player">
+        <button type="button" class="film-picture film-world" aria-label="Enlarge world map" aria-haspopup="dialog">
+          <span class="film-stack"></span>
+          <span class="film-expand" aria-hidden="true"><svg class="instrument" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>
+        </button>
+        <div class="film-aside">
+          <button type="button" class="film-picture film-app" aria-label="Enlarge app screenshot" aria-haspopup="dialog">
+            <span class="film-stack"></span>
+            <span class="film-expand" aria-hidden="true">App view <svg class="instrument" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>
+          </button>
+          <div class="film-copy">
+            <time></time>
+            <h2></h2>
+            <p></p>
+            <a href="#v{first}">View this entry ↓</a>
+          </div>
+        </div>
+        <div class="film-controls" role="group" aria-label="Flipbook playback">
+          <div class="film-transport">
+            <button type="button" class="film-back" aria-label="Previous version"><svg class="instrument" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14-13-10 6 10 6z"/></svg></button>
+            <button type="button" class="btn btn-gold film-play">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z"/></svg><span>Play film</span>
+            </button>
+            <button type="button" class="film-next" aria-label="Next version"><svg class="instrument" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 6l10 6-10 6z"/></svg></button>
+          </div>
+          <div class="film-track">
+            <progress max="{len(versions)-1}" value="0" aria-hidden="true"></progress>
+            <input type="range" min="1" max="{len(versions)}" value="1" aria-label="Version">
+          </div>
+          <span class="film-index" aria-hidden="true"></span>
+          <select aria-label="Playback speed">
+            <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+          </select>
+        </div>
+        <nav class="film-chapters" aria-label="Jump to a chapter">{''.join(chapters)}</nav>
+      </div>
+      <span class="sr-only film-status" role="status"></span>
+      <dialog class="film-screen" aria-label="Enlarged flipbook">
+        <div class="film-bar">
+          <span></span>
+          <button type="button" class="film-swap">Show app</button>
+          <button type="button" class="film-close" aria-label="Close enlarged view" autofocus>×</button>
+        </div>
+        <div class="film-stack"></div>
+      </dialog>
+    </div>
+  </section>"""
+
     title = "A trip down memory lane — CartoVox"
-    desc = (f"One seed, built again by every CartoVox version from {product(first)} to {product(last)}: "
+    desc = (f"Play the CartoVox flipbook from {product(first)} to {product(last)}. "
             f"{len(versions)} versions in {days} days, each with the map it drew and the app as it looked.")
     toc_html = "\n".join(toc)
     page = f"""<!doctype html>
@@ -180,11 +253,14 @@ def main() -> None:
   <link rel="apple-touch-icon" href="/img/icon-180.png">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/guide.css">
+  <link rel="stylesheet" href="/css/lane.css">
 </head>
 <body class="doc-page release-page lane-page">
 <a class="skip" href="#main">Skip to content</a>
 {site_chrome.header("/memory-lane/")}
-<main id="main" class="guide">
+<main id="main">
+{film}
+<div class="guide" id="album">
   <aside class="guide-toc" aria-label="Memory lane navigation">
     <p class="eyebrow">Memory lane</p>
     <nav class="toc-list">
@@ -193,10 +269,11 @@ def main() -> None:
   </aside>
   <div class="guide-body">
     <header class="guide-head">
-      <p class="eyebrow"><span class="plate-no">Album</span>Memory lane</p>
-      <h1>A trip down memory lane.</h1>
-      <p class="lede">One seed, built again by every version: {len(versions)} of them in {days} days, from {product(first)} to {product(last)}. Each entry shows the world that version made and the app with that world open, newest first.</p>
-      <p class="muted small">Every picture was captured in December 2026 by running that version’s own source, unchanged, with seed {SEED} at quick resolution. The seed never changes; what each version makes of it does. Through Delta V1 it is the same continents drawn better each time, and from Delta V3 a rebuilt simulation reads the seed as a different world altogether. The application was called <i>Atlas Studio</i> until version 0.8.2. What each version added is in the <a href="/releases/">release archive</a>.</p>
+      <p class="eyebrow">Release album</p>
+      <noscript><h1>A trip down memory lane.</h1></noscript>
+      <h2>Then and now</h2>
+      <p class="lede">Compare {product(first)} with {product(last)}, then browse every release below, newest first.</p>
+      <p class="muted small">We ran each version from source in December 2026 with seed {SEED} at quick resolution. The same continents appeared through Delta V1. In Delta V3, a rebuilt simulation gave that seed a different geography. See what changed in the <a href="/releases/">release archive</a>.</p>
       <details class="mobile-contents"><summary>Jump to</summary><nav class="toc-list mobile-toc" aria-label="Memory lane navigation">
 {toc_html}
       </nav></details>
@@ -204,9 +281,11 @@ def main() -> None:
 {then_now}
 {chr(10).join(body)}
   </div>
+</div>
 </main>
 {site_chrome.footer()}
 <script src="/js/site.js" defer></script>
+<script src="/js/lane.js" defer></script>
 </body>
 </html>
 """

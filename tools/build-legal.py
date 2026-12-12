@@ -190,8 +190,8 @@ PAGE = """<!doctype html>
     <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="/features/">Features</a>
       <a href="/showcase/">Showcase</a>
-      <a href="/guide/">Guide</a>
-      <a href="/guide/visual/">Visual guides</a>
+      <a href="/guide/">Guides</a>
+      <a href="/calendar-maker/">Free calendar maker</a>
       <a href="/releases/">Releases</a>
       <a href="/memory-lane/">Memory lane</a>
       <a href="/features/#faq">FAQ</a>
@@ -203,7 +203,7 @@ PAGE = """<!doctype html>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/showcase/">Showcase</a><a href="/guide/">Guide</a><a href="/guide/visual/">Visual guides</a><a href="/releases/">Releases</a><a href="/memory-lane/">Memory lane</a><a href="/features/#faq">FAQ</a><a href="/#download">Download free</a></nav></noscript>
+<noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/showcase/">Showcase</a><a href="/guide/">Guides</a><a href="/calendar-maker/">Free calendar maker</a><a href="/releases/">Releases</a><a href="/memory-lane/">Memory lane</a><a href="/features/#faq">FAQ</a><a href="/#download">Download free</a></nav></noscript>
 <main id="main" class="doc">
   <article class="doc-body">
 {body}
@@ -227,8 +227,7 @@ PAGE = """<!doctype html>
       </div>
       <div>
         <p class="footer-h">Learn</p>
-        <a href="/guide/">Guide</a>
-        <a href="/guide/visual/">Visual guides</a>
+        <a href="/guide/">Guides</a>
         <a href="/features/#faq">FAQ</a>
         <a href="/calendar-maker/">Free calendar maker</a>
         <a href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener">Discord community</a>

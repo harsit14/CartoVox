@@ -82,6 +82,17 @@ PAGE = """<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 {header}
 
+<nav class="guide-formats" aria-label="Guide format">
+  <a href="/guide/" aria-current="page">
+    <svg class="instrument" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>
+    Written
+  </a>
+  <a href="/guide/visual/">
+    <svg class="instrument" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 3 5-6 5 5"/></svg>
+    Visual
+  </a>
+</nav>
+
 <main id="main" class="guide">
   <aside class="guide-toc" aria-label="Guide contents">
 {find}

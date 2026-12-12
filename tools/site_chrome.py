@@ -34,8 +34,8 @@ FALLBACK_HEADER = """<header class="nav is-scrolled">
     <nav class="nav-links" id="nav-links" aria-label="Sections">
       <a href="/features/">Features</a>
       <a href="/showcase/">Showcase</a>
-      <a href="/guide/">Guide</a>
-      <a href="/guide/visual/">Visual guides</a>
+      <a href="/guide/">Guides</a>
+      <a href="/calendar-maker/">Free calendar maker</a>
       <a href="/releases/">Releases</a>
       <a href="/memory-lane/">Memory lane</a>
       <a href="/features/#faq">FAQ</a>

@@ -15,7 +15,7 @@
       if (open) setTimeout(() => links.querySelector("a")?.focus(), 60);
     };
     const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
-    const collapsed = window.matchMedia("(max-width: 1000px)");
+    const collapsed = window.matchMedia("(max-width: 1100px)");
     const sync = () => { if (!collapsed.matches) { setOpen(false); links.querySelectorAll("a").forEach((a) => { a.tabIndex = 0; }); } else if (!isOpen()) setOpen(false); };
     sync();
     collapsed.addEventListener("change", sync);

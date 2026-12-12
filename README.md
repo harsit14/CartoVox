@@ -24,6 +24,7 @@ together with the Delta service CartoVox's Delta builds talk to (`worker/`).
 | `css/home.css`, `js/home.js` | Homepage layout, map layer switching, expanded map and installer selection |
 | `js/tour.js`, `img/tour/` | Interactive studio maps, flow animation and screenshot viewer |
 | `js/globe.js` | Nine draggable Discover worlds, still for reduced motion |
+| `memory-lane/`, `css/lane.css`, `js/lane.js` | Chronological flipbook and the full release album |
 | `css/gallery.css`, `js/gallery.js` | Community showcase, annotated visual guides and image viewer |
 | `js/site.js` | Navigation, the features jump bar and guide contents |
 | `fonts/` | Almendra (titles), Newsreader (prose), Archivo (interface), DM Mono (figures and notes) and Cinzel (map lettering) |
@@ -146,10 +147,11 @@ CartoVox claims follow `/features/` and the guide.
 `features/index.html` is the shared navigation source for guide and release
 generators via `tools/site_chrome.py`. Mirror changes in hand-authored pages
 and the legal template in `tools/build-legal.py`. The desktop header has
-Features, Showcase, Guide, Visual guides, Releases, Memory lane, FAQ, Discord
-and Download free. At 1000 px
-and below, the menu includes the community and download links. Preserve the
-skip link, current page marker, keyboard handling and no-script alternative.
+Features, Showcase, Guides, Free calendar maker, Releases, Memory lane, FAQ,
+Discord and Download free. At 1100 px and below, the menu includes the community
+and download links. Preserve the skip link, current page marker, keyboard handling and no-script alternative.
+Guides opens `/guide/`. Keep the Written and Visual links in the guide template
+and `guide/visual/index.html` in sync. Both formats share the Guides navigation item.
 
 The download section groups installers by platform. Update filenames, sizes,
 SHA-256 values, release notes and install requirements together. Show every
@@ -306,10 +308,17 @@ python3 tools/build-images.py --brand brand/v3 --worlds <library>/worlds --shots
 python3 tools/build-legal.py <app>/EULA.md <app>/THIRD-PARTY-NOTICES.md
 python3 tools/build-releases.py <released-notes-dir> --through 1.0.1
 python3 tools/build-worlds.py <app> <sandbox>/worlds  # Discover maps and fallback poster
+python3 tools/build-memory-lane.py <captures>         # Release album and flipbook
 python3 tools/build-faq-schema.py          # FAQPage JSON-LD, derived from the FAQ on /features/
 python3 tools/subset-fonts.py              # Rebuild self-hosted fonts after copy changes
 python3 tools/build-sitemap.py             # Also runs after build-releases.py and stamp-assets.py
 ```
+
+Memory Lane reads the release archive and the original tagged builds' captures.
+The player reads those entries in reverse order, sharing identical maps
+while keeping the app screenshots and release dates in sequence. Update
+the optional viewing cues in `js/lane.js` for new milestones. New releases
+use their headlines by default.
 
 Screenshot names decide where they land: a PNG called `world-map.png` becomes
 `img/app-world-map.webp`, and a 900 px copy `img/app-world-map-900.webp` is
