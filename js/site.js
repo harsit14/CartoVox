@@ -7,21 +7,41 @@
   const toggle = document.getElementById("nav-toggle");
   const links = document.getElementById("nav-links");
   if (toggle && links) {
+    const more = links.querySelector(".nav-more");
+    const trigger = more.querySelector("button");
+    const menu = more.querySelector("#more-links");
+    function expand(open) {
+      trigger.setAttribute("aria-expanded",String(open));
+      menu.hidden = !open;
+    }
+    trigger.onclick = () => expand(menu.hidden);
+    document.addEventListener("click",e => {
+      if (!more.contains(e.target) || e.target.closest("a")) expand(false);
+    });
+    document.addEventListener("focusin",e => {
+      if (!more.contains(e.target)) expand(false);
+    });
     const setOpen = (open) => {
+      if (!open) expand(false);
       toggle.setAttribute("aria-expanded", String(open));
       links.classList.toggle("is-open", open);
       // A closed menu must be out of the tab order, not merely invisible.
-      links.querySelectorAll("a").forEach((a) => { a.tabIndex = open ? 0 : -1; });
+      links.querySelectorAll("a,button").forEach((a) => { a.tabIndex = open ? 0 : -1; });
       if (open) setTimeout(() => links.querySelector("a")?.focus(), 60);
     };
     const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
     const collapsed = window.matchMedia("(max-width: 1100px)");
-    const sync = () => { if (!collapsed.matches) { setOpen(false); links.querySelectorAll("a").forEach((a) => { a.tabIndex = 0; }); } else if (!isOpen()) setOpen(false); };
+    const sync = () => { if (!collapsed.matches) { setOpen(false); links.querySelectorAll("a,button").forEach((a) => { a.tabIndex = 0; }); } else if (!isOpen()) setOpen(false); };
     sync();
     collapsed.addEventListener("change", sync);
     toggle.addEventListener("click", () => setOpen(!isOpen()));
     links.addEventListener("click", (event) => { if (isOpen() && event.target.closest("a")) setOpen(false); });
     document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        expand(false);
+        trigger.focus();
+        return;
+      }
       if (event.key === "Escape" && isOpen()) { setOpen(false); toggle.focus(); }
     });
   }

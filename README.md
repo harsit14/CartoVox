@@ -73,6 +73,12 @@ The voyage after a cataclysm uses the final port reading from the selected repla
 The two narrative branches, including the printable adventure, are written
 for the website. They do not modify a visitor's desktop world.
 
+Replay links accept `?replay=winter|summer|impact|quake|flood` plus optional
+`layer=1` (realms), `layer=2` (temperature) and `challenge=1`. The recipient
+chooses a passenger independently. `js/replay.js` draws a comparison and
+48-frame animated PNG from the same fields without moving the live timeline.
+`js/binary.js` supplies the shared PNG chunks, compression and CRCs.
+
 The homepage map is a site illustration rendered from Ixrixenrond’s saved
 simulation arrays. Run `python3 -B tools/build-orelan.py <app>/worlds/world_90ae45f361f3`
 with the app's Python dependencies to regenerate the base layers and seasonal
@@ -129,10 +135,9 @@ of `<main>`. It adds the head, the shared header and footer from
 refreshes the sitemap. Edit the sources, never the generated pages, and
 rebuild after a nav or footer change as you do the guide.
 
-The calendar maker at `/calendar-maker/` runs entirely in the browser: no
-network request, no cookie, no browser storage. A calendar lives in the
-page, in the address after `#c=` (deflated JSON, base64url) and in the JSON
-file a visitor saves. The CSP allows no inline style, so the script sets
+The calendar maker at `/calendar-maker/` runs entirely in the browser.
+A calendar lives in the page, in the address after `#c=` (deflated JSON,
+base64url), in a saved JSON file or in an explicitly saved kit. The CSP allows no inline style, so the script sets
 classes and SVG presentation attributes only. The date arithmetic in
 `js/calendar-core.js` is closed-form (leap rules are counted, never looped)
 and is tested against JavaScript's own Gregorian dates, along with the five
@@ -158,6 +163,22 @@ The flag designer renders the same SVG for the preview, SVG download and
 PNG rasterization. Travel speeds and terrain factors are adjustable story
 estimates, independent of the desktop route simulator.
 
+### Worldbuilding Kit
+
+All seven tools use `js/kit.js`. Only Add to kit and Open kit persist
+pieces to IndexedDB on this origin. Files stay local. The collection at
+`/free-tools/kit/` writes a stored ZIP with a versioned manifest. Its reader
+checks the expected sequential entries, byte limits and CRCs before adding
+the whole batch in one transaction. Keep the schema and the restore tests
+in `tools/test-free-tools.py` together when changing exports.
+
+The desktop app opens the extracted files. Create → Brief → Import a map
+reads the 16-bit greyscale PNG via `cartovox:heightmap`. A quarter metre
+per step puts sea level at grey 32768. Compendium → Import lore reads
+Worldbook Markdown and matching PNG attachments. The ZIP lists batches
+in Readme.txt to respect the desktop import limits. Calendars and island
+settings reopen in the web tools. Other tools save output snapshots.
+
 ### Comparison pages
 
 `/compare/azgaar/` and `/compare/inkarnate/` go deeper than the free-plans
@@ -175,8 +196,9 @@ CartoVox claims follow `/features/` and the guide.
 `features/index.html` is the shared navigation source for guide and release
 generators via `tools/site_chrome.py`. Mirror changes in hand-authored pages
 and the legal template in `tools/build-legal.py`. The desktop header has
-Features, Showcase, Guides, Free tools, Releases, Memory lane, FAQ,
-Discord and Download free. At 1100 px and below, the menu includes the community
+Features, Showcase, Guides, Free tools, More, Discord and Download free.
+More links to Memory lane, Release notes, Comparisons, FAQ, Community and
+About CartoVox. At 1100 px and below, the menu includes the community
 and download links. Preserve the skip link, current page marker, keyboard handling and no-script alternative.
 Guides opens `/guide/`. Keep the Written and Visual links in the guide template
 and `guide/visual/index.html` in sync. Both formats share the Guides navigation item.

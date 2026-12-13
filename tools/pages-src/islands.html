@@ -3,8 +3,8 @@ route: /free-tools/islands/
 current: /free-tools/
 title: Free fantasy island map generator | CartoVox
 description: Find a coastline for your story. Change the sea level, scatter the land into islands or turn the same terrain into a winter chart.
-css: /css/free-tools.css?v=a860b51f95
-js: /js/free-tools.js?v=1e8bc17990 /js/islands.js?v=08d3b8f4bf
+css: /css/free-tools.css?v=a860b51f95 /css/kit.css?v=1e52601a7a
+js: /js/binary.js?v=54875ca3bf /js/kit.js?v=d553f44980 /js/free-tools.js?v=1e8bc17990 /js/islands.js?v=9d4b3aff9b
 -->
 <header class="page-head tool-head">
   <div class="wrap">
@@ -30,15 +30,23 @@ js: /js/free-tools.js?v=1e8bc17990 /js/islands.js?v=08d3b8f4bf
     <label>Sea level<input type="range" id="sea" min="-20" max="20" value="0"></label>
     <label>Coastline detail<input type="range" id="detail" min="1" max="10" value="7"></label>
     <label class="tool-check"><input type="checkbox" id="marks" checked> Show towns and compass</label>
+    <button class="btn btn-ghost" type="button" id="kit-towns" hidden>Use names from my kit</button>
     <button class="btn btn-ghost" type="button" id="random">New seed</button>
   </section>
   <section class="tool-panel artwork" aria-label="Preview and export">
     <canvas id="island" width="1080" height="702" aria-label="Generated island map"></canvas>
     <div class="tool-actions">
       <button class="btn btn-gold" id="png" type="button">Download PNG</button>
+      <button class="btn btn-ghost" id="heightmap" type="button">CartoVox heightmap</button>
       <button class="btn btn-ghost" id="share" type="button">Copy map link</button>
     </div>
-    <p class="hint">The PNG is 2400 × 1560 pixels. The link saves your seed, title and map settings.</p>
+    <p class="hint">Download a 2400 × 1560 print or a 16-bit heightmap for <a href="/guide/create/#import-map">Create → Import a map</a>. Links include your settings and town names.</p>
+    <div class="kit-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="kit-save">＋ Add to kit</button>
+      <a href="/free-tools/kit/">My kit · <span data-kit-count>0</span> →</a>
+      <small>Saved in this browser</small>
+    </div>
+    <div role="status" id="kit-status"></div>
     <div role="status" class="tool-status"></div>
   </section>
 </div>

@@ -93,4 +93,7 @@
   $("svg").onclick = () => toolOutput.download(new Blob([svg()], {type:"image/svg+xml"}),"constellation.svg");
   $("png").onclick = () => toolOutput.rasterise(svg(),2160,1404,"constellation.png");
   draw();
+  worldKit.connect("stars", async () => ({
+    title:$("title").value, file:await worldKit.illustration(svg(),2160,1404)
+  }));
 })();

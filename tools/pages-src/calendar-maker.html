@@ -3,8 +3,8 @@ route: /calendar-maker/
 current: /free-tools/
 title: Free fantasy calendar maker — months, moons and festivals | CartoVox
 description: Make a calendar for your fantasy world in your browser: name months and weekdays, add leap days, up to three moons, seasons and festivals, convert dates, then print the year or share a link. Free, no account.
-css: /css/calendar.css?v=293316c75a
-js: /js/calendar-core.js?v=e35f443a9b /js/calendar.js?v=57719b941d
+css: /css/calendar.css?v=293316c75a /css/kit.css?v=1e52601a7a
+js: /js/kit.js?v=d553f44980 /js/calendar-core.js?v=e35f443a9b /js/calendar.js?v=9b4550f86b
 body: cal-page
 -->
 <section class="page-head cal-head" aria-labelledby="page-title">
@@ -42,6 +42,12 @@ body: cal-page
       </div>
     </div>
     <fieldset id="cal-themes"><legend>Calendar theme</legend></fieldset>
+    <div class="kit-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="kit-save">＋ Add to kit</button>
+      <a href="/free-tools/kit/">My kit · <span data-kit-count>0</span> →</a>
+      <small>Saved in this browser</small>
+    </div>
+    <div role="status" id="kit-status"></div>
     <p class="cal-status" id="cal-status" role="status" aria-live="polite"></p>
     <div class="cal-share-box" id="cal-share-box" hidden>
       <label for="cal-share-url">Link to this calendar</label>
@@ -166,7 +172,7 @@ body: cal-page
       </details>
       <details>
         <summary>Where is my calendar kept?</summary>
-        <p>Only in this page. Nothing is sent to a server and nothing is stored in your browser. The address keeps a compressed copy of the calendar after the <code>#</code>, which browsers do not send to the site, so a bookmark or a copied link opens the same calendar. Save as JSON to keep a file of your own.</p>
+        <p>Choose Add to kit to save a copy in this browser. Your calendar is never uploaded. The address keeps a compressed copy of the calendar after the <code>#</code>, which browsers do not send to the site, so a bookmark or a copied link opens the same calendar. Save as JSON to keep a file of your own.</p>
       </details>
       <details>
         <summary>How do I print the year?</summary>

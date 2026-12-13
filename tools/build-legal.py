@@ -192,9 +192,17 @@ PAGE = """<!doctype html>
       <a href="/showcase/">Showcase</a>
       <a href="/guide/">Guides</a>
       <a href="/free-tools/">Free tools</a>
-      <a href="/releases/">Releases</a>
-      <a href="/memory-lane/">Memory lane</a>
-      <a href="/features/#faq">FAQ</a>
+      <div class="nav-more">
+        <button type="button" aria-expanded="false" aria-controls="more-links">More <span aria-hidden="true">⌄</span></button>
+        <div id="more-links" hidden>
+          <a href="/memory-lane/">Memory lane</a>
+          <a href="/releases/">Release notes</a>
+          <a href="/compare/">Comparisons</a>
+          <a href="/features/#faq">FAQ</a>
+          <a href="/showcase/#community">Community</a>
+          <a href="/about/">About CartoVox</a>
+        </div>
+      </div>
       <a class="mobile-community" href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener">Discord ↗</a>
       <a class="btn btn-gold btn-sm nav-cta-mobile" href="/#download">Download free</a>
     </nav>
@@ -203,7 +211,7 @@ PAGE = """<!doctype html>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/showcase/">Showcase</a><a href="/guide/">Guides</a><a href="/free-tools/">Free tools</a><a href="/releases/">Releases</a><a href="/memory-lane/">Memory lane</a><a href="/features/#faq">FAQ</a><a href="/#download">Download free</a></nav></noscript>
+<noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/showcase/">Showcase</a><a href="/guide/">Guides</a><a href="/free-tools/">Free tools</a><a href="/memory-lane/">Memory lane</a><a href="/releases/">Release notes</a><a href="/compare/">Comparisons</a><a href="/features/#faq">FAQ</a><a href="/showcase/#community">Community</a><a href="/about/">About CartoVox</a><a href="/#download">Download free</a></nav></noscript>
 <main id="main" class="doc">
   <article class="doc-body">
 {body}
@@ -224,6 +232,7 @@ PAGE = """<!doctype html>
         <a href="/#download">Download</a>
         <a href="/releases/">Releases</a>
         <a href="/memory-lane/">Memory lane</a>
+        <a href="/about/">About CartoVox</a>
       </div>
       <div>
         <p class="footer-h">Learn</p>

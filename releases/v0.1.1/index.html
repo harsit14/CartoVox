@@ -15,7 +15,7 @@
   <link rel="icon" href="/favicon.ico?v=fe52cfaba8" sizes="any">
   <link rel="icon" type="image/png" sizes="64x64" href="/img/icon-64.png?v=e3cc78e9d5">
   <link rel="apple-touch-icon" href="/img/icon-180.png?v=b0b84997cd">
-  <link rel="stylesheet" href="/css/site.css?v=7001657ee3">
+  <link rel="stylesheet" href="/css/site.css?v=12b586e75b">
   <link rel="stylesheet" href="/css/guide.css?v=b14c45d78b">
 </head>
 <body class="doc-page release-page">
@@ -31,9 +31,17 @@
       <a href="/showcase/">Showcase</a>
       <a href="/guide/">Guides</a>
       <a href="/free-tools/">Free tools</a>
-      <a href="/releases/" aria-current="page">Releases</a>
-      <a href="/memory-lane/">Memory lane</a>
-      <a href="/features/#faq">FAQ</a>
+      <div class="nav-more">
+        <button type="button" aria-expanded="false" aria-controls="more-links">More <span aria-hidden="true">⌄</span></button>
+        <div id="more-links" hidden>
+          <a href="/memory-lane/">Memory lane</a>
+          <a href="/releases/" aria-current="page">Release notes</a>
+          <a href="/compare/">Comparisons</a>
+          <a href="/features/#faq">FAQ</a>
+          <a href="/showcase/#community">Community</a>
+          <a href="/about/">About CartoVox</a>
+        </div>
+      </div>
       <a class="mobile-community" href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener">Discord ↗</a>
       <a class="btn btn-gold btn-sm nav-cta-mobile" href="/#download">Download free</a>
     </nav>
@@ -42,7 +50,7 @@
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/showcase/">Showcase</a><a href="/guide/">Guides</a><a href="/free-tools/">Free tools</a><a href="/releases/" aria-current="page">Releases</a><a href="/memory-lane/">Memory lane</a><a href="/features/#faq">FAQ</a><a href="/#download">Download free</a></nav></noscript>
+<noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/showcase/">Showcase</a><a href="/guide/">Guides</a><a href="/free-tools/">Free tools</a><a href="/memory-lane/">Memory lane</a><a href="/releases/" aria-current="page">Release notes</a><a href="/compare/">Comparisons</a><a href="/features/#faq">FAQ</a><a href="/showcase/#community">Community</a><a href="/about/">About CartoVox</a><a href="/#download">Download free</a></nav></noscript>
 <main id="main" class="guide">
   <aside class="guide-toc" aria-label="Release navigation">
     <p class="eyebrow">Releases</p>
@@ -91,6 +99,7 @@
         <a href="/#download">Download</a>
         <a href="/releases/">Releases</a>
         <a href="/memory-lane/">Memory lane</a>
+        <a href="/about/">About CartoVox</a>
       </div>
       <div>
         <p class="footer-h">Learn</p>
@@ -110,6 +119,6 @@
     <p class="footer-fine">© 2026 Harsit Upadhya. CartoVox is proprietary software; the worlds and screenshots shown here were made with it. This site sets no cookies and runs no analytics.</p>
   </div>
 </footer>
-<script src="/js/site.js?v=152d1f0a6c" defer></script>
+<script src="/js/site.js?v=7ae2424524" defer></script>
 </body>
 </html>

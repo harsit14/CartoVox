@@ -91,4 +91,8 @@
   $("svg").onclick = () => toolOutput.download(new Blob([svg()], {type:"image/svg+xml"}), "flag.svg");
   $("png").onclick = () => toolOutput.rasterise(svg(),3600,2400,"flag.png");
   apply(palettes.Ember);
+  worldKit.connect("flags", async () => ({
+    title:$("symbol").selectedOptions[0].text + " · " + $("layout").selectedOptions[0].text,
+    file:await worldKit.illustration(svg(),1800,1200)
+  }));
 })();

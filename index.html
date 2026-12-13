@@ -32,8 +32,8 @@
   <link rel="preload" href="/fonts/Almendra-Regular.ttf?v=b127a61212" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/fonts/Almendra-Italic.ttf?v=972eb95dd0" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/fonts/Archivo-Variable.woff2?v=6211c1e95c" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site.css?v=7001657ee3">
-  <link rel="stylesheet" href="/css/home.css?v=8c844da729">
+  <link rel="stylesheet" href="/css/site.css?v=12b586e75b">
+  <link rel="stylesheet" href="/css/home.css?v=43b32acd78">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,9 +48,17 @@
       <a href="/showcase/">Showcase</a>
       <a href="/guide/">Guides</a>
       <a href="/free-tools/">Free tools</a>
-      <a href="/releases/">Releases</a>
-      <a href="/memory-lane/">Memory lane</a>
-      <a href="/features/#faq">FAQ</a>
+      <div class="nav-more">
+        <button type="button" aria-expanded="false" aria-controls="more-links">More <span aria-hidden="true">⌄</span></button>
+        <div id="more-links" hidden>
+          <a href="/memory-lane/">Memory lane</a>
+          <a href="/releases/">Release notes</a>
+          <a href="/compare/">Comparisons</a>
+          <a href="/features/#faq">FAQ</a>
+          <a href="/showcase/#community">Community</a>
+          <a href="/about/">About CartoVox</a>
+        </div>
+      </div>
       <a class="mobile-community" href="https://discord.gg/Y5aRPkk8g2" target="_blank" rel="noopener">Discord ↗</a>
       <a class="btn btn-gold btn-sm nav-cta-mobile" href="/#download">Download free</a>
     </nav>
@@ -59,7 +67,7 @@
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/showcase/">Showcase</a><a href="/guide/">Guides</a><a href="/free-tools/">Free tools</a><a href="/releases/">Releases</a><a href="/memory-lane/">Memory lane</a><a href="/features/#faq">FAQ</a><a href="/#download">Download free</a></nav></noscript>
+<noscript><nav class="nojs-nav" aria-label="Main"><a href="/features/">Features</a><a href="/showcase/">Showcase</a><a href="/guide/">Guides</a><a href="/free-tools/">Free tools</a><a href="/memory-lane/">Memory lane</a><a href="/releases/">Release notes</a><a href="/compare/">Comparisons</a><a href="/features/#faq">FAQ</a><a href="/showcase/#community">Community</a><a href="/about/">About CartoVox</a><a href="/#download">Download free</a></nav></noscript>
 
 <main id="main">
   <section class="horizon" id="summit" aria-labelledby="intro-title">
@@ -98,7 +106,10 @@
           </button>
         </div>
         <p class="systems">Works offline <span>·</span> No account <span>·</span> No generative AI</p>
-        <a id="aftermath" hidden href="#fallout">Decide the fate of the port ↓</a>
+        <div class="replay-actions" hidden>
+          <a id="aftermath" hidden href="#fallout">Decide the fate of the port ↓</a>
+          <button type="button" data-share-replay>Share replay ↗</button>
+        </div>
         <p id="event-status" class="sr-only" role="status"></p>
       </div>
       <a class="scroll-cue" href="#studio">
@@ -165,6 +176,21 @@
     <div class="atlas-bar">Orelan · Ixrixenrond<button type="button" aria-label="Close map" autofocus><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#close"/></svg></button></div>
   </dialog>
 
+  <dialog id="replay-dialog" aria-labelledby="replay-title">
+    <button class="close-replay" type="button" aria-label="Close sharing">×</button>
+    <p class="eyebrow">Orelan · Cataclysm Lab</p>
+    <h2 id="replay-title">Share the aftermath</h2>
+    <canvas id="replay-print" width="1800" height="772" aria-label="Orelan before and after the cataclysm"></canvas>
+    <p id="replay-summary"></p>
+    <button type="button" class="btn btn-gold" id="copy-replay">Copy replay link</button>
+    <button type="button" class="btn btn-ghost" id="challenge">Challenge a friend</button>
+    <p>Send a challenge to let someone else decide who boards the last ship. Their choice stays private.</p>
+    <div class="replay-files">
+      <button type="button" id="save-print" disabled>Before &amp; after · PNG ↓</button>
+      <button type="button" id="save-film" disabled>Animated replay · PNG ↓</button>
+    </div>
+    <div role="status" id="replay-message"></div>
+  </dialog>
   <section id="fallout" class="spread" aria-labelledby="fate-title" hidden>
     <img class="spread-map" src="/img/tour/lanterns.webp?v=c4e436b77f" srcset="/img/compact/lanterns.webp?v=bada97de0d 960w, /img/tour/lanterns.webp?v=c4e436b77f 1800w" sizes="100vw" alt="" loading="lazy">
     <div class="wrap">
@@ -177,6 +203,7 @@
           <button type="button" class="btn btn-ghost" aria-pressed="false">Send the healer</button>
           <button type="button" class="btn btn-ghost" aria-pressed="false">Send the mapmaker</button>
         </div>
+        <button type="button" class="share-fate" data-share-replay>Share replay or challenge a friend ↗</button>
         <p class="fate-note">In this story, your choice changes the ship’s log and the tabletop scene below.</p>
       </div>
       <aside class="chronicle" aria-live="polite" hidden>
@@ -223,7 +250,7 @@
         </ul>
         <a class="btn btn-gold" href="#download">Download free</a>
         <a class="studio-link" href="/features/#included">Feature checklist →</a>
-        <div class="studio-more"><a href="/features/#compare">Compare free plans</a><span aria-hidden="true">·</span><a href="/guide/visual/">Visual guides</a></div>
+        <div class="studio-more"><a href="/features/#compare">Compare free plans</a><span aria-hidden="true">·</span><a href="/guide/visual/">Visual guides</a><span aria-hidden="true">·</span><a href="/free-tools/kit/">Worldbuilding Kit</a></div>
       </div>
       <div class="desk">
         <div class="desk-switch" role="group" aria-label="Preview an app screen" hidden>
@@ -459,17 +486,45 @@
       </div>
     </div>
   </section>
-  <section class="spread" id="featured" aria-labelledby="featured-title">
+  <section class="spread" id="featured" aria-labelledby="featured-title" aria-roledescription="carousel">
     <img class="spread-map" src="/img/community-valestria-terrain.webp" srcset="/img/community-valestria-terrain-800.webp 800w, /img/community-valestria-terrain.webp 2103w" sizes="100vw" loading="lazy" alt="The snowy ridges and inland seas of Valestria by Unshavendillon">
+    <img class="spread-map" src="/img/community-einea.webp" srcset="/img/community-einea-800.webp 800w, /img/community-einea.webp 1800w" sizes="100vw" loading="lazy" aria-hidden="true" alt="Hope C.’s climate study of Einea">
+    <img class="spread-map" src="/img/community-world.webp" srcset="/img/community-world-800.webp 800w, /img/community-world.webp 1800w" sizes="100vw" loading="lazy" aria-hidden="true" alt="The world Just Call me Ed sculpted in CartoVox">
     <div class="wrap">
       <div class="spread-copy">
-        <p class="eyebrow">Community spotlight · Campaign world</p>
-        <h2 id="featured-title">Valestria</h2>
-        <p>Unshavendillon spent weeks shaping this world for a grimdark tabletop campaign. See the same mountains in an illustrated atlas and in 3D.</p>
-        <div class="cta-row">
-          <a class="btn btn-gold" href="/showcase/#community-valestria">Explore Valestria →</a>
-          <a class="btn btn-ghost" href="/showcase/#submit">Share your world</a>
+        <div class="spotlight-top">
+          <p id="featured-title" class="eyebrow">Made with CartoVox</p>
+          <div class="spotlight-controls" hidden>
+            <button type="button" aria-label="Previous world">←</button>
+            <span>01 / 03</span>
+            <button type="button" aria-label="Next world">→</button>
+            <button type="button" aria-label="Pause rotation">Ⅱ</button>
+          </div>
         </div>
+        <div class="spotlight-stories">
+          <article>
+            <h2>Valestria</h2>
+            <p>Unshavendillon · Grimdark tabletop campaign</p>
+            <blockquote>“I'm just so glad I have something I'm finally happy with, and everything else can just build off of this one.”</blockquote>
+            <a class="spotlight-source" href="https://discord.com/channels/1541886105606029484/1541889030231298098/1553537888774258728" target="_blank" rel="noopener">Original Discord message ↗</a>
+            <a class="btn btn-gold" href="/showcase/#community-valestria">Explore Valestria →</a>
+          </article>
+          <article aria-hidden="true" inert>
+            <h2>Einea</h2>
+            <p>Hope C. · Climate study in progress</p>
+            <blockquote>“I guess I overexaggerated the strength of the rain shadow.”</blockquote>
+            <span class="spotlight-source">A planet spinning in reverse</span>
+            <a class="btn btn-gold" href="/showcase/#community-einea">Explore Einea →</a>
+          </article>
+          <article aria-hidden="true" inert>
+            <h2>By hand</h2>
+            <p>Just Call me Ed · Draw and Sculpt</p>
+            <blockquote>“Considering I'm still very much learning how to use CartoVox I think there's a lot I can still improve, but even so I already think it's better than before”</blockquote>
+            <span class="spotlight-source">Several days of shaping the land</span>
+            <a class="btn btn-gold" href="/showcase/#community-ed">See both iterations →</a>
+          </article>
+        </div>
+        <a class="spotlight-submit" href="/showcase/#submit">Share your world ↗</a>
       </div>
     </div>
   </section>
@@ -480,6 +535,7 @@
         <div>
           <p class="eyebrow"><span class="north-star" aria-hidden="true"></span>Free desktop app</p>
           <h2 id="download-title">Download CartoVox <em>1.1.5</em></h2>
+          <p class="download-reach" data-downloads hidden><b><span data-downloads-total></span> downloads</b> across all releases, including updates</p>
         </div>
         <div class="download-more">
           <a href="/releases/v1.1.5/">Release notes →</a>
@@ -563,11 +619,12 @@
           <a href="#install">Installation help ↓</a>
         </div>
       </div>
-      <p class="muted small" data-downloads hidden>Downloaded <b data-downloads-total></b> times · Windows <span data-downloads-windows></span> · macOS <span data-downloads-macos></span> · Linux <span data-downloads-linux></span>. Counted by GitHub across every release, in-app updates included.</p>
+      <p class="muted small" data-downloads hidden>Windows <span data-downloads-windows></span> · macOS <span data-downloads-macos></span> · Linux <span data-downloads-linux></span>. Counts include in-app updates.</p>
       <div class="download-info">
         <div id="install">
           <h3>Installation help</h3>
           <p>CartoVox needs at least 8 GB of memory. We recommend 16 GB.</p>
+          <p><b>First launch</b> · Follow <a href="/guide/#first-hour">Your first hour</a> to build a world. Already made an island? <a href="/free-tools/kit/#continue">Bring your kit into CartoVox</a>.</p>
           <p><b>macOS</b> · Check your chip in <b>About This Mac</b> to choose the right installer. Open CartoVox from Applications first. If macOS cannot verify the app, check the installer against the published checksum before deciding whether to continue. <a href="https://support.apple.com/en-us/102445">Apple’s instructions</a></p>
           <p><b>Windows</b> · Check the setup file below before opening it. If you see a warning or the checksum differs, stop and check the download source.</p>
           <p><b>Linux</b> · Use the DEB package on Debian 12+ or Ubuntu 22.04+. The AppImage runs as a single file.</p>
@@ -619,6 +676,7 @@
         <a href="/#download">Download</a>
         <a href="/releases/">Releases</a>
         <a href="/memory-lane/">Memory lane</a>
+        <a href="/about/">About CartoVox</a>
       </div>
       <div>
         <p class="footer-h">Learn</p>
@@ -638,11 +696,13 @@
     <p class="footer-fine">© 2026 Harsit Upadhya. CartoVox is proprietary software; the worlds and screenshots shown here were made with it. This site sets no cookies and runs no analytics.</p>
   </div>
 </footer>
-<script src="/js/site.js?v=152d1f0a6c" defer></script>
+<script src="/js/site.js?v=7ae2424524" defer></script>
 <script src="/js/globe.js?v=246cd97570" defer></script>
-<script src="/js/eruption.js?v=9b3aaf26a8" defer></script>
+<script src="/js/binary.js?v=54875ca3bf" defer></script>
+<script src="/js/replay.js?v=a2d2fea7a4" defer></script>
+<script src="/js/eruption.js?v=aa6a6a3fa7" defer></script>
 <script src="/js/tour.js?v=3e4bfa1b94" defer></script>
 <script src="/js/studio.js?v=91feda6f8a" defer></script>
-<script src="/js/home.js?v=2e78dc8cae" defer></script>
+<script src="/js/home.js?v=f38e187352" defer></script>
 </body>
 </html>

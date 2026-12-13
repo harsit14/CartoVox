@@ -3,8 +3,8 @@ route: /free-tools/travel/
 current: /free-tools/
 title: Fantasy travel time calculator for maps and campaigns | CartoVox
 description: Estimate when a party will arrive. Set distance, speed, terrain, travel hours and rest days for a journey with multiple stops, in miles or kilometres.
-css: /css/free-tools.css?v=a860b51f95
-js: /js/free-tools.js?v=1e8bc17990 /js/journey.js?v=9220bb0593
+css: /css/free-tools.css?v=a860b51f95 /css/kit.css?v=1e52601a7a
+js: /js/kit.js?v=d553f44980 /js/free-tools.js?v=1e8bc17990 /js/journey.js?v=bd39d3617a
 -->
 <header class="page-head tool-head">
   <div class="wrap">
@@ -74,6 +74,12 @@ js: /js/free-tools.js?v=1e8bc17990 /js/journey.js?v=9220bb0593
       <button type="button" id="save-route" class="btn btn-ghost">Download TXT</button>
       <button type="button" id="copy-route" class="btn btn-gold">Copy itinerary</button>
     </div>
+    <div class="kit-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="kit-save">＋ Add to kit</button>
+      <a href="/free-tools/kit/">My kit · <span data-kit-count>0</span> →</a>
+      <small>Saved in this browser</small>
+    </div>
+    <div role="status" id="kit-status"></div>
     <div role="status" class="tool-status"></div>
   </section>
 </div>

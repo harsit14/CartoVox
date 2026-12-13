@@ -18,6 +18,7 @@
   function addLeg(name, distance, factor) {
     const row = $("leg").content.firstElementChild.cloneNode(true);
     row.querySelector("input").value = name;
+    row.querySelector("input").setAttribute("list","kit-destinations");
     setKm(row.querySelector("input[type=number]"), distance);
     row.querySelector("select").value = factor;
     row.querySelector("button").onclick = () => {
@@ -110,4 +111,14 @@
   addLeg("Thornmere", 60, "1.25");
   addLeg("High Pass", 24, "0.5");
   update();
+  worldKit.connect("travel", () => {
+    if ($("save-route").disabled) throw new Error("Check the route first.");
+    return {title:itinerary.at(-1).split(" · ")[0],file:new Blob([summary()],{type:"text/plain"})};
+  });
+  const destinations = document.createElement("datalist");
+  destinations.id = "kit-destinations";
+  legs.after(destinations);
+  worldKit.names().then(names => {
+    for (const name of names) destinations.append(new Option(name,name));
+  }).catch(() => {});
 })();

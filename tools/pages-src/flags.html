@@ -3,8 +3,8 @@ route: /free-tools/flags/
 current: /free-tools/
 title: Free fantasy flag designer with SVG and PNG export | CartoVox
 description: Create a flag for a kingdom, guild or noble house. Combine heraldic patterns, emblems and custom colours, then save a vector SVG or a high-resolution PNG.
-css: /css/free-tools.css?v=a860b51f95
-js: /js/free-tools.js?v=1e8bc17990 /js/flags.js?v=e7cc87a1ba
+css: /css/free-tools.css?v=a860b51f95 /css/kit.css?v=1e52601a7a
+js: /js/kit.js?v=d553f44980 /js/free-tools.js?v=1e8bc17990 /js/flags.js?v=842476bbdb
 -->
 <header class="page-head tool-head">
   <div class="wrap">
@@ -54,6 +54,12 @@ js: /js/free-tools.js?v=1e8bc17990 /js/flags.js?v=e7cc87a1ba
       <button class="btn btn-ghost" type="button" id="png">Download PNG</button>
     </div>
     <p class="hint">The SVG scales to any size. The PNG is 3600 × 2400 pixels.</p>
+    <div class="kit-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="kit-save">＋ Add to kit</button>
+      <a href="/free-tools/kit/">My kit · <span data-kit-count>0</span> →</a>
+      <small>Saved in this browser</small>
+    </div>
+    <div role="status" id="kit-status"></div>
     <div role="status" class="tool-status"></div>
   </section>
 </div>

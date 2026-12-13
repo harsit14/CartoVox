@@ -3,8 +3,8 @@ route: /free-tools/stars/
 current: /free-tools/
 title: Free constellation maker | CartoVox
 description: Trace a constellation across a sky of your own. Select stars in order, then start another line to add a branch.
-css: /css/free-tools.css?v=a860b51f95
-js: /js/free-tools.js?v=1e8bc17990 /js/stars.js?v=dda55c6019
+css: /css/free-tools.css?v=a860b51f95 /css/kit.css?v=1e52601a7a
+js: /js/kit.js?v=d553f44980 /js/free-tools.js?v=1e8bc17990 /js/stars.js?v=50f1eea3d6
 -->
 <header class="page-head tool-head">
   <div class="wrap">
@@ -42,6 +42,12 @@ js: /js/free-tools.js?v=1e8bc17990 /js/stars.js?v=dda55c6019
       <button class="btn btn-ghost" id="svg" type="button">Download SVG</button>
     </div>
     <p class="hint">Choose any bright star to begin. The small background stars are decorative. Use Undo to recover your last drawing or sky.</p>
+    <div class="kit-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="kit-save">＋ Add to kit</button>
+      <a href="/free-tools/kit/">My kit · <span data-kit-count>0</span> →</a>
+      <small>Saved in this browser</small>
+    </div>
+    <div role="status" id="kit-status"></div>
     <div role="status" class="tool-status"></div>
   </section>
 </div>

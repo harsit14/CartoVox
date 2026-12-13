@@ -3,8 +3,8 @@ route: /free-tools/names/
 current: /free-tools/
 title: Free fantasy name generator for characters and places | CartoVox
 description: Create fantasy names for people, towns, kingdoms and rivers. Choose a sound, add a shared root and collect your favourite names in a list to copy or download.
-css: /css/free-tools.css?v=a860b51f95
-js: /js/free-tools.js?v=1e8bc17990 /js/names.js?v=1ce84b06ac
+css: /css/free-tools.css?v=a860b51f95 /css/kit.css?v=1e52601a7a
+js: /js/kit.js?v=d553f44980 /js/free-tools.js?v=1e8bc17990 /js/names.js?v=cbf3e907ee
 -->
 <header class="page-head tool-head">
   <div class="wrap">
@@ -34,7 +34,7 @@ js: /js/free-tools.js?v=1e8bc17990 /js/names.js?v=1ce84b06ac
       <select id="count"><option>6</option><option selected>12</option><option>24</option></select>
     </label>
     <button type="button" class="btn btn-gold" id="roll">Generate names</button>
-    <p class="hint">Your stars stay on this page until you leave. Download your list to keep it.</p>
+    <p class="hint">Add to kit saves your starred names, or the whole batch if none are starred. Use them for island towns and journey stops.</p>
   </section>
   <section class="tool-panel name-sheet">
     <h2>New names</h2>
@@ -50,6 +50,12 @@ js: /js/free-tools.js?v=1e8bc17990 /js/names.js?v=1ce84b06ac
         <button type="button" class="btn btn-ghost btn-sm" id="save-list">Download TXT</button>
       </div>
     </section>
+    <div class="kit-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="kit-save">＋ Add to kit</button>
+      <a href="/free-tools/kit/">My kit · <span data-kit-count>0</span> →</a>
+      <small>Saved in this browser</small>
+    </div>
+    <div role="status" id="kit-status"></div>
     <div role="status" class="tool-status"></div>
   </section>
 </div>

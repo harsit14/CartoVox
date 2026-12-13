@@ -1,13 +1,15 @@
-"""Browser smoke checks for the seven free tools.
+"""Browser smoke checks for the seven free tools, portable kit and homepage replays.
 
 Run with Python Playwright and its Chromium and WebKit browsers installed.
 Serves the checkout on loopback with the site's production CSP.
 """
 import functools
+import io
 import json
 import re
 import struct
 import threading
+import zipfile
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from xml.etree import ElementTree
@@ -47,6 +49,11 @@ def check(page, base):
             locate(button).click()
         return pending.value.path().read_bytes()
 
+    def keep(count):
+        locate("#kit-save").click()
+        expect(locate("#kit-status")).to_contain_text("Saved")
+        expect(locate("[data-kit-count]")).to_have_text(str(count))
+
     def png_size(button):
         data = download(button)
         assert data.startswith(b"\x89PNG")
@@ -70,6 +77,7 @@ def check(page, base):
     page.goto(base + "/free-tools/")
     page.goto(saved)
     locate('.cal-sheet[data-theme="Midnight"]').wait_for()
+    keep(1)
 
     open_tool("/free-tools/islands/")
     locate("#shape").select_option("ring")
@@ -80,6 +88,11 @@ def check(page, base):
     page.goto(url)
     assert locate("#seed").input_value() == "Shore + sea #4"
     assert locate("#shape").input_value() == "ring"
+    expect(locate("#kit-towns")).to_be_hidden()
+    height = download("#heightmap")
+    assert struct.unpack(">IIBB", height[16:26]) == (1404, 702, 16, 0)
+    assert b"cartovox:heightmap\x00" in height
+    keep(2)
 
     open_tool("/free-tools/stars/")
     locate("#clear").click()
@@ -96,6 +109,7 @@ def check(page, base):
     svg = download("#svg")
     assert b"star-hit" not in svg and "Bird & <Moon>" in "".join(ElementTree.fromstring(svg).itertext())
     assert png_size("#png") == (2160, 1404)
+    keep(3)
 
     open_tool("/free-tools/tokens/")
     locate("#portrait").set_input_files(ROOT / "img/compact/coasts.webp")
@@ -109,6 +123,9 @@ def check(page, base):
     assert png_size("#png") == (1024, 1024)
     locate("#clear").click()
     assert locate("#letters").is_enabled()
+    locate("#kit-art select").select_option(index=1)
+    locate("#crop").wait_for()
+    keep(4)
 
     open_tool("/free-tools/names/")
     locate("#root").fill("Val")
@@ -123,6 +140,10 @@ def check(page, base):
     pick.click()
     locate("#roll").click()
     assert download("#save-list").decode() == name
+    keep(5)
+    open_tool("/free-tools/islands/")
+    locate("#kit-towns").click()
+    assert page.evaluate("new URLSearchParams(location.hash.slice(1)).get('town')") == name
 
     open_tool("/free-tools/flags/")
     locate("#cut").select_option("fork")
@@ -133,6 +154,7 @@ def check(page, base):
     svg = download("#svg")
     assert b"#133552" in svg and ElementTree.fromstring(svg).get("viewBox") == "0 0 1200 800"
     assert png_size("#png") == (3600, 2400)
+    keep(6)
 
     open_tool("/free-tools/travel/")
     locate("#unit").select_option("mi")
@@ -153,6 +175,55 @@ def check(page, base):
     locate("#conditions").select_option(".8")
     locate("#depart").fill("21:30")
     assert b"21:30" in download("#save-route")
+    expect(locate("#kit-destinations option").first).to_have_attribute("value", name)
+    keep(7)
+    page.goto(base + "/free-tools/kit/")
+    cards = locate("#kit-grid article")
+    expect(cards).to_have_count(7)
+    archive = download("#pack")
+    with zipfile.ZipFile(io.BytesIO(archive)) as kit:
+        assert kit.testzip() is None
+        assert kit.read("02-islands-heightmap.png") == height
+        assert json.loads(kit.read("01-calendar.json"))["theme"] == "Midnight"
+        assert name in kit.read("Worldbook.md").decode()
+        assert b"![[06-flags.png]]" in kit.read("Worldbook.md")
+    # A damaged backup must leave the collection intact.
+    locate("#archive").set_input_files({"name": "kit.zip", "mimeType": "application/zip", "buffer": archive[:-50]})
+    expect(locate("#kit-status")).to_contain_text("Couldn’t read")
+    expect(cards).to_have_count(7)
+    locate("#archive").set_input_files({"name": "kit.zip", "mimeType": "application/zip", "buffer": archive})
+    expect(cards).to_have_count(14)
+    page.reload()
+    expect(cards).to_have_count(14)
+    page.once("dialog", lambda dialog: dialog.accept())
+    cards.first.get_by_text("Remove").click()
+    expect(cards).to_have_count(13)
+    locate('a[href^="/calendar-maker/#kit="]').first.click()
+    locate('.cal-sheet[data-theme="Midnight"]').wait_for()
+    # Exercise the navigation and the actual public replay route under CSP.
+    page.route("**/downloads.json", lambda route: route.fulfill(json={"total": 1234}))
+    page.goto(base + "/?replay=impact&layer=2&challenge=1")
+    expect(locate("#aftermath")).to_contain_text("challenge")
+    expect(locate("#terrain")).to_have_attribute("src", re.compile(".*temperature"))
+    expect(locate(".download-reach")).to_contain_text("1,234")
+    locate(".replay-actions button").click()
+    assert png_size("#save-print") == (1800, 772)
+    with page.expect_download(timeout=45000) as pending:
+        locate("#save-film").click()
+    animation = pending.value.path().read_bytes()
+    assert animation.startswith(b"\x89PNG") and b"acTL" + struct.pack(">I", 48) in animation
+    page.keyboard.press("Escape")
+    locate("#reset").click()
+    expect(locate(".replay-actions")).to_be_hidden()
+    locate('[aria-label="Next world"]').click()
+    expect(locate(".spotlight-stories article:visible h2")).to_have_text("Einea")
+    if locate("#nav-toggle").is_visible():
+        locate("#nav-toggle").click()
+    locate(".nav-more button").click()
+    expect(locate("#more-links a")).to_have_count(6)
+    locate('#more-links a[href="/about/"]').click()
+    page.wait_for_url(base + "/about/")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
 
 
@@ -168,6 +239,6 @@ if __name__ == "__main__":
                 page.set_default_timeout(10000)
                 check(page, f"http://127.0.0.1:{server.server_port}")
                 browser.close()
-                print(f"ok - seven tools in {engine.name} at {width}px")
+                print(f"ok - seven tools, kit, homepage and navigation in {engine.name} at {width}px")
         finally:
             server.shutdown()

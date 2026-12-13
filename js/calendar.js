@@ -1,7 +1,6 @@
 /* cartovox.org — the free fantasy calendar maker (/calendar-maker/).
-   Date arithmetic lives in js/calendar-core.js. Nothing here touches the
-   network or browser storage: a calendar lives in the page, in the address
-   (#c=…) when you share it, and in the JSON file you save. */
+   Date arithmetic lives in js/calendar-core.js. The optional Worldbuilding
+   Kit stores a snapshot locally when the visitor requests it. */
 (() => {
   "use strict";
   const C = window.CalendarCore;
@@ -782,6 +781,19 @@
     } catch { /* a page opened from a file may refuse; the link button still works */ }
   }
   async function readHash() {
+    const local = location.hash.match(/^#kit=(\d+)$/);
+    if (local) {
+      try {
+        const row = (await worldKit.list()).find(r => r.id===Number(local[1]) && r.type==="calendar");
+        if (!row) throw new Error();
+        setCalendar(JSON.parse(await row.file.text()),false);
+        say("Opened a copy from your kit. Add it again to keep a new version.");
+        return true;
+      } catch {
+        say("That calendar isn’t available in this browser. Open your kit ZIP first.");
+        return false;
+      }
+    }
     const m = location.hash.match(/^#c=([jz][A-Za-z0-9_-]+)$/);
     if (!m) return false;
     try {
@@ -985,4 +997,7 @@
   /* ── start ───────────────────────────────────────── */
   app.classList.add("is-live");
   readHash().then((opened) => { if (!opened) setCalendar(EXAMPLES[0], false, false); });
+  worldKit.connect("calendar", () => ({
+    title:cal.name, file:new Blob([C.toJSON(cal)], {type:"application/json"})
+  }));
 })();

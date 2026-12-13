@@ -1,0 +1,47 @@
+<!--
+route: /free-tools/kit/
+current: /free-tools/
+title: Worldbuilding Kit · CartoVox
+description: Keep your islands, names, flags, journeys, calendars, constellations and tokens together. Take them to CartoVox on your desktop in one ZIP.
+css: /css/free-tools.css?v=a860b51f95 /css/kit.css?v=1e52601a7a
+js: /js/binary.js?v=54875ca3bf /js/kit.js?v=d553f44980 /js/calendar-core.js?v=e35f443a9b /js/collection.js?v=70b0a69db0
+-->
+<header class="kit-head">
+  <div class="wrap">
+    <a href="/free-tools/" class="eyebrow">← Free tools</a>
+    <h1>Worldbuilding <em>Kit</em></h1>
+    <p>One place for the pieces of your world. Save them here, then take the whole collection to your desktop.</p>
+    <div class="kit-actions">
+      <button class="btn btn-gold" id="pack" disabled>Download kit · ZIP</button>
+      <button class="btn btn-ghost" id="restore">Open kit</button>
+      <input id="archive" type="file" accept=".zip" hidden>
+      <a href="#continue">Continue in CartoVox ↓</a>
+    </div>
+    <small>Only on this browser and device. Download a backup before clearing site data. Opening a kit adds to your collection.</small>
+    <div id="kit-status" role="status"></div>
+    <noscript>Enable JavaScript to manage your kit.</noscript>
+  </div>
+</header>
+<section class="wrap kit-inventory" aria-labelledby="inventory">
+  <h2 id="inventory">Your collection <span data-kit-count>0</span></h2>
+  <div id="kit-grid"></div>
+  <div id="kit-empty" hidden>
+    <h3>Start with a coastline.</h3>
+    <p>Choose an island and press <b>＋ Add to kit</b>. Save a list of names, then use them for towns on your island or stops on a journey.</p>
+    <a class="btn btn-gold" href="/free-tools/islands/">Chart an island →</a>
+  </div>
+  <nav class="kit-tools" aria-label="Create a piece">
+    <a href="/free-tools/islands/">Islands</a><a href="/free-tools/names/">Names</a>
+    <a href="/free-tools/flags/">Flags</a><a href="/free-tools/travel/">Journeys</a>
+    <a href="/calendar-maker/">Calendars</a><a href="/free-tools/stars/">Constellations</a><a href="/free-tools/tokens/">Tokens</a>
+  </nav>
+</section>
+<section class="wrap kit-guide" id="continue" aria-labelledby="continue-title">
+  <div><p class="eyebrow">From browser to desktop</p><h2 id="continue-title">Continue in <em>CartoVox</em></h2>
+  <a href="/#download" class="btn btn-ghost">Download free →</a></div>
+  <ol>
+    <li><b>Unzip your kit.</b> Keep the ZIP to reopen here on any device. The desktop app reads the individual files inside.</li>
+    <li><b>Build from your island.</b> In <a href="/guide/create/#import-map">Create → Brief → Import a map</a>, choose a <b>heightmap.png</b> file. Check the coastline and build. Labels stay on the colour map.</li>
+    <li><b>Bring in the stories.</b> Open a saved world, then choose <b>Compendium → Import &amp; export → Import lore</b>. Select <b>Worldbook.md</b> with the pictures listed in Readme.txt. Review each batch before adding it. Names, itineraries and calendar notes travel as text. Open the calendar JSON in the <a href="/calendar-maker/">calendar maker</a> to keep editing.</li>
+  </ol>
+</section>

@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ("css/site.css", "css/guide.css", "css/home.css", "css/gallery.css", "js/gallery.js", "js/site.js",
+ASSETS = ("css/kit.css", "js/kit.js", "js/collection.js", "js/binary.js", "js/replay.js", "css/about.css", "css/site.css", "css/guide.css", "css/home.css", "css/gallery.css", "js/gallery.js", "js/site.js",
           "js/guide.js", "js/tour.js", "js/studio.js", "js/paths.js", "css/paths.css", "js/globe.js", "js/home.js", "img/windrose.svg",
           "css/lane.css", "js/lane.js", "css/checklist.css", "js/checklist.js", "img/instruments.svg",
           "js/islands.js", "js/stars.js", "js/tokens.js",
@@ -75,7 +75,7 @@ def main() -> None:
         font_stamps[rel] = digest
     for rel in FURNITURE:
         font_stamps[rel] = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:10]
-    for name in ("site.css", "home.css", "gallery.css", "paths.css", "checklist.css", "free-tools.css"):
+    for name in ("kit.css", "about.css", "site.css", "home.css", "gallery.css", "paths.css", "checklist.css", "free-tools.css"):
         css_path = ROOT / "css" / name
         css = original_css = css_path.read_text(encoding="utf-8")
         for rel, digest in font_stamps.items():

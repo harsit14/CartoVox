@@ -112,7 +112,7 @@
   function towns(ctx,map,w,h) {
     const rand = seededRandom($("seed").value+"towns");
     const points = [];
-    const names = ["Haven","Bellrock","Sorel","Cairn","Aster","Vell"];
+    const names = customNames.length ? customNames : ["Haven","Bellrock","Sorel","Cairn","Aster","Vell"];
     ctx.textAlign = "center";
     ctx.lineJoin = "round";
     ctx.lineWidth = 4;
@@ -124,17 +124,19 @@
       ctx.strokeStyle = "#13212a";
       ctx.fillStyle = "#ffedbe";
       ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.stroke(); ctx.fill();
-      ctx.strokeText(names[points.length],x,y-14);
-      ctx.fillText(names[points.length],x,y-14);
+      ctx.strokeText(names[points.length],x,y-14,160);
+      ctx.fillText(names[points.length],x,y-14,160);
       points.push({x,y});
     }
   }
   function settings() {
     const params = new URLSearchParams();
     for (const el of controls) params.set(el.id,el.type==="checkbox" ? Number(el.checked) : el.value);
+    for (const name of customNames) params.append("town",name);
     return params.toString();
   }
   const saved = new URLSearchParams(location.hash.slice(1));
+  let customNames = saved.getAll("town").slice(0,6).map(name => name.slice(0,36));
   for (const el of controls) {
     const value = saved.get(el.id);
     if (value===null) continue;
@@ -163,4 +165,57 @@
     toolOutput.announce("");
   };
   document.fonts.ready.then(() => render(canvas));
+  worldKit.names().then(names => {
+    if (!names.length && !customNames.length) return;
+    const use = $("kit-towns");
+    use.hidden = false;
+    function label() {
+      use.textContent = customNames.length ? "Restore original towns" : "Use names from my kit";
+      use.hidden = !(names.length || customNames.length);
+    }
+    label();
+    use.onclick = () => {
+      customNames = customNames.length ? [] : names.slice(0,6).map(name => name.slice(0,36));
+      $("marks").checked = true;
+      label();
+      update();
+    };
+  }).catch(() => {});
+
+  // The desktop workshop reads signed metres from this scale. Pad the
+  // 1080×702 artwork with ocean to fit a 2:1 world without stretching it.
+  async function heightmap() {
+    const {header, chunk, text, compress, png} = atlasBinary;
+    const width=1404, height=702, sea=32768, stride=1+width*2;
+    const bytes = new Uint8Array(stride*height);
+    const data = new DataView(bytes.buffer);
+    const z = terrain(1080,height);
+    for (let y=0;y<height;y++) {
+      for (let i=0;i<width;i++) {
+        const x = i-162;
+        const level = x<0 || x>=1080 ? -1 : z[y*1080+x];
+        const grey = Math.round(level*20000);
+        const value = level>0 ? Math.max(1,grey) : Math.min(-1,grey);
+        data.setUint16(y*stride+1+i*2,Math.min(65535,Math.max(0,sea+value)));
+      }
+    }
+    const scale = {width,height,bits:16,low_m:-8192,high_m:8191.75,metres_per_step:.25,
+      sea_level_grey:sea,projection:"equirectangular"};
+    return png([...header(width,height,16,0),
+      chunk("tEXt",text("cartovox:heightmap\0"+JSON.stringify(scale))),
+      chunk("IDAT",await compress(bytes))]);
+  }
+  $("heightmap").onclick = async () => {
+    try {
+      toolOutput.announce("Building elevation data…");
+      toolOutput.download(await heightmap(),"island-heightmap.png");
+      toolOutput.announce("In CartoVox, open Create → Brief → Import a map and check the coastline.");
+    } catch { toolOutput.announce("Couldn’t encode the heightmap. Try an updated browser."); }
+  };
+  worldKit.connect("islands", async () => {
+    render(canvas);
+    const title = $("title").value, settingsHash = settings();
+    const [file,height] = await Promise.all([worldKit.bitmap(canvas),heightmap()]);
+    return {title,file,height,settingsHash};
+  });
 })();

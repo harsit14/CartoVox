@@ -71,7 +71,7 @@
     length: 21 + random() ** 2 * 110, size: .3 + random() ** 3 * 1.2
   }));
 
-  function drawFire() {
+  function drawFire(fire,position,clock) {
     const burst = season ? Math.max(0, 1 - position / 36) : 0;
     const power = season ? .32 + .68 * burst : 1;
     fire.clearRect(-150, -150, 300, 300);
@@ -123,20 +123,22 @@
     }
   }
 
-  function drawAsh() {
+  function drawAsh(cloud,position) {
     const sample = position / 240 * 23;
     const index = Math.min(22, Math.floor(sample));
     const mix = sample - index;
-    const local = port[season];
-    const depth = Math.round(local.depth[index] * (1 - mix) + local.depth[index + 1] * mix);
-    const report = local.temperature + "°C · " + (depth ? depth + " mm ash" : "No ash");
-    if (report !== reading.textContent) reading.textContent = report;
-    const total = Math.round(position);
-    const label = Math.floor(total / 24) + "d " + total % 24 + "h";
-    find("#day").textContent = label;
-    find("#depth").textContent = depth + " mm";
-    time.value = total;
-    time.setAttribute("aria-valuetext", label + ", " + local.temperature + "°C and " + depth + " millimetres of ash at Selathilion");
+    if (cloud.canvas === ash) {
+      const local = port[season];
+      const depth = Math.round(local.depth[index] * (1 - mix) + local.depth[index + 1] * mix);
+      const report = local.temperature + "°C · " + (depth ? depth + " mm ash" : "No ash");
+      if (report !== reading.textContent) reading.textContent = report;
+      const total = Math.round(position);
+      const label = Math.floor(total / 24) + "d " + total % 24 + "h";
+      find("#day").textContent = label;
+      find("#depth").textContent = depth + " mm";
+      time.value = total;
+      time.setAttribute("aria-valuetext", label + ", " + local.temperature + "°C and " + depth + " millimetres of ash at Selathilion");
+    }
     const stride = 200 * 134 * 4;
     const start = (index + (season === "summer" ? 24 : 0)) * stride;
     const pixels = frame.data;
@@ -163,7 +165,7 @@
 
   // A separate channel for each front. Zero means the event never reached
   // this map cell. The field controls arrival, not the decorative particles.
-  function drawFront(progress) {
+  function drawFront(cloud,progress) {
     const impact = event === "impact";
     const quake = event === "quake";
     const channel = impact ? 0 : quake ? 1 : 2;
@@ -234,7 +236,7 @@
     return crater;
   }
 
-  function drawImpact(t) {
+  function drawImpact(fire,t) {
     if (t < 0) {
       // Approach along the diagonal before the simulation clock starts.
       fire.save();
@@ -283,7 +285,7 @@
     fire.restore();
   }
 
-  function drawQuake(t) {
+  function drawQuake(fire,t) {
     fire.save();
     fire.translate(78,69); // Gulf epicentre (438,242) on the Orelan crop.
     halo(fire,0,0,52,["#abebffc9","#42b6fd63","#0764b000"]);
@@ -342,15 +344,25 @@
     return Math.floor(value / 60) + parts[0] + " " + value % 60 + parts[1];
   }
 
-  function draw() {
-    if (!event || season) {
-      if (season) drawAsh();
-      drawFire();
-      return;
+  function paint(cloud,fire,position,clock) {
+    if (season) {
+      drawAsh(cloud,position);
+      drawFire(fire,position,clock);
+    } else {
+      const progress = position / facts[event].end;
+      fire.clearRect(-150,-150,300,300);
+      drawFront(cloud,progress);
+      if (event === "impact") drawImpact(fire,position < 0 ? position/180 : progress);
+      if (event === "quake") drawQuake(fire,progress);
     }
+  }
+
+  function draw() {
+    if (!event) return drawFire(fire,position,clock);
+    paint(cloud,fire,position,clock);
+    if (season) return;
     const data = facts[event];
     const value = Math.max(0, Math.round(position));
-    const progress = position / data.end;
     const reached = value >= data.arrival;
     const label = stamp(value, event);
     let report, detail;
@@ -369,10 +381,6 @@
     measurement.textContent = detail;
     time.value = value;
     time.setAttribute("aria-valuetext", label + ", " + detail + ". Selathilion: " + report);
-    fire.clearRect(-150,-150,300,300);
-    drawFront(progress);
-    if (event === "impact") drawImpact(position < 0 ? position/180 : progress);
-    if (event === "quake") drawQuake(progress);
   }
 
   function playback(run) {
@@ -406,7 +414,7 @@
           playback(false);
           status.textContent = time.getAttribute("aria-valuetext");
         }
-      } else if (!event && !vent.hidden) drawFire();
+      } else if (!event && !vent.hidden) drawFire(fire,position,clock);
     }
     schedule();
   }
@@ -439,7 +447,7 @@
   }
 
   const startPosition = () => event === "impact" ? -180 : 0;
-  function scene(next, nextSeason = null) {
+  function scene(next, nextSeason = null, challenged = false) {
     waiting = false;
     const comparing = !!season && !!nextSeason;
     const oldSeason = season;
@@ -472,6 +480,15 @@
     find("#timeline").hidden = !running;
     find(".systems").hidden = running;
     find("#aftermath").hidden = !running;
+    find(".replay-actions").hidden = !running;
+    if (typeof setupReplay!=="function") {
+      for (const button of document.querySelectorAll("[data-share-replay]")) button.hidden = true;
+    }
+    find("#aftermath").textContent = running && challenged ? "Your challenge · Choose a passenger ↓" : "Decide the fate of the port ↓";
+    find(".fate-note").textContent = challenged
+      ? "Your friend has left this choice to you. Read your ship’s log or pass the challenge on."
+      : defaultNote;
+    if (running) incoming = null;
     find(".scroll-cue").href = running ? "#fallout" : "#studio";
     for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.event === event));
     story(scenario);
@@ -553,6 +570,25 @@
     return [ctx.getImageData(0,0,grid.width,grid.height).data, readings];
   }
 
+  const query = new URLSearchParams(location.search);
+  let incoming = query.get("replay");
+  const defaultNote = find(".fate-note").textContent;
+  function openReplay(volcano) {
+    if (!incoming || waiting || event) return;
+    const seasonal = ["winter","summer"].includes(incoming);
+    if (seasonal !== volcano || (!seasonal && !Object.hasOwn(scenarios,incoming))) return;
+    const layer = Number(query.get("layer"));
+    if (layer === 1 || layer === 2) view.querySelectorAll("[data-map]")[layer].click();
+    const challenged = query.get("challenge")==="1";
+    scene(seasonal ? "eruption" : incoming,seasonal ? incoming : null,challenged);
+    if (challenged) find("#chapter").textContent = "A friend challenged you · " + (season || scenarios[event].label);
+  }
+  if (typeof setupReplay==="function") setupReplay(() => ({
+    key:season || event, season, start:startPosition(), end:Number(time.max),
+    label:season ? (season === "winter" ? "Winter eruption" : "Summer eruption") : scenarios[event].label,
+    report:find(".fate-reading span").textContent, paint
+  }));
+
   // Keep the original volcano and the other events independent on slow links.
   action.hidden = false;
   scene(null);
@@ -561,6 +597,7 @@
     facts = readings;
     choices.hidden = false;
     if (!fields) texture();
+    openReplay(false);
     if (!event) find("#intro-title em").textContent = "Then break it.";
   }).catch(() => { choices.hidden = true; });
   load(ash.dataset.fields,ash.dataset.port).then(([data,readings]) => {
@@ -568,6 +605,7 @@
     port = readings;
     if (!events) texture();
     if (waiting) activate();
+    else openReplay(true);
   }).catch(() => {
     action.hidden = vent.hidden = true;
     if (!event) fire.clearRect(-150,-150,300,300);

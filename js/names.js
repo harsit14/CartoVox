@@ -104,4 +104,9 @@
   $("copy-list").onclick = () => toolOutput.copy([...kept].join("\n"));
   $("save-list").onclick = () => toolOutput.download(new Blob([[...kept].join("\n")], { type: "text/plain;charset=utf-8" }), "names.txt");
   generate();
+  worldKit.connect("names", () => {
+    const names = kept.size ? [...kept] : batch;
+    if (!names.length) throw new Error("Generate a few names first.");
+    return {title:names.slice(0,3).join(", "),file:new Blob([names.join("\n")],{type:"text/plain"})};
+  });
 })();

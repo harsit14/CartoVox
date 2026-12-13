@@ -114,4 +114,25 @@
   $("png").onclick = () => saveCanvas(canvas, "token.png");
   draw();
   document.fonts.ready.then(draw);
+  worldKit.connect("tokens", async () => ({
+    title:portrait ? $("frame").value : $("letters").value, file:await worldKit.bitmap(canvas)
+  }));
+  const art = $("kit-art").querySelector("select");
+  worldKit.observe(rows => {
+    const pictures = rows.filter(row => ["flags","islands","stars"].includes(row.type));
+    $("kit-art").hidden = !pictures.length;
+    const selected = art.value;
+    art.replaceChildren(new Option("Choose artwork…",""));
+    for (const row of pictures) art.add(new Option(row.title,row.id));
+    art.value = selected || "";
+    art.onchange = () => {
+      const row = pictures.find(row => String(row.id)===art.value);
+      if (!row) return;
+      const id = ++request;
+      const image = new Image();
+      image.onload = () => { if (id===request) setPortrait(image); };
+      worldKit.picture(image,row.file);
+      art.value = "";
+    };
+  });
 })();

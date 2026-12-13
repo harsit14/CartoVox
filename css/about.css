@@ -1,0 +1,25 @@
+.origin,.origin-end { background:linear-gradient(90deg,#06121eee 4%,#06121eb0 40%,transparent 90%),url("/img/orelan-relief-winter.webp?v=f103e84bcd") center/cover; padding-block:clamp(76px,11vw,185px); }
+.origin h1 { font-size:clamp(3rem,6.6vw,7.6rem); max-width:15ch; line-height:1; }
+main h2 { font-size:clamp(2.7rem,4.8vw,5.4rem); }
+main em { color:var(--gold-2); }
+main p:not(.eyebrow) { max-width:51ch; font:400 clamp(1.15rem,1.58vw,1.5rem)/1.5 var(--font-serif); }
+.origin-story,.origin-history { padding-block:clamp(54px,8vw,138px); }
+.origin-story { display:grid; grid-template-columns:1fr 1.15fr; gap:6%; align-items:center; }
+.origin-story figure { margin:0; }
+.origin-story img { border:1px solid var(--line-strong); box-shadow:0 22px 58px #0005; }
+.origin-story figcaption { margin-top:14px; color:var(--text-2); font:.86rem var(--font-mono); }
+.origin-history { background:var(--ink-1); border-block:1px solid var(--line-strong); }
+.origin-history ol { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin:36px 0; padding:0; list-style:none; }
+.origin-history li a { display:block; font:.94rem/1.6 var(--font-ui); text-decoration:none; color:var(--text-2); }
+.origin-history img { margin-bottom:18px; border-radius:4px; }
+.origin-history b { display:block; margin-block:8px; color:var(--text); font:1.85rem var(--font-title); }
+.origin-history a:hover b { color:var(--gold); }
+.origin-end { background-image:linear-gradient(90deg,#06121efc 5%,#06121ed9 40%,#06121e26 90%),url("/img/tour/inn.webp?v=5b609e1b38"); }
+.origin-end .btn { margin:8px 8px 0 0; }
+@media(max-width:920px) {
+  .origin-story { grid-template-columns:1fr; gap:36px; }
+  .origin-history ol { grid-template-columns:1fr 1fr; }
+  .origin,.origin-end { background-image:linear-gradient(#06121e99,#06121ef0),url("/img/compact/orelan-relief-winter.webp?v=cfc3c8fc2a"); }
+  .origin-end { background-image:linear-gradient(#06121eaa,#06121ef0),url("/img/compact/inn.webp?v=f512c346d9"); }
+}
+@media(max-width:520px) { .origin-history ol { grid-template-columns:1fr; gap:36px; } }

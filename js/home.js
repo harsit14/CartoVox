@@ -159,3 +159,48 @@
     }
   };
 })();
+
+// Keep the artwork and its creator's words on the same slide. Reading,
+// keyboard focus and manual navigation take priority over automatic changes.
+(() => {
+  const section = document.getElementById("featured");
+  const controls = section.querySelector(".spotlight-controls");
+  const [prev,next,pause] = controls.querySelectorAll("button");
+  const stories = section.querySelector(".spotlight-stories");
+  const slides = [...stories.children], maps = section.querySelectorAll(".spread-map");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let index = 0, timer, visible = false, paused = motion.matches;
+  function schedule() {
+    clearTimeout(timer);
+    pause.textContent = paused ? "▷" : "Ⅱ";
+    pause.setAttribute("aria-label",paused ? "Start rotation" : "Pause rotation");
+    stories.setAttribute("aria-live",paused ? "polite" : "off");
+    if (!paused && visible && !document.hidden && !section.querySelector(".spread-copy:hover")) {
+      timer = setTimeout(() => show(1),10000);
+    }
+  }
+  function show(direction) {
+    index = (index+direction+slides.length)%slides.length;
+    slides.forEach((slide,i) => {
+      slide.inert = i!==index;
+      for (const el of [slide,maps[i]]) el.setAttribute("aria-hidden",String(i!==index));
+    });
+    controls.querySelector("span").textContent = "0"+(index+1)+" / 0"+slides.length;
+    schedule();
+  }
+  prev.onclick = () => { paused = true; show(-1); };
+  next.onclick = () => { paused = true; show(1); };
+  pause.onclick = () => { paused = !paused; schedule(); };
+  section.addEventListener("focusin",e => {
+    if (e.target!==pause) { paused = true; schedule(); }
+  });
+  const copy = section.querySelector(".spread-copy");
+  copy.addEventListener("mouseenter",() => clearTimeout(timer));
+  copy.addEventListener("mouseleave",schedule);
+  motion.addEventListener("change",() => { paused = motion.matches; schedule(); });
+  document.addEventListener("visibilitychange",schedule);
+  new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio>=.3; schedule(); },
+    {threshold:.3}).observe(section);
+  controls.hidden = false;
+  schedule();
+})();

@@ -1,0 +1,49 @@
+.kit-actions,.kit-tools,.kit-banner,#kit-grid article div {
+  display:flex; align-items:center; flex-wrap:wrap; gap:12px 18px;
+  font:500 .94rem/1.5 var(--font-ui);
+}
+.kit-actions { margin:18px 0 6px; }
+.kit-actions small,.kit-head small,.kit-inventory small { color:var(--text-2); font:400 .84rem/1.5 var(--font-ui); }
+#kit-status { font:500 .94rem/1.5 var(--font-ui); color:var(--gold-2); overflow-wrap:anywhere; }
+#kit-status:not(:empty) { padding:8px 0; }
+.kit-banner,.kit-head,#kit-empty { background:linear-gradient(95deg,#081521fa 5%,#081521d6 52%,#08152140), url("/img/tour/coasts.webp?v=7ed955a9d0") center 43%/cover; }
+.kit-banner,#kit-empty { padding:clamp(20px,4vw,44px); border:1px solid var(--gold-edge); border-radius:10px; }
+.kit-banner { justify-content:space-between; text-decoration:none; color:var(--text); }
+.kit-banner span:first-child { max-width:56ch; }
+.kit-banner span:last-child { color:var(--gold-2); padding:10px 18px; background:var(--ink-0); border-radius:6px; }
+.kit-banner:hover { border-color:var(--gold-2); }
+.kit-banner strong { display:block; margin-bottom:6px; font:400 2rem/1.1 var(--font-title); }
+.kit-head { padding:clamp(44px,7vw,108px) 0; border-bottom:1px solid var(--line-strong); }
+.kit-head h1 { font-size:clamp(3.2rem,7vw,7rem); }
+.kit-head p,#kit-empty p { max-width:50ch; font:400 1.13rem/1.6 var(--font-ui); }
+.kit-head small { display:block; max-width:70ch; margin-top:18px; }
+.kit-head .btn:disabled { background:var(--ink-2); color:var(--text-3); cursor:default; }
+.kit-inventory,.kit-guide { padding-block:clamp(38px,6vw,80px); }
+.kit-inventory h2 span { font:1.2rem var(--font-mono); color:var(--gold); }
+.kit-tools { margin-top:24px; }
+#kit-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,325px),1fr)); gap:18px; }
+#kit-grid article { display:flex; flex-direction:column; padding:18px; border-radius:9px; background:var(--ink-1); border:1px solid var(--line-strong); min-width:0; }
+#kit-grid :is(pre,img) { width:100%; height:190px; object-fit:contain; background:var(--ink-0); margin:0 0 18px; }
+#kit-grid pre { padding:20px; white-space:pre-wrap; overflow:auto; font:1.2rem/1.45 var(--font-serif); }
+#kit-grid small { color:var(--gold); }
+#kit-grid h3 { margin:5px 0 16px; overflow-wrap:anywhere; }
+#kit-grid article div { margin-top:auto; gap:12px; font-size:.87rem; }
+#kit-grid button { padding:6px 0; background:none; border:0; color:var(--gold-2); font:inherit; cursor:pointer; }
+#kit-grid button:last-child { margin-left:auto; color:var(--text-2); }
+#kit-grid button:hover { text-decoration:underline; }
+.kit-guide { display:grid; grid-template-columns:2fr 3fr; gap:32px; border-top:1px solid var(--line-strong); }
+.kit-guide ol { padding-left:20px; margin:0; color:var(--text-2); font:1.04rem/1.65 var(--font-ui); }
+.kit-guide li+li { margin-top:18px; }
+.kit-guide li::marker { color:var(--gold); }
+.kit-guide b { color:var(--text); }
+@media(max-width:760px) {
+  .kit-guide { grid-template-columns:1fr; }
+  .kit-head,.kit-banner,#kit-empty { background-image:linear-gradient(#081521b0,#081521eb),url("/img/compact/coasts.webp?v=25a71a496c"); }
+}
+@media print { .kit-actions,#kit-status { display:none; } }
+#kit-towns[hidden],#kit-art[hidden] { display:none; }
+.kit-actions .btn,#kit-empty .btn,#kit-towns,#heightmap { white-space:normal; }
+.kit-actions a { text-underline-offset:4px; }
+.kit-actions #kit-save { background:var(--ink-2); color:var(--gold-2); border-color:var(--gold-edge); }
+.kit-actions #kit-save:hover { background:var(--ink-3); }
+.tool-panel .kit-actions { border-top:1px solid var(--line-strong); padding-top:16px; }
