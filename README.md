@@ -69,7 +69,7 @@ plan and the Drowned Lantern scene from Discover. City lighting, tabletop
 shading and the ship's log are site illustrations. Run `sh tools/build-compact-maps.sh`
 after regenerating the maps, then run the asset stamper. The reduced images
 are for narrow displays. Never resize the numeric ash and flow grids.
-The voyage after an eruption uses the ten-day ash reading from the replay.
+The voyage after a cataclysm uses the final port reading from the selected replay.
 The two narrative branches, including the printable adventure, are written
 for the website. They do not modify a visitor's desktop world.
 
@@ -94,6 +94,22 @@ the current hour and playback state for direct comparison.
 `js/eruption.js` interpolates those samples and adds illustrative embers,
 light and cloud texture. With reduced motion the player starts at day ten.
 If the replay fails to load, the studio tour and downloads remain available.
+
+Run `python3 -B tools/build-cataclysms.py <app>/worlds/world_90ae45f361f3`
+to regenerate the other three Cataclysm Lab replays. The 600 × 400 lossless
+`img/orelan-events.webp` stores arrival thresholds in its RGB channels.
+Red tracks asteroid ejecta, green tracks the first six hours of the earthquake
+wave, and blue records the rise needed to flood each reachable land cell.
+Zero marks cells the event never reaches. Keep the texture at native size.
+The JSON sidecar uses the original simulation cells for port readings and
+area-weighted land loss across the Orelan crop. The rising sea slider
+measures metres of sea level change, independent of elapsed time.
+
+The meteor trail, enlarged crater, seismic rings, fault symbol and foam
+are illustrations. The shorelines, arrival times and deposits come from
+CartoVox. The script loads these fields independently of the ash data so
+a failed download leaves the other scenarios usable. After rebuilding,
+run `python3 -B tools/stamp-assets.py` to refresh the asset URLs.
 
 ## Feature checklist and free plans
 

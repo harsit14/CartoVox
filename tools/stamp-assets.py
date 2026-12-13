@@ -25,7 +25,8 @@ ASSETS = ("css/site.css", "css/guide.css", "css/home.css", "css/gallery.css", "j
           "css/lane.css", "js/lane.js", "css/checklist.css", "js/checklist.js", "img/instruments.svg",
           "js/islands.js", "js/stars.js", "js/tokens.js",
           "css/free-tools.css", "js/free-tools.js", "js/names.js", "js/flags.js", "js/journey.js",
-          "css/calendar.css", "js/calendar-core.js", "js/calendar.js", "css/compare.css", "js/eruption.js", "img/orelan-ash.webp", "img/orelan-ash.json")
+          "css/calendar.css", "js/calendar-core.js", "js/calendar.js", "css/compare.css", "js/eruption.js", "img/orelan-ash.webp", "img/orelan-ash.json",
+          "img/orelan-events.webp", "img/orelan-events.json")
 BRANDING = ("img/nav-mark-v3.svg", "img/wordmark-v3.svg", "img/lockup-v3.svg",
             "favicon.ico", "img/icon-32.png", "img/icon-64.png", "img/icon-180.png",
             "img/icon-192.png", "img/icon-512.png", "img/social-card.jpg")

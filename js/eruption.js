@@ -1,5 +1,5 @@
-/* Interactive replay of two CartoVox Cataclysm Lab runs. The clouds and
-   readings use the exported simulation. Fire and embers are illustration. */
+/* Replay CartoVox Cataclysm Lab fields on Orelan. Fire, sky trails, fault
+   lines and wave crests illustrate the events. Port readings use native cells. */
 (() => {
   const find = selector => document.querySelector(selector);
   const hero = find(".horizon");
@@ -20,7 +20,12 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const tau = 2 * Math.PI;
   const { sin, cos, random } = Math;
-  let fields, port, season = null, playing, visible = true, clock = 0, hours = 0;
+  const choices = find(".disasters");
+  const buttons = [...choices.querySelectorAll("button")];
+  const measurement = find("#measurement");
+  const ashLabel = [...measurement.childNodes];
+  let fields, port, events, facts;
+  let event = null, season = null, playing, visible = true, clock = 0, position = 0;
   let previous, request, waiting = false;
 
   function halo(ctx, x, y, radius, colors) {
@@ -67,7 +72,7 @@
   }));
 
   function drawFire() {
-    const burst = season ? Math.max(0, 1 - hours / 36) : 0;
+    const burst = season ? Math.max(0, 1 - position / 36) : 0;
     const power = season ? .32 + .68 * burst : 1;
     fire.clearRect(-150, -150, 300, 300);
     fire.globalAlpha = power;
@@ -119,14 +124,14 @@
   }
 
   function drawAsh() {
-    const position = hours / 240 * 23;
-    const index = Math.min(22, Math.floor(position));
-    const mix = position - index;
+    const sample = position / 240 * 23;
+    const index = Math.min(22, Math.floor(sample));
+    const mix = sample - index;
     const local = port[season];
     const depth = Math.round(local.depth[index] * (1 - mix) + local.depth[index + 1] * mix);
     const report = local.temperature + "°C · " + (depth ? depth + " mm ash" : "No ash");
     if (report !== reading.textContent) reading.textContent = report;
-    const total = Math.round(hours);
+    const total = Math.round(position);
     const label = Math.floor(total / 24) + "d " + total % 24 + "h";
     find("#day").textContent = label;
     find("#depth").textContent = depth + " mm";
@@ -156,20 +161,233 @@
     cloud.putImageData(frame, 0, 0);
   }
 
+  // A separate channel for each front. Zero means the event never reached
+  // this map cell. The field controls arrival, not the decorative particles.
+  function drawFront(progress) {
+    const impact = event === "impact";
+    const quake = event === "quake";
+    const channel = impact ? 0 : quake ? 1 : 2;
+    const pixels = frame.data;
+    pixels.fill(0);
+    const now = progress * 254;
+    for (let i = 0; i < grain.length; i++) {
+      const j = i * 4;
+      const value = events[j + channel];
+      if (!value || now < value - 1 || !progress) continue;
+      const age = now - value + 1;
+      const n = grain[i];
+      if (impact) {
+        // The deposit thins with distance. Leave a hot inner rim and a
+        // diminishing band of incandescent debris at the leading edge.
+        const heat = Math.max(0, 1 - age / 15) ** 2;
+        const core = Math.max(0, 1 - value / 93);
+        pixels[j] = 88 + n * 28 + 173 * heat + 85 * core;
+        pixels[j+1] = 55 + n * 25 + 124 * heat;
+        pixels[j+2] = 52 + n * 22 + 39 * heat;
+        pixels[j+3] = Math.max(0, 215 - value * 1.08) * (1 + n * .12 + heat);
+      } else {
+        const foam = quake ? Math.max(0, 1 - age / 14) : Math.max(0, 1 - age / 11);
+        const wave = quake ? 25 * cos(age * .24) - 25 : -Math.min(68, age * .42);
+        pixels[j] = 12 + 210 * foam + n * 6;
+        pixels[j+1] = (quake ? 153 : 173) + wave + 95 * foam + n * 11;
+        pixels[j+2] = 211 + wave * .7 + 64 * foam + n * 12;
+        pixels[j+3] = (quake ? 134 : 226) + foam * 119;
+      }
+    }
+    cloud.putImageData(frame, 0, 0);
+  }
+
+  // Cache a shaded bowl with a fractured rim and radial debris. Its footprint
+  // is enlarged for legibility, like the volcano symbol on this map.
+  let crater;
+  function craterArt() {
+    if (crater) return crater;
+    crater = document.createElement("canvas");
+    crater.width = crater.height = 432;
+    const ctx = crater.getContext("2d");
+    const art = ctx.createImageData(432,432);
+    const heights = new Float32Array(432*432);
+    const rays = new Float32Array(512);
+    for (let i=0; i<512; i++) rays[i] = random() ** 4;
+    for (let y=0; y<432; y++) {
+      for (let x=0; x<432; x++) {
+        const i = y*432+x;
+        const dx = x-216, dy = y-216;
+        const a = Math.atan2(dy,dx);
+        const noise = grain[i] * .06 + grain[(y>>2)*600+(x>>2)] * .12;
+        const r = Math.hypot(dx,dy)/60 * (1 + .046*sin(5*a) + .04*cos(9*a) + noise*.35);
+        const ray = rays[Math.floor(512*(1+a/tau) + noise*6) % 512];
+        const ridge = Math.exp(-Math.abs(r-1)*5);
+        const rock = (noise + (random()-.5)*.07 + ray*.14) * Math.min(1,r);
+        const height = ridge*.85 + rock - Math.max(0,1-r*r)*.73 + .34*Math.exp(-r*r*18);
+        heights[i] = height;
+        const light = i>432 ? Math.tanh((height*2-heights[i-1]-heights[i-432])*6) : 0;
+        const hot = ridge * (1+noise*3) + Math.exp(-r*r*6)*.61;
+        const tone = 53 + 39*light + rock*94;
+        art.data[4*i] = tone + 183*hot;
+        art.data[4*i+1] = tone*.67 + 78*hot*hot;
+        art.data[4*i+2] = tone*.58 + 27*hot*hot;
+        art.data[4*i+3] = 255*Math.min(1,Math.max(0,(2.2+ray+noise-r)/1.15));
+      }
+    }
+    ctx.putImageData(art,0,0);
+    return crater;
+  }
+
+  function drawImpact(t) {
+    if (t < 0) {
+      // Approach along the diagonal before the simulation clock starts.
+      fire.save();
+      fire.translate(-t * 136, t * 138);
+      fire.rotate(-.79);
+      fire.globalCompositeOperation = "lighter";
+      const tail = fire.createLinearGradient(0, 0, 140, 0);
+      tail.addColorStop(0, "#fffbc4");
+      tail.addColorStop(.2, "#ff772bcd");
+      tail.addColorStop(1, "#ff540000");
+      fire.fillStyle = tail;
+      for (const s of sparks.slice(0,90)) {
+        fire.globalAlpha = s.size * .54;
+        fire.beginPath();
+        fire.moveTo(0, -5);
+        fire.lineTo(43 + s.length, 15 * sin(s.a));
+        fire.lineTo(0, 5);
+        fire.fill();
+      }
+      fire.globalAlpha = 1;
+      halo(fire,0,0,42,["#fff", "#ffd263", "#ff39004f", "#ff3c0000"]);
+      fire.restore();
+      return;
+    }
+    const burst = Math.max(0,1-t*5);
+    halo(fire,0,0,94,["#1c0e0c", "#381514df", "#431d1755", "#1b0d0900"]);
+    fire.save();
+    fire.drawImage(craterArt(),-72,-72,144,144);
+    fire.globalCompositeOperation = "lighter";
+    for (const s of sparks) {
+      const u = Math.min(1, t * (4 + s.speed * 10));
+      const r = 14 + u * s.length;
+      fire.globalAlpha = (.18 + .82 * (1-u)) * s.t;
+      fire.fillStyle = s.size > .8 ? "#fff6b1" : "#ff7632";
+      fire.fillRect(cos(s.a)*r,sin(s.a)*r-27*u*(1-u),s.size,s.size);
+    }
+    if (burst) {
+      fire.globalAlpha = burst;
+      halo(fire,0,0,122,["#fff","#fff5bf","#ff6a17cf","#ff6a1700"]);
+      fire.beginPath();
+      fire.arc(0,0,145*(1-burst),0,tau);
+      fire.lineWidth = 1 + burst * 5;
+      fire.strokeStyle = "#ffe6bb";
+      fire.stroke();
+    }
+    fire.restore();
+  }
+
+  function drawQuake(t) {
+    fire.save();
+    fire.translate(78,69); // Gulf epicentre (438,242) on the Orelan crop.
+    halo(fire,0,0,52,["#abebffc9","#42b6fd63","#0764b000"]);
+    // Seismic pulses, distinct from the simulated wave in the water.
+    for (let i = 0; i < 5; i++) {
+      const u = t * 2.1 - i * .17;
+      if (u <= 0 || u >= 1) continue;
+      fire.beginPath();
+      fire.arc(0,0,u*79,0,tau);
+      fire.lineWidth = 2-u*1.6;
+      fire.strokeStyle = "#d6ffff";
+      fire.globalAlpha = 1-u;
+      fire.stroke();
+    }
+    fire.globalAlpha = 1;
+    fire.rotate((facts.quake.strike-90)*tau/360);
+    const fault = new Path2D("M-32 2l8-3 3 2 5-3 4 2 4-4 4 6 5-4 4 3 7-3 4 3 4-2 9 1M-12 0l-4 6-7 2M12-2l6-7 5-2");
+    fire.lineJoin = "round";
+    for (const [width, color] of [[8,"#07192771"],[4,"#081421"],[1.5,"#ffe4a0"]]) {
+      fire.strokeStyle = color;
+      fire.lineWidth = width;
+      fire.stroke(fault);
+    }
+    halo(fire,0,0,12,["#fff","#ffe08a","#ffab2b00"]);
+    fire.strokeStyle = "#ffeaac";
+    fire.lineWidth = .65;
+    for (const radius of [15,19]) {
+      fire.beginPath();
+      fire.arc(0,0,radius,0,tau);
+      fire.stroke();
+    }
+    fire.restore();
+  }
+
+  const scenarios = {
+    impact: {
+      label: "Asteroid", title: ["The sky", "fell first."], unit: "Seconds since impact",
+      pitch: "An asteroid hits the Silverpeaks. When will the debris reach the port?",
+      outcome: "A stone from the sky splits open on the quay. Inside is a chart of the gulf, dated tomorrow."
+    },
+    quake: {
+      label: "Earthquake", title: ["The gulf", "draws back."], unit: "Minutes since earthquake",
+      pitch: "A magnitude 9.5 quake splits the seabed. Follow the wave to Selathilion.",
+      outcome: "The wave leaves a ship on the rooftops. Its crew swear they sailed from a city beneath the gulf."
+    },
+    flood: {
+      label: "Rising sea", title: ["The sea", "takes over."], unit: "Sea level rise in metres",
+      pitch: "Raise the sea one metre at a time. Which peaks become islands?",
+      outcome: "The harbour lies below the waves. At dusk, lights still come on in every submerged window."
+    }
+  };
+
+  function stamp(value, unit) {
+    if (unit === "flood") return "+" + value + " m";
+    const parts = unit === "impact" ? ["m", "s"] : ["h", "m"];
+    return Math.floor(value / 60) + parts[0] + " " + value % 60 + parts[1];
+  }
+
+  function draw() {
+    if (!event || season) {
+      if (season) drawAsh();
+      drawFire();
+      return;
+    }
+    const data = facts[event];
+    const value = Math.max(0, Math.round(position));
+    const progress = position / data.end;
+    const reached = value >= data.arrival;
+    const label = stamp(value, event);
+    let report, detail;
+    if (event === "impact") {
+      report = reached ? data.depth + " cm debris" : "Sky clear";
+      detail = position < 0 ? "Asteroid inbound" : "Crater · " + data.crater + " km";
+    } else if (event === "quake") {
+      report = reached ? data.runup + " m run-up" : "Wave approaching";
+      detail = reached ? "Wave at the port" : "Wave in " + stamp(data.arrival-value,event);
+    } else {
+      report = reached ? "Submerged" : "Above water";
+      detail = data.lost[value] + "% of land submerged";
+    }
+    reading.textContent = report;
+    find("#day").textContent = label;
+    measurement.textContent = detail;
+    time.value = value;
+    time.setAttribute("aria-valuetext", label + ", " + detail + ". Selathilion: " + report);
+    fire.clearRect(-150,-150,300,300);
+    drawFront(progress);
+    if (event === "impact") drawImpact(position < 0 ? position/180 : progress);
+    if (event === "quake") drawQuake(progress);
+  }
+
   function playback(run) {
     playing = run;
-    const label = run ? "Pause" : hours === 240 ? "Replay" : "Play";
-    play.title = label + " eruption";
+    const label = run ? "Pause" : position === Number(time.max) ? "Replay" : "Play";
+    play.title = label + " " + (scenarios[event]?.label.toLowerCase() || "eruption");
     play.setAttribute("aria-label", play.title);
     play.querySelector("path").setAttribute("d", run ? "M8 5v14M16 5v14" : "M6 4v16l13-8Z");
-    if (run) {
-      previous = performance.now();
-      schedule();
-    }
+    if (run) previous = performance.now();
+    schedule();
   }
 
   function schedule() {
-    if (visible && !document.hidden && !find("#atlas").open && !request && (playing || (!motion.matches && !season && clock < 5))) {
+    const idle = !motion.matches && !event && clock < 5 && !vent.hidden;
+    if (visible && !document.hidden && !find("#atlas").open && !request && (playing || idle)) {
       request = requestAnimationFrame(tick);
     }
   }
@@ -181,68 +399,103 @@
       previous = now;
       clock += elapsed;
       if (playing) {
-        hours = Math.min(240, hours + elapsed * 30);
-        drawAsh();
-        if (hours === 240) {
+        const end = Number(time.max);
+        position = Math.min(end, position + elapsed * end / 8);
+        draw();
+        if (position === end) {
           playback(false);
-          status.textContent = "After ten days, " + find("#depth").textContent + " of ash at Selathilion.";
+          status.textContent = time.getAttribute("aria-valuetext");
         }
-      }
-      drawFire();
+      } else if (!event && !vent.hidden) drawFire();
     }
     schedule();
   }
 
-  function scene(next) {
-    // Compare the exact same hour, including when paused or at day ten.
-    const comparing = !!season && !!next;
+  function story(scenario) {
+    const fallout = find("#fallout");
+    fallout.hidden = !event;
+    if (!event) return;
+    const summer = season === "summer";
+    let result, question, when;
+    if (scenario) {
+      const data = facts[event];
+      when = stamp(data.end, event);
+      result = event === "impact" ? data.depth + " cm of debris"
+        : event === "quake" ? data.runup + " m run-up" : "Port submerged";
+      result = scenario.label + " · " + result;
+      question = scenario.outcome;
+      delete fallout.dataset.season;
+    } else {
+      fallout.dataset.season = season;
+      when = "Day 10";
+      result = (summer ? "Summer" : "Winter") + " · " + Math.round(port[season].depth.at(-1)) + " mm of ash";
+      question = summer
+        ? "The docks are clear. A beacon burns across the gulf where no island should be."
+        : "Ash buries the quay. Across the gulf, a distress bell rings from a vanished island.";
+    }
+    fallout.querySelector(".spread-copy .eyebrow").textContent = "Selathilion · " + when;
+    fallout.querySelector(".fate-reading span").textContent = result;
+    fallout.querySelector(".fate-question").textContent = question + " The last ship has room for one passenger. Who boards?";
+  }
+
+  const startPosition = () => event === "impact" ? -180 : 0;
+  function scene(next, nextSeason = null) {
+    waiting = false;
+    const comparing = !!season && !!nextSeason;
+    const oldSeason = season;
+    season = nextSeason;
+    event = next;
+    const scenario = scenarios[event];
+    const summer = season === "summer";
+    const running = !!event;
+    time.max = scenario ? facts[event].end : 240;
+    time.setAttribute("aria-label", scenario?.unit || "Hours since eruption");
+    const reset = find("#reset");
+    reset.title = "Reset " + (scenario?.label.toLowerCase() || "volcano");
+    reset.setAttribute("aria-label",reset.title);
     if (!comparing) {
       clock = 0;
-      hours = next && motion.matches ? 240 : 0;
+      position = running && motion.matches ? Number(time.max) : startPosition();
     }
-    if (next !== season) {
-      if (next) view.dataset.season = next;
-      else delete view.dataset.season;
-      view.dispatchEvent(new Event("seasonchange"));
+    if (season) view.dataset.season = season;
+    else delete view.dataset.season;
+    if (season !== oldSeason) view.dispatchEvent(new Event("seasonchange"));
+    if (running) {
+      hero.dataset.event = view.dataset.event = event;
+    } else {
+      delete hero.dataset.event;
+      delete view.dataset.event;
     }
-    season = next;
-    const summer = season === "summer";
-    hero.classList.toggle("running", !!season);
-    vent.hidden = !!season;
-    action.hidden = false;
-    find("#timeline").hidden = !season;
-    find(".systems").hidden = !!season;
-    find("#aftermath").hidden = !season;
-    find(".scroll-cue").href = season ? "#fallout" : "#studio";
-    const fallout = find("#fallout");
-    fallout.hidden = !season;
-    if (season) {
-      const finalDepth = Math.round(port[season].depth.at(-1));
-      fallout.dataset.season = season;
-      fallout.querySelector(".fate-reading span").textContent = (summer ? "Summer" : "Winter") + " · " + finalDepth + " mm of ash";
-      fallout.querySelector(".fate-question").textContent = summer
-        ? "The docks are clear. A beacon burns across the gulf where no island should be. The last ship has room for one passenger. Who boards?"
-        : "Ash buries the quay. Across the gulf, a distress bell rings from a vanished island. The last ship has room for one passenger. Who boards?";
-    }
-    find("#chapter").textContent = season ? "Cataclysm Lab · " + season : "Free worldbuilding studio";
-    find("#intro-title span").textContent = !season ? "Build a world." : summer ? "The port" : "The day it";
-    find("#intro-title em").textContent = !season ? "Then break it." : summer ? "is spared." : "rained ash.";
-    find(".pitch").textContent = !season ? intro : summer
+    view.dispatchEvent(new Event("cataclysmchange"));
+    hero.classList.toggle("running",running);
+    vent.hidden = running || action.hidden;
+    find("#timeline").hidden = !running;
+    find(".systems").hidden = running;
+    find("#aftermath").hidden = !running;
+    find(".scroll-cue").href = running ? "#fallout" : "#studio";
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.event === event));
+    story(scenario);
+    find("#chapter").textContent = running ? "Cataclysm Lab · " + (season || scenario.label) : "Free worldbuilding studio";
+    const title = scenario?.title || (!season ? ["Build a world.", "Then break it."]
+      : summer ? ["The port", "is spared."] : ["The day it", "rained ash."]);
+    find("#intro-title span").textContent = title[0];
+    find("#intro-title em").textContent = title[1];
+    find(".pitch").textContent = scenario?.pitch || (!season ? intro : summer
       ? "Summer winds push the ash west. None settles on the docks of Selathilion."
-      : "Winter winds carry ash to Selathilion. Would the port be safe in summer?";
+      : "Winter winds carry ash to Selathilion. Would the port be safe in summer?");
     action.querySelector("span").textContent = !season ? "Wake the volcano" : summer ? "See winter" : "See summer";
     action.querySelector("path").setAttribute("d", !season ? volcanoIcon : summer
       ? "M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 5l-1 4 4 1M4 14l4 1-1 4M17 19l-1-4 4-1"
       : "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2");
-    if (season) drawAsh();
-    else {
+    if (season) measurement.replaceChildren(...ashLabel);
+    if (!running) {
       reading.textContent = "";
-      cloud.clearRect(0, 0, 600, 400);
+      cloud.clearRect(0,0,600,400);
     }
-    drawFire();
-    playback(comparing ? playing : !!season && !motion.matches);
-    schedule();
-    if (season) status.textContent = find(".pitch").textContent + " " + time.getAttribute("aria-valuetext");
+    if (running || !vent.hidden) draw();
+    else fire.clearRect(-150,-150,300,300);
+    playback(comparing ? playing : running && !motion.matches);
+    if (running) status.textContent = find(".pitch").textContent + " " + time.getAttribute("aria-valuetext");
   }
 
   function activate() {
@@ -252,65 +505,73 @@
       status.textContent = "Loading the Cataclysm Lab replay.";
       return;
     }
-    scene(season === "winter" ? "summer" : "winter");
-    action.focus({ preventScroll: true });
+    scene("eruption", season === "winter" ? "summer" : "winter");
+    action.focus({preventScroll:true});
   }
   action.addEventListener("click", activate);
   vent.addEventListener("click", activate);
-  find("#reset").addEventListener("click", () => {
+  for (const button of buttons) button.onclick = () => scene(button.dataset.event);
+  find("#reset").onclick = () => {
+    const trigger = buttons.find(b => b.dataset.event === event) || action;
     scene(null);
-    status.textContent = "Eruption reset.";
-    action.focus({ preventScroll: true });
-  });
-  time.addEventListener("input", () => {
-    hours = Number(time.value);
+    status.textContent = "Map reset.";
+    trigger.focus({preventScroll:true});
+  };
+  time.oninput = () => {
+    position = Number(time.value);
     playback(false);
-    drawAsh();
-    drawFire();
-  });
-  play.addEventListener("click", () => {
-    if (hours === 240) {
-      hours = 0;
-      drawAsh();
-      drawFire();
+    draw();
+  };
+  play.onclick = () => {
+    if (position === Number(time.max)) {
+      position = startPosition();
+      draw();
     }
     playback(!playing);
+  };
+
+  document.addEventListener("visibilitychange", schedule);
+  find("#atlas").addEventListener("close", schedule);
+  motion.addEventListener("change", () => {
+    if (motion.matches) playback(false);
+    schedule();
   });
-  // Reserve both calls to action while the density grids are in flight.
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(hero);
+
+  async function load(textureURL, dataURL) {
+    const sheet = new Image();
+    sheet.src = textureURL;
+    const [, readings] = await Promise.all([sheet.decode(), fetch(dataURL).then(response => response.json())]);
+    const grid = document.createElement("canvas");
+    grid.width = sheet.width;
+    grid.height = sheet.height;
+    const ctx = grid.getContext("2d");
+    ctx.drawImage(sheet,0,0);
+    return [ctx.getImageData(0,0,grid.width,grid.height).data, readings];
+  }
+
+  // Keep the original volcano and the other events independent on slow links.
+  action.hidden = false;
   scene(null);
-  const sheet = new Image();
-  sheet.src = ash.dataset.fields;
-  Promise.all([sheet.decode(), fetch(ash.dataset.port).then(response => response.json())])
-    .then(([, readings]) => {
-      const grid = document.createElement("canvas");
-      grid.width = sheet.width;
-      grid.height = sheet.height;
-      const ctx = grid.getContext("2d");
-      ctx.drawImage(sheet, 0, 0);
-      fields = ctx.getImageData(0, 0, grid.width, grid.height).data;
-      port = readings;
-      texture();
-      if (waiting) scene("winter");
-      document.addEventListener("visibilitychange", schedule);
-      find("#atlas").addEventListener("close", schedule);
-      motion.addEventListener("change", () => {
-        if (motion.matches) playback(false);
-        schedule();
-      });
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        schedule();
-      }).observe(hero);
-    })
-    .catch(() => {
-      // Leave the original static map and studio tour usable if assets fail.
-      action.hidden = vent.hidden = true;
-      fire.clearRect(-150, -150, 300, 300);
-      if (request) cancelAnimationFrame(request);
-      find("#intro-title em").textContent = "Tell its story.";
-      if (waiting) {
-        status.className = "systems";
-        status.textContent = "The eruption couldn’t load. Explore the studio below.";
-      }
-    });
+  load(ash.dataset.events,ash.dataset.facts).then(([data,readings]) => {
+    events = data;
+    facts = readings;
+    choices.hidden = false;
+    if (!fields) texture();
+    if (!event) find("#intro-title em").textContent = "Then break it.";
+  }).catch(() => { choices.hidden = true; });
+  load(ash.dataset.fields,ash.dataset.port).then(([data,readings]) => {
+    fields = data;
+    port = readings;
+    if (!events) texture();
+    if (waiting) activate();
+  }).catch(() => {
+    action.hidden = vent.hidden = true;
+    if (!event) fire.clearRect(-150,-150,300,300);
+    if (choices.hidden && !event) find("#intro-title em").textContent = "Tell its story.";
+    if (waiting) status.textContent = "The eruption couldn’t load.";
+  });
 })();

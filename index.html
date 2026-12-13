@@ -33,7 +33,7 @@
   <link rel="preload" href="/fonts/Almendra-Italic.ttf?v=972eb95dd0" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/fonts/Archivo-Variable.woff2?v=6211c1e95c" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css?v=7001657ee3">
-  <link rel="stylesheet" href="/css/home.css?v=9540f50afa">
+  <link rel="stylesheet" href="/css/home.css?v=8c844da729">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,7 +69,7 @@
         <h1 id="intro-title"><span>Build a world.</span><br><em>Tell its story.</em></h1>
         <p class="pitch">Make maps, write novels and run campaigns on a planet that reacts to you.</p>
         <div id="timeline" hidden>
-          <div class="reading"><span id="day"></span><span>Selathilion · <strong id="depth"></strong> of ash</span></div>
+          <div class="reading"><span id="day"></span><span id="measurement">Selathilion · <strong id="depth"></strong> of ash</span></div>
           <div class="scrub">
             <button type="button" id="play" aria-label="Pause eruption">
               <svg class="instrument" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
@@ -86,6 +86,17 @@
           <a class="btn btn-gold btn-lg" href="#download"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#download"/></svg>Download free</a>
           <a class="btn btn-ghost btn-lg" href="#uses"><svg class="instrument" aria-hidden="true"><use href="/img/instruments.svg?v=aef77cd5f8#compass"/></svg>Explore the studio</a>
         </div>
+        <div class="disasters" role="group" aria-label="More cataclysms" hidden>
+          <button type="button" data-event="impact" aria-pressed="false">
+            <svg class="instrument" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 9 7a7 7 0 1 0 8 8ZM13 11l5-5M6 4l3-1m11 15 1-3"/><circle cx="9.5" cy="14.5" r="3.5"/></svg>Asteroid
+          </button>
+          <button type="button" data-event="quake" aria-pressed="false">
+            <svg class="instrument" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h5l3-8 4 16 3-11 2 3h5"/></svg>Earthquake
+          </button>
+          <button type="button" data-event="flood" aria-pressed="false">
+            <svg class="instrument" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0M12 9V2M8 6l4-4 4 4"/></svg>Rising sea
+          </button>
+        </div>
         <p class="systems">Works offline <span>·</span> No account <span>·</span> No generative AI</p>
         <a id="aftermath" hidden href="#fallout">Decide the fate of the port ↓</a>
         <p id="event-status" class="sr-only" role="status"></p>
@@ -97,7 +108,7 @@
       <div class="atlas-view">
         <figure class="landscape">
           <img id="terrain" srcset="/img/compact/orelan-relief.webp?v=ffa4579594 960w, /img/orelan-relief.webp?v=35d901c8a4 1800w" sizes="(max-width: 600px) min(100vw, 320px), 100vw" src="/img/orelan-relief.webp?v=35d901c8a4" width="1800" height="1200" fetchpriority="high" alt="Shaded relief of Orelan, with the Silverpeaks running from the northern islands to the southern coast">
-          <canvas id="ash" width="600" height="400" data-fields="/img/orelan-ash.webp?v=ccb0fe6fe3" data-port="/img/orelan-ash.json?v=885fbc35c2" aria-hidden="true"></canvas>
+          <canvas data-events="/img/orelan-events.webp?v=8d8879d776" data-facts="/img/orelan-events.json?v=8f1b26a7e9" id="ash" width="600" height="400" data-fields="/img/orelan-ash.webp?v=ccb0fe6fe3" data-port="/img/orelan-ash.json?v=885fbc35c2" aria-hidden="true"></canvas>
           <canvas id="fire" width="900" height="900" aria-hidden="true"></canvas>
           <button class="vent" type="button" aria-label="Wake the Silverpeaks volcano" hidden>
             <svg viewBox="-50 -50 100 100" aria-hidden="true">
@@ -629,8 +640,8 @@
 </footer>
 <script src="/js/site.js?v=152d1f0a6c" defer></script>
 <script src="/js/globe.js?v=246cd97570" defer></script>
-<script src="/js/eruption.js?v=5ae4ec7072" defer></script>
-<script src="/js/tour.js?v=510d91395f" defer></script>
+<script src="/js/eruption.js?v=9b3aaf26a8" defer></script>
+<script src="/js/tour.js?v=3e4bfa1b94" defer></script>
 <script src="/js/studio.js?v=91feda6f8a" defer></script>
 <script src="/js/home.js?v=2e78dc8cae" defer></script>
 </body>

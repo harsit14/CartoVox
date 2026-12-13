@@ -28,7 +28,7 @@
   printButton.hidden = !window.print;
   printButton.onclick = async () => {
     if (!branch) return;
-    page.querySelector(".print-reading").textContent = fate.querySelector(".fate-reading span").textContent + " · Day 10";
+    page.querySelector(".print-reading").textContent = fate.querySelector(".spread-copy .eyebrow").textContent + " · " + fate.querySelector(".fate-reading span").textContent;
     page.querySelector(".print-intro").textContent = fate.querySelector(".fate-question").textContent + " " + branch.chronicle;
     const lists = page.querySelectorAll("ol");
     [branch.log, branch.prompts].forEach((entries, i) => {
@@ -73,7 +73,7 @@
     updateStory();
   }
   decisions.forEach((choice, i) => choice.onclick = () => decide(i));
-  document.querySelector(".atlas-view").addEventListener("seasonchange", () => decide(-1));
+  document.querySelector(".atlas-view").addEventListener("cataclysmchange", () => decide(-1));
 
   // Anchor links keep the whole tour available to scrolling and keyboard users.
   const rail = document.querySelector(".workspace-rail");
