@@ -64,6 +64,13 @@ def check(page, base):
         locate("#nav-toggle").click()
     locate('.nav-links a[href="/free-tools/"]').click()
     page.wait_for_url("**/free-tools/")
+    assert page.evaluate("""() => {
+        const kit = document.querySelector(".kit-banner").getBoundingClientRect();
+        const island = document.querySelector(".archipelago").getBoundingClientRect();
+        const gap = parseFloat(getComputedStyle(document.querySelector(".tool-shelf")).rowGap);
+        return kit.left === island.left && kit.right === island.right &&
+            gap > 0 && Math.abs(island.top - kit.bottom - gap) < 1;
+    }"""), "The kit and island should share both edges and the tool grid's row gap"
 
     open_tool("/calendar-maker/")
     locate("#cal-example").select_option("3")
@@ -82,6 +89,7 @@ def check(page, base):
     open_tool("/free-tools/islands/")
     locate("#shape").select_option("ring")
     locate("#seed").fill("Shore + sea #4")
+    page.wait_for_url("**/*seed=Shore+%2B+sea+%234*")
     url = page.url
     assert png_size("#png") == (2400, 1560)
     page.goto(base + "/free-tools/")
