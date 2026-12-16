@@ -9,7 +9,7 @@
   const names = groups.map(group => group.querySelector("h3").textContent);
   const items = groups.map((group, i) => [...group.querySelectorAll("li")].map(row => ({
     row,
-    text: [names[i], row.querySelector("strong").textContent, row.querySelector("span").textContent].join(" ").toLowerCase()
+    text: [names[i], row.querySelector("strong").textContent, row.querySelector("a > span").textContent].join(" ").toLowerCase()
   })));
   const all = groups.length;
   let active = 0;
