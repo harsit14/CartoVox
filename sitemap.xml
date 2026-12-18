@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://cartovox.org/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://cartovox.org/about/</loc>
@@ -26,11 +26,11 @@
   </url>
   <url>
     <loc>https://cartovox.org/compare/town-and-terrain/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://cartovox.org/features/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://cartovox.org/free-tools/</loc>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://cartovox.org/releases/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://cartovox.org/releases/v0.1.1/</loc>
@@ -318,7 +318,11 @@
   </url>
   <url>
     <loc>https://cartovox.org/releases/v1.2/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://cartovox.org/releases/v1.3/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://cartovox.org/showcase/</loc>
